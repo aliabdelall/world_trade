@@ -1,0 +1,741 @@
+{
+ "venues": [
+  {
+   "name": "PIF Tower",
+   "name_ar": "برج صندوق الاستثمارات العامة",
+   "kind": "landmark",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "way/1318596527",
+   "info": "385 m - HOK / Omrania. Faceted crystalline curtain wall with diagonal fins."
+  },
+  {
+   "name": "بنك دويتشة",
+   "name_ar": "",
+   "kind": "bank",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/5138827221",
+   "info": ""
+  },
+  {
+   "name": "Vox Cinemas",
+   "name_ar": null,
+   "kind": "cinema",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/5964114686",
+   "info": ""
+  },
+  {
+   "name": "Alghadeer Mosque",
+   "name_ar": "",
+   "kind": "place_of_worship",
+   "subtype": "muslim",
+   "hours": "",
+   "website": "",
+   "osm": "node/6390501882",
+   "info": ""
+  },
+  {
+   "name": "Hybrid",
+   "name_ar": "هجين",
+   "kind": "shop",
+   "subtype": "bicycle",
+   "hours": "",
+   "website": "",
+   "osm": "node/10704001705",
+   "info": ""
+  },
+  {
+   "name": "Lemon Pharmacy",
+   "name_ar": "صيدلية ليمون",
+   "kind": "pharmacy",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/10704001706",
+   "info": ""
+  },
+  {
+   "name": "Courtyard Flowers",
+   "name_ar": "باحة الزهور",
+   "kind": "shop",
+   "subtype": "florist",
+   "hours": "",
+   "website": "",
+   "osm": "node/10704001805",
+   "info": ""
+  },
+  {
+   "name": "Salat Al Qimam Supermarket",
+   "name_ar": "تموينات سلة القمم",
+   "kind": "shop",
+   "subtype": "supermarket",
+   "hours": "",
+   "website": "",
+   "osm": "node/10704001806",
+   "info": ""
+  },
+  {
+   "name": "Euphoria Way Cafe",
+   "name_ar": "يوفوريا وي كافيه",
+   "kind": "cafe",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/10704001905",
+   "info": ""
+  },
+  {
+   "name": "aDawliah",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "musical_instrument",
+   "hours": "Fr 16:30-23:00; Mo-Th,Sa-Su 09:00-23:00",
+   "website": "https://adawliahshop.com",
+   "osm": "node/11299389959",
+   "info": ""
+  },
+  {
+   "name": "KAFD Grand Mosque",
+   "name_ar": "",
+   "kind": "place_of_worship",
+   "subtype": "muslim",
+   "hours": "",
+   "website": "",
+   "osm": "node/11656332378",
+   "info": ""
+  },
+  {
+   "name": "King Abdullah Financial District",
+   "name_ar": "مركز الملك عبدالله المالي",
+   "kind": "station",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/12389972535",
+   "info": ""
+  },
+  {
+   "name": "Chotto Matte Riyadh",
+   "name_ar": "",
+   "kind": "restaurant",
+   "subtype": "japanese;peruvian",
+   "hours": "Mo-Su 17:00-01:00",
+   "website": "https://chotto-matte.com/riyadh/",
+   "osm": "node/12529593089",
+   "info": ""
+  },
+  {
+   "name": "Urth Caffe",
+   "name_ar": "",
+   "kind": "cafe",
+   "subtype": "",
+   "hours": "Fr 13:00-24:00; Mo-Th,Sa-Su 08:00-24:00",
+   "website": "https://www.urthcaffe.sa/welcome/index",
+   "osm": "node/12799847559",
+   "info": ""
+  },
+  {
+   "name": "Urth Cafe",
+   "name_ar": "إيرث كافيه",
+   "kind": "cafe",
+   "subtype": "",
+   "hours": "Mo-Su 07:00-01:00",
+   "website": "https://www.urthcaffe.sa/welcome/index",
+   "osm": "node/12799847564",
+   "info": ""
+  },
+  {
+   "name": "Max",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14070356942",
+   "info": ""
+  },
+  {
+   "name": "Carrefour",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "supermarket",
+   "hours": "",
+   "website": "",
+   "osm": "node/14070356943",
+   "info": ""
+  },
+  {
+   "name": "Alinma Bank",
+   "name_ar": "مصرف الإنماء",
+   "kind": "bank",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/14070559213",
+   "info": ""
+  },
+  {
+   "name": "Starbucks",
+   "name_ar": "ستاربكس",
+   "kind": "cafe",
+   "subtype": "coffee_shop",
+   "hours": "",
+   "website": "",
+   "osm": "node/14070559218",
+   "info": ""
+  },
+  {
+   "name": "H&M",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "09:00-21:00",
+   "website": "",
+   "osm": "node/14072061986",
+   "info": ""
+  },
+  {
+   "name": "Alfanar Booth",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "electrical",
+   "hours": "",
+   "website": "",
+   "osm": "node/14072072792",
+   "info": ""
+  },
+  {
+   "name": "Arab National Bank",
+   "name_ar": "البنك العربي الوطني",
+   "kind": "bank",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/14085098407",
+   "info": ""
+  },
+  {
+   "name": "Café Bateel",
+   "name_ar": "بتيل",
+   "kind": "cafe",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/14151051288",
+   "info": ""
+  },
+  {
+   "name": "Michael Kors",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14151241510",
+   "info": ""
+  },
+  {
+   "name": "P. F. Chang's",
+   "name_ar": "",
+   "kind": "restaurant",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/14151260108",
+   "info": ""
+  },
+  {
+   "name": "Geekay",
+   "name_ar": "جيكي",
+   "kind": "shop",
+   "subtype": "video_games",
+   "hours": "",
+   "website": "",
+   "osm": "node/14151265679",
+   "info": ""
+  },
+  {
+   "name": "The Cheesecake Factory",
+   "name_ar": "ذي تشيزكيك فاكتوري",
+   "kind": "restaurant",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/14151266558",
+   "info": ""
+  },
+  {
+   "name": "Samsung",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "electronics",
+   "hours": "",
+   "website": "",
+   "osm": "node/14152237366",
+   "info": ""
+  },
+  {
+   "name": "Swarovski",
+   "name_ar": "سواروفسكي",
+   "kind": "shop",
+   "subtype": "jewelry",
+   "hours": "",
+   "website": "",
+   "osm": "node/14152258589",
+   "info": ""
+  },
+  {
+   "name": "Z Games",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "video_games",
+   "hours": "",
+   "website": "",
+   "osm": "node/14152268198",
+   "info": ""
+  },
+  {
+   "name": "Lego",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "toys",
+   "hours": "09:00-23:00; Fr 14:00-23:30",
+   "website": "",
+   "osm": "node/14152277009",
+   "info": ""
+  },
+  {
+   "name": "Chocomelt",
+   "name_ar": "شوكوميلت",
+   "kind": "cafe",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/14152277496",
+   "info": ""
+  },
+  {
+   "name": "Tim Hortons",
+   "name_ar": "تيم هورتونز",
+   "kind": "cafe",
+   "subtype": "coffee_shop",
+   "hours": "",
+   "website": "",
+   "osm": "node/14152282722",
+   "info": ""
+  },
+  {
+   "name": "Selene",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14152285563",
+   "info": ""
+  },
+  {
+   "name": "Joe & The Juice",
+   "name_ar": "",
+   "kind": "cafe",
+   "subtype": "coffee_shop",
+   "hours": "",
+   "website": "",
+   "osm": "node/14152317645",
+   "info": ""
+  },
+  {
+   "name": "Salt",
+   "name_ar": "",
+   "kind": "restaurant",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/14152356601",
+   "info": ""
+  },
+  {
+   "name": "Whites",
+   "name_ar": "وايتس",
+   "kind": "pharmacy",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245277117",
+   "info": ""
+  },
+  {
+   "name": "Shake Shack",
+   "name_ar": "",
+   "kind": "fast_food",
+   "subtype": "burger",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245285220",
+   "info": ""
+  },
+  {
+   "name": "Boots Pharmacy",
+   "name_ar": "",
+   "kind": "pharmacy",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245285880",
+   "info": ""
+  },
+  {
+   "name": "Riva",
+   "name_ar": "ريڤا",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245288312",
+   "info": ""
+  },
+  {
+   "name": "Semir",
+   "name_ar": "سيمر",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245290397",
+   "info": ""
+  },
+  {
+   "name": "Blue Age",
+   "name_ar": "بلو ايج",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245295441",
+   "info": ""
+  },
+  {
+   "name": "Calliope",
+   "name_ar": "كاليوبي",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245297212",
+   "info": ""
+  },
+  {
+   "name": "Abdul Samad Al Qurashi",
+   "name_ar": "عبدالصمد القرشي",
+   "kind": "shop",
+   "subtype": "perfumery",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245297263",
+   "info": ""
+  },
+  {
+   "name": "Nichii",
+   "name_ar": "نتشي",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245298159",
+   "info": ""
+  },
+  {
+   "name": "Eyewa",
+   "name_ar": "أيوا",
+   "kind": "shop",
+   "subtype": "optician",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245301845",
+   "info": ""
+  },
+  {
+   "name": "claire's",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "fashion_accessories",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245303625",
+   "info": ""
+  },
+  {
+   "name": "Bath & Body Works",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "cosmetics",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245304630",
+   "info": ""
+  },
+  {
+   "name": "Skechers",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "shoes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245305528",
+   "info": ""
+  },
+  {
+   "name": "شويس",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245312015",
+   "info": ""
+  },
+  {
+   "name": "Emirates Pride",
+   "name_ar": "فخر الإمارات",
+   "kind": "shop",
+   "subtype": "perfumery",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245312016",
+   "info": ""
+  },
+  {
+   "name": "Terranova",
+   "name_ar": "تيرانوڤا",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245315092",
+   "info": ""
+  },
+  {
+   "name": "Rina",
+   "name_ar": "رينا",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245318692",
+   "info": ""
+  },
+  {
+   "name": "Muji",
+   "name_ar": "موجي",
+   "kind": "shop",
+   "subtype": "department_store",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245318948",
+   "info": ""
+  },
+  {
+   "name": "Nayomi",
+   "name_ar": "نعومب",
+   "kind": "shop",
+   "subtype": "yes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245326654",
+   "info": ""
+  },
+  {
+   "name": "American Eagle",
+   "name_ar": "أمريكان إيجل",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245327281",
+   "info": ""
+  },
+  {
+   "name": "femi9",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245328563",
+   "info": ""
+  },
+  {
+   "name": "Camicicans Milano",
+   "name_ar": "كميشيسما ميلانو",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245331344",
+   "info": ""
+  },
+  {
+   "name": "Magrabi",
+   "name_ar": "مغربي",
+   "kind": "shop",
+   "subtype": "optician",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245340829",
+   "info": ""
+  },
+  {
+   "name": "Dior",
+   "name_ar": "ديور",
+   "kind": "shop",
+   "subtype": "cosmetics",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245358425",
+   "info": ""
+  },
+  {
+   "name": "Almajed Oud",
+   "name_ar": "الماجد للعود",
+   "kind": "shop",
+   "subtype": "perfumery",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245363858",
+   "info": ""
+  },
+  {
+   "name": "Brands For Less",
+   "name_ar": "براندز فور لي",
+   "kind": "shop",
+   "subtype": "department_store",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245368554",
+   "info": ""
+  },
+  {
+   "name": "M&S Outlet",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "department_store",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245371293",
+   "info": ""
+  },
+  {
+   "name": "Calvin Klein",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "clothes",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245484728",
+   "info": ""
+  },
+  {
+   "name": "Sephora",
+   "name_ar": "",
+   "kind": "shop",
+   "subtype": "cosmetics",
+   "hours": "",
+   "website": "",
+   "osm": "node/14245484729",
+   "info": ""
+  },
+  {
+   "name": "King Abdullah Financial District",
+   "name_ar": "مركز الملك عبدالله المالي",
+   "kind": "station",
+   "subtype": "",
+   "hours": "06:00-00:00",
+   "website": "",
+   "osm": "way/380080481",
+   "info": ""
+  },
+  {
+   "name": "Riyadh Park",
+   "name_ar": "الرياض بارك",
+   "kind": "shop",
+   "subtype": "mall",
+   "hours": "10:00-23:00",
+   "website": "",
+   "osm": "way/636659011",
+   "info": ""
+  },
+  {
+   "name": "جامع إبراهيم بن محمد بن سعيدان",
+   "name_ar": "",
+   "kind": "place_of_worship",
+   "subtype": "muslim",
+   "hours": "",
+   "website": "",
+   "osm": "way/900672530",
+   "info": ""
+  },
+  {
+   "name": "King Abdullah Financial District Conference Hall",
+   "name_ar": "قاعة مؤتمرات مركز الملك عبدالله المالي",
+   "kind": "conference_centre",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "way/1220645872",
+   "info": ""
+  },
+  {
+   "name": "Saudi Investment Bank",
+   "name_ar": "البنك السعودي للاستثمار",
+   "kind": "bank",
+   "subtype": "",
+   "hours": "",
+   "website": "",
+   "osm": "way/1546925826",
+   "info": ""
+  },
+  {
+   "name": "Starbucks",
+   "name_ar": "ستاربكس",
+   "kind": "cafe",
+   "subtype": "coffee_shop",
+   "hours": "",
+   "website": "",
+   "osm": "way/1546950093",
+   "info": ""
+  },
+  {
+   "name": "ARCHI",
+   "name_ar": "",
+   "kind": "cafe",
+   "subtype": "coffee_shop",
+   "hours": "",
+   "website": "",
+   "osm": "way/1547693246",
+   "info": ""
+  },
+  {
+   "name": "SPAR Express",
+   "name_ar": "",
+   "kind": "fast_food",
+   "subtype": "coffee_shop;burger;sandwich",
+   "hours": "",
+   "website": "",
+   "osm": "way/1547693248",
+   "info": ""
+  }
+ ],
+ "source": "OpenStreetMap contributors (ODbL)",
+ "crop_half_m": 1200.0,
+ "origin_local_m": [
+  -4489.4638671875,
+  3949.433837890625
+ ],
+ "pif_height_m": 385.0
+}

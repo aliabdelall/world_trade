@@ -1,0 +1,32 @@
+# Builds the KAFD Walk Unity game (WebGL + Linux) on GitHub-hosted runners via GameCI.
+# Manual trigger only. Requires repository secrets UNITY_LICENSE (contents of Unity_lic.ulf), UNITY_EMAIL, UNITY_PASSWORD.
+# NOTE: written without being executed; first run may need adjustment.
+name: unity-kafd
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        targetPlatform: [WebGL, StandaloneLinux64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: unity/KAFDWalk/Library
+          key: Library-KAFD-${{ matrix.targetPlatform }}
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity/KAFDWalk
+          unityVersion: 6000.3.30f1
+          targetPlatform: ${{ matrix.targetPlatform }}
+          buildMethod: KAFD.EditorTools.KafdBuilder.BuildSceneAndTarget
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KAFDWalk-${{ matrix.targetPlatform }}
+          path: unity/KAFDWalk/Build
