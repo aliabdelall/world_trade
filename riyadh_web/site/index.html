@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Riyadh 3D</title>
+<meta name="description" content="Explore Riyadh in 3D: 75,000 buildings, landmark towers, 1,700 places and satellite-detected trees, with honest data provenance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="map" aria-label="3D map of Riyadh"></div>
+
+<aside id="panel" class="panel" data-open="false">
+  <button id="grab" class="grab" aria-label="Expand panel"></button>
+  <header class="head">
+    <h1>Riyadh 3D</h1>
+    <p class="sub">Olaya, KAFD and King Salman Park, from open data</p>
+  </header>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search places, e.g. Kingdom Centre, café" autocomplete="off" aria-label="Search places">
+    <ul id="results" class="results" hidden></ul>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="places" aria-selected="true">Places</button>
+    <button role="tab" data-tab="layers" aria-selected="false">Layers</button>
+    <button role="tab" data-tab="about" aria-selected="false">About the data</button>
+  </nav>
+
+  <section id="tab-places" class="tab">
+    <button id="tour" class="primary">Start the guided tour</button>
+    <ul id="landmarks" class="lm"></ul>
+  </section>
+
+  <section id="tab-layers" class="tab" hidden>
+    <fieldset>
+      <legend>Imagery</legend>
+      <label><input type="radio" name="img" value="s2" checked> Sentinel-2, 10 m (open licence)</label>
+      <label><input type="radio" name="img" value="esri"> High resolution (Esri)</label>
+      <label><input type="radio" name="img" value="none"> None</label>
+    </fieldset>
+    <fieldset>
+      <legend>Buildings</legend>
+      <label><input type="radio" name="bcol" value="look" checked> Natural colours</label>
+      <label><input type="radio" name="bcol" value="quality"> Colour by height source</label>
+    </fieldset>
+    <fieldset>
+      <legend>Show</legend>
+      <label><input type="checkbox" id="t-terrain" checked> Terrain (SRTM)</label>
+      <label><input type="checkbox" id="t-trees" checked> Trees from satellite</label>
+      <label><input type="checkbox" id="t-pois" checked> Places</label>
+      <label><input type="checkbox" id="t-labels" checked> Street and district names</label>
+    </fieldset>
+    <div id="legend" class="legend" hidden></div>
+  </section>
+
+  <section id="tab-about" class="tab" hidden>
+    <p><b>Only <span id="pct-measured">0.24%</span> of building heights are measured.</b> The rest are estimated from building type and footprint size, so treat individual heights as approximate. Switch Layers → “Colour by height source” to see which is which.</p>
+    <table class="facts"><tbody id="facts"></tbody></table>
+    <p class="small">Buildings: © OpenStreetMap contributors and Microsoft Global ML Building Footprints (ODbL). Trees: detected from Esri imagery, 80% precision in a 30-sample audit. Terrain: SRTM via AWS Terrain Tiles. Labels: OpenFreeMap / OpenMapTiles. Imagery: EOX Sentinel-2 cloudless 2016 (CC BY 4.0) or Esri World Imagery (Esri, Maxar, Earthstar Geographics). Landmark towers are hand-modelled approximations.</p>
+    <p class="small">Found something wrong? Fix it in OpenStreetMap and it will flow into the next rebuild.</p>
+  </section>
+</aside>
+
+<div id="card" class="card" hidden role="dialog" aria-live="polite"></div>
+<div id="caption" class="caption" hidden><span id="cap-text"></span><button id="stop">Stop tour</button></div>
+<div id="loading" class="loading">Loading 75,464 buildings…</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+ "buildings": 75464,
+ "hero_footprints_removed": 0,
+ "height_source_counts": {
+  "osm": 181,
+  "rule": 40746,
+  "ms_rule": 34509,
+  "kafd_rule": 28
+ },
+ "trees": 36965,
+ "pois": 1719,
+ "poi_groups": {
+  "office": 182,
+  "food": 464,
+  "shop": 350,
+  "visit": 109,
+  "worship": 207,
+  "finance": 48,
+  "health": 73,
+  "service": 157,
+  "education": 53,
+  "leisure": 76
+ },
+ "origin": [
+  46.685,
+  24.73
+ ],
+ "bbox": [
+  46.62,
+  24.68,
+  46.75,
+  24.785
+ ]
+}
