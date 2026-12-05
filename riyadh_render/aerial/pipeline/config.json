@@ -1,0 +1,115 @@
+{
+ "anchor": {
+  "lat": 24.73,
+  "lon": 46.685,
+  "note": "local metres: x east, y north, equirectangular around anchor, 1 BU = 1 m, Z up"
+ },
+ "osm_bbox": {
+  "south": 24.68,
+  "west": 46.62,
+  "north": 24.785,
+  "east": 46.75
+ },
+ "imagery": {
+  "source": "Esri World Imagery (Maxar, Earthstar Geographics) - demo/teaching use only",
+  "layers": [
+   {
+    "name": "sharp",
+    "zoom": 18,
+    "rect_m": [
+     -2600,
+     -6400,
+     2900,
+     -900
+    ],
+    "res_m": 0.5
+   },
+   {
+    "name": "mid",
+    "zoom": 16,
+    "rect_m": [
+     -9000,
+     -9000,
+     9000,
+     9000
+    ],
+    "res_m": 2.0
+   },
+   {
+    "name": "coarse",
+    "zoom": 12,
+    "rect_m": [
+     -70000,
+     -70000,
+     70000,
+     70000
+    ],
+    "res_m": 50.0
+   }
+  ]
+ },
+ "dem": {
+  "source": "AWS Terrain Tiles (terrarium; SRTM in this region)",
+  "layers": [
+   {
+    "name": "city",
+    "zoom": 14,
+    "rect_m": [
+     -9000,
+     -9000,
+     9000,
+     9000
+    ],
+    "res_m": 20.0
+   },
+   {
+    "name": "region",
+    "zoom": 11,
+    "rect_m": [
+     -70000,
+     -70000,
+     70000,
+     70000
+    ],
+    "res_m": 250.0
+   }
+  ]
+ },
+ "cameras": {
+  "aerial_nw": {
+   "loc": [
+    1500,
+    -5600,
+    380
+   ],
+   "target": [
+    -2600,
+    500,
+    60
+   ],
+   "lens": 40,
+   "note": "bearings: Faisaliah -52, Kingdom Centre -36, KAFD -32; HFOV 48.5 deg centred on -34"
+  },
+  "kafd_oblique": {
+   "loc": [
+    -1500,
+    1200,
+    420
+   ],
+   "target": [
+    -4400,
+    3800,
+    120
+   ],
+   "lens": 40,
+   "focus_m": 3900,
+   "fstop": 5.6
+  }
+ },
+ "sky_strength": 0.02,
+ "view": "AgX",
+ "look": "AgX - Medium High Contrast",
+ "haze_gain": 0.3,
+ "sun_energy": 4.5,
+ "exposure": 0.0
+}
