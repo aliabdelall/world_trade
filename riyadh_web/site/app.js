@@ -32,8 +32,6 @@ const style = {
   sources: {
     s2: { type: "raster", tileSize: 256, maxzoom: 14, tiles: ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg"],
           attribution: '<a href="https://s2maps.eu">Sentinel-2 cloudless 2016 by EOX</a> (CC BY 4.0, contains Copernicus data)' },
-    esri: { type: "raster", tileSize: 256, maxzoom: 19, tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
-            attribution: "Imagery: Esri, Maxar, Earthstar Geographics" },
     dem: { type: "raster-dem", encoding: "terrarium", tileSize: 256, maxzoom: 14, tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
            attribution: "Terrain: SRTM via AWS Terrain Tiles" },
     ofm: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
@@ -47,7 +45,6 @@ const style = {
   layers: [
     { id: "bg", type: "background", paint: { "background-color": "#cbb999" } },
     { id: "img-s2", type: "raster", source: "s2", paint: { "raster-saturation": -0.05, "raster-contrast": 0.08 } },
-    { id: "img-esri", type: "raster", source: "esri", layout: { visibility: "none" } },
     { id: "box", type: "line", source: "box", paint: { "line-color": "#ffffff", "line-opacity": 0.55, "line-width": 1.5, "line-dasharray": [3, 3] } },
     { id: "roads-lbl", type: "symbol", source: "ofm", "source-layer": "transportation_name", minzoom: 13,
       layout: { "symbol-placement": "line", "text-field": ["coalesce", ["get", "name:en"], ["get", "name_en"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-size": 12 },
@@ -172,7 +169,6 @@ $("grab").onclick = () => panel.dataset.open = panel.dataset.open === "true" ? "
 // layers
 document.querySelectorAll("input[name=img]").forEach(r => r.onchange = () => {
   map.setLayoutProperty("img-s2", "visibility", r.value === "s2" ? "visible" : "none");
-  map.setLayoutProperty("img-esri", "visibility", r.value === "esri" ? "visible" : "none");
 });
 let META = null;
 document.querySelectorAll("input[name=bcol]").forEach(r => r.onchange = () => {
