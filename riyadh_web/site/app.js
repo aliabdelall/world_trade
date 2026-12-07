@@ -87,7 +87,7 @@ function GROUP_COLOR() {
 }
 
 const map = new maplibregl.Map({
-  container: "map", style, center: [46.664, 24.722], zoom: 13.3, pitch: 62, bearing: -28, maxPitch: 82,
+  container: "map", style, center: [46.664, 24.722], zoom: 13.3, pitch: 62, bearing: -28, maxPitch: 85,
   maxBounds: [[46.2, 24.45], [47.15, 25.05]], hash: true, attributionControl: false,
   customAttribution: "Landmark models hand-built; heights mostly estimated",
 });
@@ -267,3 +267,120 @@ map.on("load", async () => {
 });
 map.on("sourcedata", e => { if (e.sourceId === "buildings" && e.isSourceLoaded) $("loading").hidden = true; });
 setTimeout(() => $("loading").hidden = true, 20000);
+
+// ------------------------------------------------------------------ fly mode (keyboard, joystick + buttons on touch)
+const fly = (() => {
+  const keys = new Set();
+  const touch = { fwd: 0, side: 0, up: 0, left: 0, right: 0, down: 0, tiltup: 0, tiltdown: 0 };
+  const vel = { fwd: 0, side: 0, turn: 0, climb: 0, tilt: 0 };   // smoothed
+  let on = false, last = 0, hudT = 0, raf = 0;
+  const KEYMAP = {   // e.code is layout-independent (works with Arabic keyboards)
+    fwd: ["KeyW", "ArrowUp"], back: ["KeyS", "ArrowDown"], left: ["KeyA"], right: ["KeyD"],
+    turnL: ["KeyQ", "ArrowLeft"], turnR: ["KeyE", "ArrowRight"], up: ["KeyR", "PageUp"], down: ["KeyF", "PageDown"],
+    tiltUp: ["KeyT"], tiltDown: ["KeyG"], boost: ["ShiftLeft", "ShiftRight"],
+  };
+  const pressed = a => KEYMAP[a].some(k => keys.has(k)) ? 1 : 0;
+  const ALL = new Set(Object.values(KEYMAP).flat());
+  const typing = e => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+
+  // camera altitude above the ground at the screen centre (MapLibre default fov ≈ 36.87°)
+  function altitude() {
+    const c = map.getCenter(), z = map.getZoom(), H = map.getCanvas().clientHeight;
+    const ppm = 512 * 2 ** z / (40075016.686 * Math.cos(c.lat * Math.PI / 180));
+    const dist = (H / 2) / Math.tan(0.6435 / 2) / ppm;
+    return dist * Math.cos(map.getPitch() * Math.PI / 180);
+  }
+
+  function frame(t) {
+    if (!on) return;
+    const dt = Math.min(0.1, (t - (last || t)) / 1000); last = t;
+    const boost = pressed("boost") ? 3 : 1;
+    const target = {
+      fwd: pressed("fwd") - pressed("back") + touch.fwd,
+      side: pressed("right") - pressed("left") + touch.side,
+      turn: pressed("turnR") - pressed("turnL") + touch.right - touch.left,
+      climb: pressed("up") - pressed("down") + touch.up - touch.down,
+      tilt: pressed("tiltUp") - pressed("tiltDown") + touch.tiltup - touch.tiltdown,
+    };
+    const k = Math.min(1, dt * 5);   // ~200 ms ease in/out
+    for (const a in vel) vel[a] += (Math.max(-1, Math.min(1, target[a])) - vel[a]) * k;
+
+    const alt = altitude();
+    const speed = Math.max(15, Math.min(900, alt * 0.25)) * boost;    // m/s, scales with height
+    const brg = map.getBearing(), b = brg * Math.PI / 180, c = map.getCenter();
+    const dN = (vel.fwd * Math.cos(b) - vel.side * Math.sin(b)) * speed * dt;
+    const dE = (vel.fwd * Math.sin(b) + vel.side * Math.cos(b)) * speed * dt;
+    const moving = Object.values(vel).some(v => Math.abs(v) > 0.002);
+    if (moving) {
+      map.jumpTo({
+        center: [c.lng + dE / (111320 * Math.cos(c.lat * Math.PI / 180)), c.lat + dN / 110574],
+        bearing: brg + vel.turn * 55 * dt,
+        zoom: Math.max(11, Math.min(19, map.getZoom() - vel.climb * 0.9 * dt)),
+        pitch: Math.max(0, Math.min(85, map.getPitch() + vel.tilt * 35 * dt)),
+      });
+    }
+    if (t - hudT > 120) {
+      hudT = t;
+      $("hud-alt").textContent = `${Math.round(alt).toLocaleString()} m`;
+      const h = ((map.getBearing() % 360) + 360) % 360;
+      $("hud-hdg").textContent = `${Math.round(h)}° ${["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(h / 45) % 8]}`;
+      $("hud-spd").textContent = `${Math.round(Math.hypot(vel.fwd, vel.side) * speed * 3.6)} km/h`;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (on) return;
+    touring = false; map.stop(); $("caption").hidden = true; closeCard(); $("results").hidden = true;
+    on = true; last = 0; document.body.classList.add("flying"); $("flyhud").hidden = false;
+    map.keyboard.disable();                       // our own keys replace MapLibre's arrow-key panning
+    if (map.getPitch() < 55 || map.getZoom() < 14) map.easeTo({ pitch: 72, zoom: Math.max(map.getZoom(), 15.2), duration: 1200 });
+    document.activeElement?.blur?.(); map.getCanvas().focus();
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() {
+    if (!on) return;
+    on = false; cancelAnimationFrame(raf); keys.clear();
+    Object.keys(touch).forEach(k => touch[k] = 0); Object.keys(vel).forEach(k => vel[k] = 0);
+    document.body.classList.remove("flying"); $("flyhud").hidden = true; map.keyboard.enable();
+    $("knob").style.transform = ""; document.querySelectorAll(".pad button").forEach(b => b.classList.remove("on"));
+  }
+
+  addEventListener("keydown", e => {
+    if (!on || typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.code === "Escape") { stop(); return; }
+    if (ALL.has(e.code)) { keys.add(e.code); e.preventDefault(); }
+  });
+  addEventListener("keyup", e => keys.delete(e.code));
+  addEventListener("blur", () => keys.clear());   // no stuck keys after alt-tab
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { keys.clear(); Object.keys(touch).forEach(k => touch[k] = 0); } });
+
+  // joystick: up = forward, sideways = slide
+  const stick = $("stick"), knob = $("knob"); let sid = null;
+  const moveStick = e => {
+    const r = stick.getBoundingClientRect(), R = r.width / 2;
+    let x = e.clientX - r.left - R, y = e.clientY - r.top - R; const d = Math.hypot(x, y), m = R - 18;
+    if (d > m) { x *= m / d; y *= m / d; }
+    knob.style.transform = `translate(${x}px,${y}px)`;
+    const dz = v => Math.abs(v) < 0.12 ? 0 : v;   // dead zone
+    touch.fwd = dz(-y / m); touch.side = dz(x / m);
+  };
+  stick.addEventListener("pointerdown", e => { sid = e.pointerId; stick.setPointerCapture(sid); moveStick(e); e.preventDefault(); });
+  stick.addEventListener("pointermove", e => { if (e.pointerId === sid) moveStick(e); });
+  const endStick = e => { if (e.pointerId !== sid) return; sid = null; touch.fwd = touch.side = 0; knob.style.transform = ""; };
+  stick.addEventListener("pointerup", endStick); stick.addEventListener("pointercancel", endStick);
+
+  // hold-to-act buttons
+  document.querySelectorAll(".pad button").forEach(btn => {
+    const ctl = btn.dataset.ctl;
+    const down = e => { touch[ctl] = 1; btn.classList.add("on"); btn.setPointerCapture(e.pointerId); e.preventDefault(); };
+    const up = () => { touch[ctl] = 0; btn.classList.remove("on"); };
+    btn.addEventListener("pointerdown", down);
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => btn.addEventListener(ev, up));
+    btn.addEventListener("contextmenu", e => e.preventDefault());
+  });
+
+  $("fly").onclick = start; $("fly-fab").onclick = start; $("fly-exit").onclick = stop;
+  return { start, stop, get on() { return on; } };
+})();
+window.__fly = fly;
