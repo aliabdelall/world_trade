@@ -40,6 +40,7 @@
     <fieldset>
       <legend>Imagery</legend>
       <label><input type="radio" name="img" value="s2" checked> Sentinel-2, 10 m (open licence)</label>
+      <label><input type="radio" name="img" value="esri"> High resolution (Esri)</label>
       <label><input type="radio" name="img" value="none"> None</label>
     </fieldset>
     <fieldset>
@@ -60,7 +61,7 @@
   <section id="tab-about" class="tab" hidden>
     <p><b>Only <span id="pct-measured">0.24%</span> of building heights are measured.</b> The rest are estimated from building type and footprint size, so treat individual heights as approximate. Switch Layers → “Colour by height source” to see which is which.</p>
     <table class="facts"><tbody id="facts"></tbody></table>
-    <p class="small">Buildings: © OpenStreetMap contributors and Microsoft Global ML Building Footprints (ODbL). Trees: detected from Esri imagery, 80% precision in a 30-sample audit. Terrain: SRTM via AWS Terrain Tiles. Labels: OpenFreeMap / OpenMapTiles. Imagery: EOX Sentinel-2 cloudless 2016 (CC BY 4.0, contains modified Copernicus Sentinel data). Landmark towers are hand-modelled approximations.</p>
+    <p class="small">Buildings: © OpenStreetMap contributors and Microsoft Global ML Building Footprints (ODbL). Trees: detected from Esri imagery, 80% precision in a 30-sample audit. Terrain: SRTM via AWS Terrain Tiles. Labels: OpenFreeMap / OpenMapTiles. Imagery: EOX Sentinel-2 cloudless 2016 (CC BY 4.0) or Esri World Imagery (Esri, Maxar, Earthstar Geographics). Landmark towers are hand-modelled approximations.</p>
     <p class="small">Found something wrong? Fix it in OpenStreetMap and it will flow into the next rebuild.</p>
   </section>
 </aside>
