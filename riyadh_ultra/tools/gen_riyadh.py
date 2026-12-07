@@ -181,6 +181,9 @@ def roof_tris(poly, z):
 
 def building(m, b, tower, detail=True):
     poly = b["poly"]; cls = b["cls"] if b["cls"] in STYLE else "stone"
+    if not detail:   # far-field: coarser outline (0.8 m) -- ~110 -> ~45 tris per building
+        sp = poly.simplify(0.8, preserve_topology=True)
+        if sp.geom_type == "Polygon" and not sp.is_empty and sp.area > 0.6 * poly.area: poly = sp
     h = float(b["h"]); mh = float(b.get("mh") or 0.0)
     if tower and cls not in ("glass", "wtc"): cls = "office"
     fh, bay, ww, wh, sill, prob, wreg, slabs = STYLE[cls]
@@ -190,7 +193,7 @@ def building(m, b, tower, detail=True):
     z0 = gz - 1.0 + mh; zt = gz + h
     if cls in ("glass", "wtc") or (cls == "office" and h > 45): wreg_i = REGION["glass"]; curtain = True
     else: wreg_i = REGION[wreg]; curtain = False
-    parapet = 0.0 if curtain else (1.1 if cls in ("villa", "stone", "apt", "low") else 0.6)
+    parapet = 0.0 if (curtain or not detail) else (1.1 if cls in ("villa", "stone", "apt", "low") else 0.6)
     nfl = max(1, int((h - mh) / fh))
     E0 = xy; E1 = np.roll(xy, -1, 0)
     walls = []; glass = []; lint = []; slabQ = []; fins = []
@@ -237,11 +240,10 @@ def building(m, b, tower, detail=True):
         go = nrm * 0.04
         G = np.stack([np.c_[pa + go, zb], np.c_[pb + go, zb], np.c_[pb + go, ztop], np.c_[pa + go, ztop]], 1)
         glass.append(G)
-        # sun-shade lintel above each window: front, top, bottom
+        # sun-shade lintel above each window (front face only: the top is rarely seen and costs 1/3 of facade tris)
         lo = nrm * (0.45 if cls != "villa" else 0.3); ex = t * 0.15
         A0 = pa - ex; B0 = pb + ex; A1 = A0 + lo; B1 = B0 + lo; zl = ztop + 0.05; zh = ztop + 0.25
         lint.append(np.stack([np.c_[A1, zl], np.c_[B1, zl], np.c_[B1, zh], np.c_[A1, zh]], 1))
-        lint.append(np.stack([np.c_[A0, zh], np.c_[A1, zh], np.c_[B1, zh], np.c_[B0, zh]], 1))
     if not walls: return
     W = np.array(walls); aow = np.array([0.62, 0.62, 1, 1.0])
     m.quads(W, wreg_i, ao=aow)
@@ -306,14 +308,14 @@ blds = [b for b in blds if not any(hp.contains(b["poly"].centroid) for hp in her
 if FRAC < 1: blds = [b for b in blds if RNG.random() < FRAC]
 print(f"buildings {len(blds):,} | box {X1-X0:.0f} x {Y1-Y0:.0f} m | zbase {ZBASE:.1f} m")
 
-# spatial tiles: 2 x 3 for ordinary buildings (keeps each streamed asset < ~30 MB)
-TX, TY = 2, 3
+# spatial tiles: 3 x 4 for ordinary buildings (keeps each streamed asset < ~30 MB)
+TX, TY = 3, 4
 # detail tier: full facades near the Faisaliah -> Kingdom Centre -> KAFD corridor or for mid/high-rise;
 # elsewhere walls + roof + parapet only (keeps the full city inside the ~100 MB static budget)
 from shapely.geometry import LineString
 CORR = LineString([((lon - LON0) * KX, (lat - LAT0) * RDEG) for lon, lat in
                    [(46.68501, 24.69020), (46.67441, 24.71135), (46.6560, 24.7400), (46.64153, 24.76369)]])
-DETAIL_M = float(os.environ.get("DETAIL_M", "900"))
+DETAIL_M = float(os.environ.get("DETAIL_M", "600"))
 ndet = 0
 tiles = {(i, j): Mesh(f"ry_city_{i}{j}") for i in range(TX) for j in range(TY)}
 towers = Mesh("ry_towers")

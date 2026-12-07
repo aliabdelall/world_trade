@@ -32,7 +32,7 @@ grep -q "alt \* 0.55" src/engine/scene-renderer.ts && grep -q "far = 2400" src/e
 
 if [ "${SKIPGEO:-0}" = "1" ]; then "$PY" "$HERE/make_scene_ts.py" "$WORK/gen/scene.json" "$ENG/src/world/riyadh-data.ts" && npx vite build --logLevel warn && node tools/pack-static.mjs && rm -rf dist-static/report && echo "BUILD OK (web only)"; exit 0; fi
 # 2. geometry + textures
-mkdir -p "$WORK/gen"
+rm -rf "$WORK/gen" && mkdir -p "$WORK/gen"
 "$PY" "$HERE/gen_riyadh.py" "$WORK/scene.pkl" "$WORK/dem_city.npy" "$WORK/heroes.npz" "$WORK/gen" --frac "$FRAC"
 "$PY" "$HERE/gen_atlas.py" "$ENG/assets"
 "$PY" - "$ENG/assets" <<'EOF'
