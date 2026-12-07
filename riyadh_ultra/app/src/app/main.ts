@@ -50,6 +50,11 @@ async function main() {
   renderer.registerSceneFactory('riyadh_ultra', buildRiyadhScene);
   try { await renderer.loadAsset('riyadh_ultra'); } catch (e) { return fail('Could not load the city: ' + (e as Error).message); }
   (window as any).__ultra = renderer;
+  (window as any).__step = async (n: number) => {
+    for (let i = 0; i < n; i++) { renderer.renderFrame(false); await (renderer as any).device.queue.onSubmittedWorkDone(); }
+    const t: any = renderer.getTelemetry();
+    return { vis: t?.gpuStats?.visibleTriangles, conv: t?.streaming?.isConverged, net: t?.streaming?.totalWireBytes };
+  };
   (window as any).__capture = async () => {
     renderer.renderFrame(false);
     const ctx = (renderer as any).context as GPUCanvasContext, dev = (renderer as any).device as GPUDevice;
@@ -182,8 +187,9 @@ async function main() {
 
   // ---------------------------------------------------------------- frame loop + HUD
   let lastHud = 0;
+  const manual = new URLSearchParams(location.search).has('capture'); // test harness drives frames via __step
   const tick = (now: number) => {
-    renderer.renderFrame(false);
+    if (!manual) renderer.renderFrame(false);
     if (now - lastHud > 250) {
       lastHud = now;
       const t: any = renderer.getTelemetry();
