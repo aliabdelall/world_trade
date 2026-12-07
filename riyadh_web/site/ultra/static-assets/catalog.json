@@ -1,0 +1,631 @@
+[
+  {
+    "id": "ry_city_00",
+    "title": "ry_city_00",
+    "subtitle": "0.14M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 3353085,
+    "sourceTriangleCount": 135658,
+    "sourceVertexCount": 300854,
+    "totalDagTriangles": 270838,
+    "totalClusters": 3358,
+    "totalPages": 340,
+    "maxLodLevel": 10,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      -392.4917907714844,
+      1.1115171909332275,
+      244.8341064453125
+    ],
+    "aabbMax": [
+      -121.24036407470703,
+      8.310113906860352,
+      500.5442810058594
+    ],
+    "metaPrefixBytes": 288560,
+    "vgsPackBytes": 3353085,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 7192456
+  },
+  {
+    "id": "ry_city_01",
+    "title": "ry_city_01",
+    "subtitle": "0.19M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 4233730,
+    "sourceTriangleCount": 186032,
+    "sourceVertexCount": 395766,
+    "totalDagTriangles": 371328,
+    "totalClusters": 4605,
+    "totalPages": 464,
+    "maxLodLevel": 10,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      -381.2406311035156,
+      1.7220486402511597,
+      -6.157689571380615
+    ],
+    "aabbMax": [
+      -123.3510971069336,
+      8.741168022155762,
+      250.02418518066406
+    ],
+    "metaPrefixBytes": 395520,
+    "vgsPackBytes": 4233730,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 9320991
+  },
+  {
+    "id": "ry_city_02",
+    "title": "ry_city_02",
+    "subtitle": "0.30M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 6280986,
+    "sourceTriangleCount": 297315,
+    "sourceVertexCount": 617879,
+    "totalDagTriangles": 593956,
+    "totalClusters": 7416,
+    "totalPages": 745,
+    "maxLodLevel": 11,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      -381.1480712890625,
+      1.526396632194519,
+      -252.65904235839844
+    ],
+    "aabbMax": [
+      -122.58284759521484,
+      8.53066635131836,
+      3.5705432891845703
+    ],
+    "metaPrefixBytes": 636768,
+    "vgsPackBytes": 6280986,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 14392124
+  },
+  {
+    "id": "ry_city_03",
+    "title": "ry_city_03",
+    "subtitle": "0.17M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 3907273,
+    "sourceTriangleCount": 174209,
+    "sourceVertexCount": 370489,
+    "totalDagTriangles": 347734,
+    "totalClusters": 4307,
+    "totalPages": 434,
+    "maxLodLevel": 10,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      -384.919189453125,
+      1.956478476524353,
+      -496.9847717285156
+    ],
+    "aabbMax": [
+      -124.61943054199219,
+      7.545846939086914,
+      -240.90087890625
+    ],
+    "metaPrefixBytes": 369840,
+    "vgsPackBytes": 3907273,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 8708016
+  },
+  {
+    "id": "ry_city_10",
+    "title": "ry_city_10",
+    "subtitle": "0.24M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 5423979,
+    "sourceTriangleCount": 243968,
+    "sourceVertexCount": 517262,
+    "totalDagTriangles": 487361,
+    "totalClusters": 6161,
+    "totalPages": 620,
+    "maxLodLevel": 11,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      -128.98851013183594,
+      0.5200210213661194,
+      243.0187530517578
+    ],
+    "aabbMax": [
+      129.6306915283203,
+      6.497640132904053,
+      498.3844299316406
+    ],
+    "metaPrefixBytes": 528912,
+    "vgsPackBytes": 5423979,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 12211532
+  },
+  {
+    "id": "ry_city_11",
+    "title": "ry_city_11",
+    "subtitle": "0.51M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 10858330,
+    "sourceTriangleCount": 512341,
+    "sourceVertexCount": 1070361,
+    "totalDagTriangles": 1023770,
+    "totalClusters": 12877,
+    "totalPages": 1290,
+    "maxLodLevel": 12,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      -130.05442810058594,
+      0.2997054159641266,
+      -3.806462049484253
+    ],
+    "aabbMax": [
+      128.11932373046875,
+      6.668776512145996,
+      249.2952117919922
+    ],
+    "metaPrefixBytes": 1105504,
+    "vgsPackBytes": 10858330,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 24881980
+  },
+  {
+    "id": "ry_city_12",
+    "title": "ry_city_12",
+    "subtitle": "0.54M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 11838674,
+    "sourceTriangleCount": 540951,
+    "sourceVertexCount": 1142651,
+    "totalDagTriangles": 1080974,
+    "totalClusters": 13676,
+    "totalPages": 1371,
+    "maxLodLevel": 12,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      -130.06666564941406,
+      1.2537122964859009,
+      -249.9332733154297
+    ],
+    "aabbMax": [
+      129.23672485351562,
+      7.5069661140441895,
+      2.9756712913513184
+    ],
+    "metaPrefixBytes": 1174192,
+    "vgsPackBytes": 11838674,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 26715190
+  },
+  {
+    "id": "ry_city_13",
+    "title": "ry_city_13",
+    "subtitle": "0.34M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 7337091,
+    "sourceTriangleCount": 344713,
+    "sourceVertexCount": 720449,
+    "totalDagTriangles": 688581,
+    "totalClusters": 8702,
+    "totalPages": 874,
+    "maxLodLevel": 11,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      -129.89540100097656,
+      2.2570927143096924,
+      -503.2568664550781
+    ],
+    "aabbMax": [
+      129.0159149169922,
+      8.563825607299805,
+      -245.157470703125
+    ],
+    "metaPrefixBytes": 747120,
+    "vgsPackBytes": 7337091,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 16911220
+  },
+  {
+    "id": "ry_city_20",
+    "title": "ry_city_20",
+    "subtitle": "0.96M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 19365381,
+    "sourceTriangleCount": 957395,
+    "sourceVertexCount": 1976329,
+    "totalDagTriangles": 1913512,
+    "totalClusters": 24467,
+    "totalPages": 2449,
+    "maxLodLevel": 13,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      122.6423568725586,
+      -0.07179424911737442,
+      242.21607971191406
+    ],
+    "aabbMax": [
+      385.32781982421875,
+      7.067136764526367,
+      498.5093994140625
+    ],
+    "metaPrefixBytes": 2101072,
+    "vgsPackBytes": 19365381,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 45489463
+  },
+  {
+    "id": "ry_city_21",
+    "title": "ry_city_21",
+    "subtitle": "0.57M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 11860804,
+    "sourceTriangleCount": 568038,
+    "sourceVertexCount": 1182924,
+    "totalDagTriangles": 1135065,
+    "totalClusters": 14308,
+    "totalPages": 1435,
+    "maxLodLevel": 12,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      120.16914367675781,
+      0.3326619565486908,
+      -3.6074066162109375
+    ],
+    "aabbMax": [
+      384.6716003417969,
+      7.476085662841797,
+      252.79150390625
+    ],
+    "metaPrefixBytes": 1228816,
+    "vgsPackBytes": 11860804,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 27405933
+  },
+  {
+    "id": "ry_city_22",
+    "title": "ry_city_22",
+    "subtitle": "0.23M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 5144634,
+    "sourceTriangleCount": 231073,
+    "sourceVertexCount": 490875,
+    "totalDagTriangles": 461605,
+    "totalClusters": 5850,
+    "totalPages": 590,
+    "maxLodLevel": 11,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      124.1917724609375,
+      1.279320478439331,
+      -250.75189208984375
+    ],
+    "aabbMax": [
+      381.6986389160156,
+      7.208267688751221,
+      2.385453462600708
+    ],
+    "metaPrefixBytes": 502288,
+    "vgsPackBytes": 5144634,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 11631837
+  },
+  {
+    "id": "ry_city_23",
+    "title": "ry_city_23",
+    "subtitle": "0.35M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 7629496,
+    "sourceTriangleCount": 350287,
+    "sourceVertexCount": 738065,
+    "totalDagTriangles": 699674,
+    "totalClusters": 8864,
+    "totalPages": 889,
+    "maxLodLevel": 11,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      123.30711364746094,
+      2.3047964572906494,
+      -498.0207824707031
+    ],
+    "aabbMax": [
+      381.748046875,
+      9.28892993927002,
+      -243.83164978027344
+    ],
+    "metaPrefixBytes": 760960,
+    "vgsPackBytes": 7629496,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 17412820
+  },
+  {
+    "id": "ry_ground",
+    "title": "ry_ground",
+    "subtitle": "0.18M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 4677388,
+    "sourceTriangleCount": 183008,
+    "sourceVertexCount": 366016,
+    "totalDagTriangles": 365369,
+    "totalClusters": 4529,
+    "totalPages": 457,
+    "maxLodLevel": 10,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      -399.5379638671875,
+      -0.6718994379043579,
+      -518.2139892578125
+    ],
+    "aabbMax": [
+      400.0582275390625,
+      8.133430480957031,
+      515.8502197265625
+    ],
+    "metaPrefixBytes": 388176,
+    "vgsPackBytes": 4677388,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 10293688
+  },
+  {
+    "id": "ry_landmarks",
+    "title": "ry_landmarks",
+    "subtitle": "0.04M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 903463,
+    "sourceTriangleCount": 35126,
+    "sourceVertexCount": 88026,
+    "totalDagTriangles": 69866,
+    "totalClusters": 882,
+    "totalPages": 91,
+    "maxLodLevel": 8,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      -375.0623474121094,
+      1.9321067333221436,
+      -497.76715087890625
+    ],
+    "aabbMax": [
+      381.51873779296875,
+      41.64270782470703,
+      418.6012268066406
+    ],
+    "metaPrefixBytes": 75680,
+    "vgsPackBytes": 903463,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 2077751
+  },
+  {
+    "id": "ry_palm",
+    "title": "ry_palm",
+    "subtitle": "0.00M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 86875,
+    "sourceTriangleCount": 2944,
+    "sourceVertexCount": 5888,
+    "totalDagTriangles": 5344,
+    "totalClusters": 63,
+    "totalPages": 8,
+    "maxLodLevel": 4,
+    "maxPageBytes": 20480,
+    "aabbMin": [
+      -0.36577337980270386,
+      -0.0011119170812889934,
+      -0.38731783628463745
+    ],
+    "aabbMax": [
+      0.41066473722457886,
+      1.0130289793014526,
+      0.3728887438774109
+    ],
+    "metaPrefixBytes": 5616,
+    "vgsPackBytes": 86875,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 158852
+  },
+  {
+    "id": "ry_roads",
+    "title": "ry_roads",
+    "subtitle": "0.27M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 5766847,
+    "sourceTriangleCount": 269138,
+    "sourceVertexCount": 538276,
+    "totalDagTriangles": 537759,
+    "totalClusters": 6505,
+    "totalPages": 655,
+    "maxLodLevel": 11,
+    "maxPageBytes": 24576,
+    "aabbMin": [
+      -456.5818176269531,
+      -0.3004356324672699,
+      -641.5109252929688
+    ],
+    "aabbMax": [
+      549.4812622070312,
+      12.898797988891602,
+      769.3607788085938
+    ],
+    "metaPrefixBytes": 557376,
+    "vgsPackBytes": 5766847,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 12946596
+  },
+  {
+    "id": "ry_towers",
+    "title": "ry_towers",
+    "subtitle": "0.15M-triangle virtualized mesh",
+    "defaultCamera": {
+      "distance": 8,
+      "azimuth": 0.7,
+      "elevation": 0.4,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fileSizeBytes": 2973289,
+    "sourceTriangleCount": 151887,
+    "sourceVertexCount": 304217,
+    "totalDagTriangles": 303259,
+    "totalClusters": 3672,
+    "totalPages": 372,
+    "maxLodLevel": 10,
+    "maxPageBytes": 20480,
+    "aabbMin": [
+      -296.7116394042969,
+      0.739006519317627,
+      -482.1044921875
+    ],
+    "aabbMax": [
+      235.56423950195312,
+      30.51117515563965,
+      455.3572082519531
+    ],
+    "metaPrefixBytes": 315696,
+    "vgsPackBytes": 2973289,
+    "metaPackBytes": 0,
+    "rawVgmBytes": 7060797
+  }
+]

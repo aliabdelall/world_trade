@@ -98,3 +98,8 @@ kbd{display:inline-block;min-width:22px;text-align:center;font:600 12px Inter,sa
 .pad button[data-ctl^=tilt]{font-size:13px}
 .pad button.on{background:var(--acc);border-color:var(--acc)}
 @media (max-width:700px){.fly-fab{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px));right:12px}}
+
+.ultra-link{display:block;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line,#0002);border-radius:7px;color:inherit;text-decoration:none}
+.ultra-link b{display:block;font:600 14px Inter,sans-serif}
+.ultra-link span{display:block;font-size:12px;opacity:.7;margin-top:2px}
+.ultra-link:hover{border-color:var(--acc)}

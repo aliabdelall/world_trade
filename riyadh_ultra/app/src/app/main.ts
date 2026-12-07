@@ -48,6 +48,10 @@ async function main() {
   const renderer = new VirtualMeshRenderer(canvas);
   try { await renderer.init(); } catch (e) { return fail('WebGPU initialisation failed: ' + (e as Error).message); }
   renderer.registerSceneFactory('riyadh_ultra', buildRiyadhScene);
+  // shared GPU page pool for all 17 streamed assets. The engine default (24 MB) is sized for single
+  // studio scans; at 5M source tris it forces coarse LODs even next to the camera. ?mem=N overrides.
+  const memQ = Number(new URLSearchParams(location.search).get('mem'));
+  renderer.settings.memoryBudgetMB = memQ > 0 ? memQ : matchMedia('(pointer:coarse)').matches ? 96 : 192;
   try { await renderer.loadAsset('riyadh_ultra'); } catch (e) { return fail('Could not load the city: ' + (e as Error).message); }
   (window as any).__ultra = renderer;
   (window as any).__step = async (n: number) => {

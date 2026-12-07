@@ -29,7 +29,7 @@ const add = (a: readonly number[], b: readonly number[]): Vec3 => [a[0] + b[0], 
 /** camera bookmarks, in engine units (1 = 10 m) */
 export const RIYADH_BOOKMARKS: SceneCameraBookmark[] = [
   { id: 'olaya', label: 'Olaya skyline', eye: add(L.kc.ground, [-38, 14, 42]), target: add(L.kc.ground, [0, 10, 0]), fovYDeg: 46 },
-  { id: 'kc', label: 'Kingdom Centre', eye: add(L.kc.ground, [-14, 12, 22]), target: add(L.kc.ground, [0, 16, 0]), fovYDeg: 44 },
+  { id: 'kc', label: 'Kingdom Centre', eye: add(L.kc.ground, [13, 14, 23]), target: add(L.kc.ground, [0, 19, 0]), fovYDeg: 48 },
   { id: 'fa', label: 'Al Faisaliah', eye: add(L.fa.ground, [16, 8, 18]), target: add(L.fa.ground, [0, 12, 0]), fovYDeg: 44 },
   { id: 'kafd', label: 'KAFD', eye: add(L.kafd.ground, [30, 14, 34]), target: add(L.kafd.ground, [0, 10, 0]), fovYDeg: 48 },
   { id: 'street', label: 'Street level', eye: add(L.kc.ground, [-24, 0.35, 30]), target: add(L.kc.ground, [0, 6, 0]), fovYDeg: 55 },
@@ -55,7 +55,7 @@ export function buildRiyadhScene(): VirtualMeshSceneDefinition {
     id: a.id,
     ...ATLAS,
     hasUvs: true,
-    poolBudgetMB: a.id === 'ry_ground' ? 40 : a.id === 'ry_palm' ? 8 : 36,
+    poolBudgetMB: 0,   // unused by the engine; the shared pool is settings.memoryBudgetMB (set in main.ts)
     albedoTint: [1.0, 1.0, 1.0],
     roughnessScale: 1.0,
     triScale: 1.0,

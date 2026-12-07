@@ -1,1 +1,40 @@
-{"headers":[{"source":"/data/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=86400"}]}]}
+{
+ "headers": [
+  {
+   "source": "/data/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=86400"
+    }
+   ]
+  },
+  {
+   "source": "/ultra/static-assets/(vgs|meta|tex)/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/ultra/assets/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/ultra/static-assets/catalog.json",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=60"
+    }
+   ]
+  }
+ ]
+}

@@ -24,6 +24,11 @@ p = 'tools/pack-static.mjs'; s = open(p).read()
 s = re.sub(r"const worldDefs = \[.*?\];", "const worldDefs = [\n    ['riyadh_ultra', 'riyadh-scene.ts'],\n  ];", s, flags=re.S)
 s = s.replace("const studioIds = new Set(['basalt_citadel', 'obsidian_reliquary']);", "const studioIds = new Set();")
 open(p, 'w').write(s)
+# upstream fix: stale-victim buckets can hold null slots under eviction pressure (full-density city);
+# treat a null slot as "not a victim" instead of dereferencing it
+sp = 'src/engine/shared-pool.ts'; s = open(sp).read()
+if "(!v || vMark" not in s: s = re.sub(r"vMark\[([^\s\[\]]+(?:\[[^\]]+\])?)\.id\] !== vGen", lambda m: f"(!{m[1]} || vMark[{m[1]}.id] !== vGen)", s)
+open(sp, 'w').write(s)
 v = 'vite.config.ts'; s = open(v).read()
 if "base:" not in s: s = s.replace("export default defineConfig({", "export default defineConfig({\n  base: process.env.ULTRA_BASE || '/ultra/',")
 open(v, 'w').write(s)
