@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Riyadh Ultra</title>
+<meta name="description" content="Fly through Olaya and KAFD in WebGPU: every window, slab, parapet and rooftop water tank is real geometry, streamed on demand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/app/styles.css">
+</head>
+<body>
+<canvas id="gpu" aria-label="3D view of Riyadh"></canvas>
+
+<header class="brand">
+  <h1>Riyadh Ultra</h1>
+  <p>Olaya and KAFD with every window modelled · <a href="../">2D/3D map</a></p>
+</header>
+
+<section class="stats" aria-label="Live statistics">
+  <div><b id="m-vis">–</b><small>triangles drawn</small></div>
+  <div><b id="m-src">–</b><small>in the city</small></div>
+  <div><b id="m-fps">–</b><small>fps</small></div>
+  <div><b id="m-net">–</b><small>streamed</small></div>
+  <div><b id="m-alt">–</b><small>altitude</small></div>
+</section>
+
+<nav class="places" aria-label="Places">
+  <button id="tour" class="tour" aria-pressed="false">Cinematic tour</button>
+  <div id="bookmarks" class="bookmarks"></div>
+</nav>
+
+<aside id="help" class="help">
+  <p><b>Fly</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · <b>up / down</b> <kbd>E</kbd><kbd>Q</kbd> · <b>fast</b> <kbd>Shift</kbd> · <b>look</b> drag · <b>zoom</b> wheel · <kbd>H</kbd> hides this</p>
+  <p class="small"><span id="m-bld">–</span> buildings from OpenStreetMap and Microsoft footprints, heights mostly estimated · <span id="m-palms">–</span> palms · procedural facades, not photogrammetry · engine: <a href="https://github.com/ericflo/webgpu-virtual-mesh" target="_blank" rel="noopener">webgpu-virtual-mesh</a> (Apache-2.0)</p>
+</aside>
+
+<div class="touch" aria-label="Flight controls">
+  <div id="stick" class="stick" aria-label="Move"><div id="knob" class="knob"></div></div>
+  <div class="pad">
+    <button data-k="up" aria-label="Climb">▲</button>
+    <button data-k="down" aria-label="Descend">▼</button>
+  </div>
+</div>
+
+<div id="loading" class="loading">Loading the city…</div>
+<div id="fallback" class="fallback" hidden>
+  <h2>Riyadh Ultra needs WebGPU</h2>
+  <p id="fallback-msg"></p>
+  <p><a href="../">Open the standard 3D map instead</a></p>
+</div>
+
+<script type="module" src="/src/app/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+:root{--ink:#f6efe3;--mut:#cbbfa9;--acc:#e2571b;--glass:rgba(20,17,13,.72);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#cdb995;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+a{color:#ffb38f}
+h1{font:780 30px/1 Archivo,sans-serif;font-stretch:78%;letter-spacing:-.01em;margin:0}
+.brand{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:calc(14px + env(safe-area-inset-left,0px));background:var(--glass);padding:10px 14px;border-radius:10px;border:1px solid var(--line);backdrop-filter:blur(6px)}
+.brand p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.stats{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));display:flex;gap:2px;background:var(--glass);padding:6px;border-radius:10px;border:1px solid var(--line);backdrop-filter:blur(6px)}
+.stats div{display:flex;flex-direction:column;align-items:center;padding:2px 10px;min-width:70px}
+.stats b{font:700 19px Archivo,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats small{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.places{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;max-width:min(560px,calc(100% - 28px))}
+.bookmarks{display:flex;flex-wrap:wrap;gap:6px}
+.places button{font:600 13.5px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;backdrop-filter:blur(6px)}
+.places button:hover{border-color:var(--acc)}
+.tour{align-self:flex-start;background:var(--acc)!important;border-color:var(--acc)!important}
+.tour[aria-pressed=true]::after{content:" · stop"}
+.help{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:min(520px,calc(100% - 28px));background:var(--glass);padding:10px 14px;border-radius:10px;border:1px solid var(--line);backdrop-filter:blur(6px)}
+.help p{margin:0}.help .small{margin-top:6px;color:var(--mut);font-size:12px}
+kbd{display:inline-block;min-width:20px;text-align:center;font:600 11.5px Inter,sans-serif;padding:0 4px;margin:0 1px;border:1px solid #8a7e6c;border-bottom-width:2px;border-radius:4px}
+.loading,.fallback{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--glass);padding:16px 22px;border-radius:12px;border:1px solid var(--line);font-weight:600;max-width:calc(100% - 32px)}
+.fallback h2{font:760 24px Archivo,sans-serif;font-stretch:82%;margin:0 0 6px}
+.fallback p{font-weight:400}
+.touch{display:none}
+@media (pointer:coarse){
+  .touch{display:block}
+  .help{display:none}
+  .places{bottom:auto;top:calc(110px + env(safe-area-inset-top,0px))}
+  .places button{min-height:36px;font-size:12.5px;padding:0 12px}
+}
+.stick{position:fixed;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:140px;height:140px;border-radius:50%;background:rgba(20,17,13,.45);border:2px solid rgba(255,255,255,.55);touch-action:none}
+.knob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(255,255,255,.9)}
+.pad{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.pad button{width:68px;height:60px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(20,17,13,.55);color:#fff;font:700 22px Inter,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button.on{background:var(--acc);border-color:var(--acc)}
+@media (max-width:760px){
+  h1{font-size:24px}.brand p{font-size:12px}
+  .brand{right:14px}
+  .stats{top:auto;bottom:calc(190px + env(safe-area-inset-bottom,0px));left:50%;right:auto;transform:translateX(-50%)}
+  .stats div{min-width:54px;padding:2px 5px}.stats b{font-size:15px}.stats small{font-size:9px}
+  .stats div:nth-child(5){display:none}
+  .places{top:calc(96px + env(safe-area-inset-top,0px));bottom:auto}
+}
