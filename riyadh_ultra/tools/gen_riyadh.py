@@ -179,7 +179,7 @@ def roof_tris(poly, z):
         T.append([(c[0][0], c[0][1], z), (c[1][0], c[1][1], z), (c[2][0], c[2][1], z)])
     return np.array(T) if T else np.zeros((0, 3, 3))
 
-def building(m, b, tower):
+def building(m, b, tower, detail=True):
     poly = b["poly"]; cls = b["cls"] if b["cls"] in STYLE else "stone"
     h = float(b["h"]); mh = float(b.get("mh") or 0.0)
     if tower and cls not in ("glass", "wtc"): cls = "office"
@@ -211,14 +211,14 @@ def building(m, b, tower):
                                  (p[0] - w2[0] + o[0], p[1] - w2[1] + o[1], zt), (p[0] - w2[0], p[1] - w2[1], zt)])
                     fins.append([(p[0] + w2[0] + o[0], p[1] + w2[1] + o[1], gz + 4), (p[0] + w2[0], p[1] + w2[1], gz + 4),
                                  (p[0] + w2[0], p[1] + w2[1], zt), (p[0] + w2[0] + o[0], p[1] + w2[1] + o[1], zt)])
-        if slabs and nfl > 1:   # floor slab bands, every floor
+        if slabs and nfl > 1 and detail:   # floor slab bands, every floor
             for k in range(1, nfl):
                 z = gz + mh + k * fh; o = nrm * (0.45 if curtain else 0.18); hb = 0.22 if curtain else 0.16
                 A = (a[0] + o[0], a[1] + o[1]); B = (bb[0] + o[0], bb[1] + o[1])
                 slabQ.append([(A[0], A[1], z), (B[0], B[1], z), (B[0], B[1], z + hb), (A[0], A[1], z + hb)])      # front
                 slabQ.append([(a[0], a[1], z + hb), (A[0], A[1], z + hb), (B[0], B[1], z + hb), (bb[0], bb[1], z + hb)])  # top
                 slabQ.append([(bb[0], bb[1], z), (B[0], B[1], z), (A[0], A[1], z), (a[0], a[1], z)])                  # bottom
-        if curtain or L < bay * 0.8: continue
+        if curtain or not detail or L < bay * 0.8: continue
         nb = int(L / bay)
         floors = np.arange(nfl)
         cen = (np.arange(nb) + 0.5) * L / nb
@@ -242,7 +242,6 @@ def building(m, b, tower):
         A0 = pa - ex; B0 = pb + ex; A1 = A0 + lo; B1 = B0 + lo; zl = ztop + 0.05; zh = ztop + 0.25
         lint.append(np.stack([np.c_[A1, zl], np.c_[B1, zl], np.c_[B1, zh], np.c_[A1, zh]], 1))
         lint.append(np.stack([np.c_[A0, zh], np.c_[A1, zh], np.c_[B1, zh], np.c_[B0, zh]], 1))
-        lint.append(np.stack([np.c_[B0, zl], np.c_[B1, zl], np.c_[A1, zl], np.c_[A0, zl]], 1))
     if not walls: return
     W = np.array(walls); aow = np.array([0.62, 0.62, 1, 1.0])
     m.quads(W, wreg_i, ao=aow)
@@ -268,7 +267,7 @@ def building(m, b, tower):
     if len(T): m.tris(T, REGION["roof"], ao=0.95)
     # rooftop equipment
     area = inner.area
-    if cls in ("villa", "stone", "apt", "low") and area > 40:
+    if cls in ("villa", "stone", "apt", "low") and area > 40 and (detail or RNG.random() < 0.35):
         core = inner.buffer(-1.6)
         if not core.is_empty and core.area > 4:
             minx, miny, maxx, maxy = core.bounds
@@ -309,17 +308,26 @@ print(f"buildings {len(blds):,} | box {X1-X0:.0f} x {Y1-Y0:.0f} m | zbase {ZBASE
 
 # spatial tiles: 2 x 3 for ordinary buildings (keeps each streamed asset < ~30 MB)
 TX, TY = 2, 3
+# detail tier: full facades near the Faisaliah -> Kingdom Centre -> KAFD corridor or for mid/high-rise;
+# elsewhere walls + roof + parapet only (keeps the full city inside the ~100 MB static budget)
+from shapely.geometry import LineString
+CORR = LineString([((lon - LON0) * KX, (lat - LAT0) * RDEG) for lon, lat in
+                   [(46.68501, 24.69020), (46.67441, 24.71135), (46.6560, 24.7400), (46.64153, 24.76369)]])
+DETAIL_M = float(os.environ.get("DETAIL_M", "900"))
+ndet = 0
 tiles = {(i, j): Mesh(f"ry_city_{i}{j}") for i in range(TX) for j in range(TY)}
 towers = Mesh("ry_towers")
 for k, b in enumerate(blds):
     c = b["poly"].centroid
     tower = b["h"] > 40 or b["cls"] in ("glass", "wtc")
-    if tower: building(towers, b, True)
+    det = b["h"] > 20 or CORR.distance(c) < DETAIL_M; ndet += det
+    if tower: building(towers, b, True, det)
     else:
         i = min(TX - 1, int((c.x - X0) / (X1 - X0) * TX)); j = min(TY - 1, int((c.y - Y0) / (Y1 - Y0) * TY))
-        building(tiles[(i, j)], b, False)
+        building(tiles[(i, j)], b, False, det)
     if k % 5000 == 0: print(f"  {k:,}/{len(blds):,} buildings, {sum(t.nt for t in tiles.values()) + towers.nt:,} tris, {time.time()-t0:.0f}s")
 
+print(f"  detailed facades: {ndet:,}/{len(blds):,}")
 # landmarks: hand-modelled towers + skywalks + elevated rail guideways
 lm = Mesh("ry_landmarks")
 T = H["tris"].astype(np.float64); R = H["region"]
@@ -389,9 +397,9 @@ for r in S["roads"]:
         Qs = np.stack([np.c_[Rp[:-1], gz[:-1] - 1.2], np.c_[Rp[1:], gz[1:] - 1.2], np.c_[Rp[1:], gz[1:]], np.c_[Rp[:-1], gz[:-1]]], 1)
         rd.quads(Qs, REGION["concrete"], ao=0.85)
 
-# terrain: 12 m grid, sand / grass from OSM areas
+# terrain: 30 m grid (Riyadh is flat at this scale), sand / grass from OSM areas
 gt = Mesh("ry_ground")
-G = 12.0
+G = float(os.environ.get("GROUND_M", "30"))
 xs = np.arange(X0 - 200, X1 + 200 + G, G); ys = np.arange(Y0 - 200, Y1 + 200 + G, G)
 XX, YY = np.meshgrid(xs, ys); ZZ = ground(XX, YY) - 0.05
 from matplotlib.path import Path as MPath
