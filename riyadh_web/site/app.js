@@ -111,7 +111,9 @@ async function loadTrees() {
 
 // ------------------------------------------------------------------ landmark towers (three.js custom layer)
 const heroLayer = (() => {
-  let renderer, scene, camera, groups = {};
+  let renderer, scene, camera, groups = {}, m_;
+  // Saqr, the guide falcon (data/saqr.glb: skinned, clips flap / glide / look, faces -Z, ~0.62 m long)
+  const bird = { obj: null, mixer: null, act: {}, cur: null, show: true, t: 0, prev: null, brg: null, roll: 0, pitch: 0, hs: 0, vs: 0, flapT: 0, nextBurst: 4 };
   const mc = maplibregl.MercatorCoordinate.fromLngLat(ORIGIN, 0), s = mc.meterInMercatorCoordinateUnits();
   const base = new THREE.Matrix4().makeTranslation(mc.x, mc.y, mc.z).scale(new THREE.Vector3(s, -s, s)).multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2));
   const SITES = { kc: [46.67441, 24.71135], fa: [46.68501, 24.69020], pif: [46.64153, 24.76369] };
@@ -119,7 +121,7 @@ const heroLayer = (() => {
   return {
     id: "heroes", type: "custom", renderingMode: "3d",
     onAdd(m, gl) {
-      camera = new THREE.Camera(); scene = new THREE.Scene();
+      m_ = m; camera = new THREE.Camera(); scene = new THREE.Scene();
       const d = new THREE.DirectionalLight(0xfff1dc, 2.6);
       const az = SUN.az * Math.PI / 180, el = SUN.el * Math.PI / 180;   // model space: x east, y up, z south
       d.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)); scene.add(d);
@@ -132,14 +134,71 @@ const heroLayer = (() => {
         [...g.scene.children].forEach(o => groups[siteOf(o.name.toLowerCase())].add(o));
         this.updateElevation(); m.triggerRepaint();
       });
+      new GLTFLoader().load("data/saqr.glb", g => {
+        bird.obj = g.scene; bird.obj.visible = false; bird.obj.rotation.order = "YXZ"; scene.add(bird.obj);
+        bird.obj.traverse(o => { if (o.isMesh) o.frustumCulled = false; });   // skinned bounds lag the animation
+        bird.mixer = new THREE.AnimationMixer(bird.obj);
+        for (const c of g.animations) bird.act[c.name] = bird.mixer.clipAction(c);
+        bird.act.look.setLoop(THREE.LoopOnce, 1); bird.act.look.clampWhenFinished = false;
+        bird.mixer.addEventListener("finished", () => this.play("glide", 0.6));
+        this.play("glide", 0);
+      });
     },
     updateElevation() {
       for (const [k, ll] of Object.entries(SITES)) if (groups[k]) groups[k].position.y = (map.getTerrain() ? map.queryTerrainElevation(ll) : 0) || 0;
     },
+    play(name, fade = 0.35) {
+      const a = bird.act[name]; if (!a || bird.cur === a) return;
+      a.reset().setEffectiveWeight(1).play();
+      if (bird.cur) bird.cur.crossFadeTo(a, fade, false);
+      bird.cur = a;
+    },
+    get bird() { return bird; },
+    cue(name) { if (bird.obj?.visible) this.play(name, 0.25); },
+    toggleBird(v) { bird.show = v ?? !bird.show; m_.triggerRepaint(); return bird.show; },
+    // place the bird a fixed fraction of the way down the view ray, so it keeps a constant screen size at any altitude
+    updateBird() {
+      const now = performance.now() / 1000, dt = Math.min(0.1, bird.t ? now - bird.t : 0); bird.t = now;
+      const active = bird.show && (window.__fly?.on || touring);
+      bird.obj.visible = active;
+      if (!active) { bird.prev = null; return false; }
+      // With terrain on, MapLibre's custom-layer space measures height relative to the terrain under the screen
+      // centre (transform.elevation); queryTerrainElevation() uses the same datum. MapLibre 4 has no
+      // getFreeCameraOptions(), so take the camera from transform.getCameraPosition() (altitude above sea level).
+      const cam = map.transform.getCameraPosition(), c = map.getCenter(), e0 = map.getTerrain() ? map.transform.elevation || 0 : 0;
+      const cp = maplibregl.MercatorCoordinate.fromLngLat(cam.lngLat, cam.altitude - e0);
+      const tc = maplibregl.MercatorCoordinate.fromLngLat(c, 0);
+      const F = 0.16, p = { x: cp.x + (tc.x - cp.x) * F, y: cp.y + (tc.y - cp.y) * F, z: cp.z + (tc.z - cp.z) * F };
+      const dist = Math.hypot(tc.x - cp.x, tc.y - cp.y, tc.z - cp.z) * F / s;          // metres camera -> bird
+      p.z -= dist * 0.05 * s;                                                           // sit a little below the screen centre
+      bird.obj.position.set((p.x - mc.x) / s, p.z / s, (p.y - mc.y) / s);
+      bird.obj.scale.setScalar(dist * 0.2);
+      // motion cues from the camera itself: turn rate -> bank, climb rate -> pitch and wingbeats
+      const brg = map.getBearing();
+      if (bird.prev && dt > 0) {
+        let dB = brg - bird.brg; dB = ((dB + 540) % 360) - 180;
+        const hs = Math.hypot(cp.x - bird.prev.x, cp.y - bird.prev.y) / s / dt, vs = (cp.z - bird.prev.z) / s / dt;
+        const k = Math.min(1, dt * 3);
+        bird.roll += (Math.max(-0.75, Math.min(0.75, -dB / dt * 0.012)) - bird.roll) * k;
+        bird.pitch += (Math.max(-0.35, Math.min(0.35, vs / Math.max(30, hs) * 0.8)) - bird.pitch) * k;
+        const accel = (hs - bird.hs) / dt; bird.hs += (hs - bird.hs) * k; bird.vs += (vs - bird.vs) * k;
+        const moving = bird.hs > 3;
+        if (moving) bird.nextBurst -= dt;
+        if (bird.vs > 4 || accel > 20 || (moving && bird.nextBurst < 0)) { bird.flapT = 1.4; bird.nextBurst = 5 + Math.random() * 4; }
+        if (bird.cur !== bird.act.look) this.play((bird.flapT -= dt) > 0 ? "flap" : "glide", 0.5);
+      }
+      bird.prev = { x: cp.x, y: cp.y, z: cp.z }; bird.brg = brg;
+      bird.obj.rotation.set(bird.pitch, -brg * Math.PI / 180, bird.roll);
+      bird.mixer.update(dt);
+      return true;
+    },
     render(gl, matrix) {
       if (!renderer) return;
+      this.updateElevation();   // heights are relative to the terrain under the screen centre, which changes as the camera moves
+      const animating = bird.obj && this.updateBird();
       camera.projectionMatrix = new THREE.Matrix4().fromArray(matrix).multiply(base);
       renderer.resetState(); renderer.render(scene, camera);
+      if (animating) map.triggerRepaint();   // keep the wingbeat running while the map is otherwise still
     },
   };
 })();
@@ -238,6 +297,7 @@ async function tour() {
     $("cap-text").textContent = `${l.name}${l.h ? " · " + l.h : ""}: ${l.text}`;
     flyToLandmark(l, 5200); await sleep(5400);
     if (!touring) break;
+    heroLayer.cue("look");
     map.easeTo({ bearing: map.getBearing() + 70, duration: 6000, easing: t => t }); await sleep(6200);
   }
   touring = false; $("caption").hidden = true;
@@ -349,6 +409,7 @@ const fly = (() => {
   addEventListener("keydown", e => {
     if (!on || typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.code === "Escape") { stop(); return; }
+    if (e.code === "KeyB" && !e.repeat) { birdBtn(heroLayer.toggleBird()); return; }
     if (ALL.has(e.code)) { keys.add(e.code); e.preventDefault(); }
   });
   addEventListener("keyup", e => keys.delete(e.code));
@@ -380,7 +441,9 @@ const fly = (() => {
     btn.addEventListener("contextmenu", e => e.preventDefault());
   });
 
+  const birdBtn = v => { $("fly-bird").textContent = v ? "Falcon: on" : "Falcon: off"; $("fly-bird").setAttribute("aria-pressed", String(v)); };
+  $("fly-bird").onclick = () => birdBtn(heroLayer.toggleBird());
   $("fly").onclick = start; $("fly-fab").onclick = start; $("fly-exit").onclick = stop;
   return { start, stop, get on() { return on; } };
 })();
-window.__fly = fly;
+window.__fly = fly; window.__hero = heroLayer; window.__map = map;

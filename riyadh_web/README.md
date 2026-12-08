@@ -19,6 +19,16 @@ Height provenance (shown in-app under Layers → "Colour by height source"):
 181 measured OSM tags (0.24%), 40,746 OSM footprints with rule-based heights (54.0%), 34,509 Microsoft footprints with rule-based heights (45.7%), 28 KAFD towers by rule.
 Individual heights are therefore approximate; the UI states this rather than hiding it.
 
+## Saqr, the guide falcon (`site/data/saqr.glb`, 98 KB, built by `tools/make_guide_falcon.py`)
+Original stylised falcon, modelled, rigged (10-joint skin) and animated procedurally in Blender (bpy), following the
+brief → stills → motion gates of the procedural-blender-animation skill (MIT, remi-kailli). Clips: `flap` (20 f, 1.5 Hz),
+`glide` (90 f), `look` (60 f). In fly mode and the guided tour it rides 16% of the way down the view ray at a constant
+screen size, banks with the turn rate, pitches with the climb rate, flaps on climbs / acceleration / every 5–9 s, and
+plays `look` on arrival at each tour stop. Toggle: HUD button or <kbd>B</kbd>.
+
+## Riyadh Ultra (`site/ultra/`, WebGPU)
+Prebuilt static output of `../riyadh_ultra` (see that folder for the generator and engine patches); linked from the Places tab.
+
 ## Verified (headless Chromium + SwiftShader)
 Extrusions, terrain, trees, POIs, landmark GLB placement, building/POI cards, search (with distance hints to disambiguate same-name places), height-source legend, phone bottom sheet. No page errors.
 
@@ -26,3 +36,5 @@ Extrusions, terrain, trees, POIs, landmark GLB placement, building/POI cards, se
 - Sentinel-2 at 10 m blurs below ~z15; buildings carry the close-up views.
 - First load fetches ~3.4 MB gzipped GeoJSON; vector tiles (PMTiles) would cut this if the area grows.
 - Landmark models are approximations, not survey-grade.
+- With terrain on, MapLibre's custom-layer heights are relative to the terrain under the screen centre; the landmark
+  groups and the falcon are therefore re-placed every frame.

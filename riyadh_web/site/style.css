@@ -103,3 +103,4 @@ kbd{display:inline-block;min-width:22px;text-align:center;font:600 12px Inter,sa
 .ultra-link b{display:block;font:600 14px Inter,sans-serif}
 .ultra-link span{display:block;font-size:12px;opacity:.7;margin-top:2px}
 .ultra-link:hover{border-color:var(--acc)}
+.hud-bird{background:var(--card);color:var(--ink);border:1px solid var(--line)}
