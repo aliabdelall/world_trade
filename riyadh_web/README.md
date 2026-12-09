@@ -31,8 +31,11 @@ plays `look` on arrival at each tour stop. Toggle: HUD button or <kbd>B</kbd>.
   Ring heights are metres above the terrain under each ring. A ring counts when the falcon crosses its plane, in
   order, within R of its centre; a crossing outside R shows "Missed".
 - **Clock**: simulated flight time (the fly loop's dt, capped at 0.1 s per frame), not wall time, so a device that
-  drops below 10 fps is slowed down but not penalised. Medal thresholds: see `MEDALS` in `race.js` (set from
-  autopilot runs, below).
+  drops below 10 fps is slowed down but not penalised.
+- **Medals** (gold / silver / bronze = 0.80 / 1.05 / 1.40 × one autopilot run, headless): Olaya Glide 36 / 47 / 63 s
+  (autopilot 44.9 s), Towers Run 81 / 106 / 141 s (100.7 s), The Needle 110 / 144 / 192 s (137.0 s). One run per
+  course from a simple pursuit autopilot (`window.__race.autopilot = true`), so these are a first calibration, not
+  human data; revisit once real times exist.
 - **Challenge links**: a finished run is encoded as `#race=<base64url(deflate-raw(header + 5 Hz samples))>`;
   samples are int16 x/y/alt (m, relative to ring 1) + uint8 heading. Opening the link offers to race that run as a
   translucent ghost. Nothing is sent to a server; best times live in `localStorage` (`saqr.best.<course>`).

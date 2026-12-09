@@ -30,7 +30,7 @@ export const COURSES = [
             [46.6540, 24.7330, 130], [46.6480, 24.7440, 160], [46.6440, 24.7540, 200], [46.64153, 24.76369, 430]] },
 ];
 // medal thresholds in seconds (gold, silver, bronze), set from measured autopilot runs (see README)
-const MEDALS = { olaya: [34, 44, 60], towers: [70, 90, 120], needle: [80, 105, 140] };
+const MEDALS = { olaya: [36, 47, 63], towers: [81, 106, 141], needle: [110, 144, 192] };
 for (const c of COURSES) c.medals = MEDALS[c.id];
 
 const KY = 110574;
