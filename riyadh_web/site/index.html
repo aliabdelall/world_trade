@@ -36,6 +36,7 @@
       <button id="tour" class="primary">Guided tour</button>
       <button id="fly" class="primary alt">Fly over Riyadh</button>
     </div>
+    <button id="race-open" class="primary race-btn">Falcon race: time trials</button>
     <a class="ultra-link" href="/ultra/">
       <b>Riyadh Ultra 3D</b>
       <span>41,653 buildings, 5.2M-triangle streamed city (WebGPU: recent Chrome, Edge or Safari)</span>
@@ -77,13 +78,46 @@
 <div id="caption" class="caption" hidden><span id="cap-text"></span><button id="stop">Stop tour</button></div>
 <button id="fly-fab" class="fly-fab" aria-label="Fly over Riyadh">Fly</button>
 
+<div id="countdown" class="countdown" hidden aria-live="assertive"></div>
+<section id="race-result" class="race-modal" hidden aria-live="polite"></section>
+<section id="race-panel" class="race-modal race-panel" hidden aria-labelledby="race-title">
+  <button id="race-close" class="x" aria-label="Close">×</button>
+  <h2 id="race-title">Falcon time trials</h2>
+  <p class="rp-sub">Fly Saqr through every ring in order. Best times and ghosts stay in this browser; share a run as a challenge link.</p>
+  <p id="race-note" class="rp-note" hidden></p>
+  <label class="rp-name">Your name on challenge links <input id="race-name" maxlength="20" autocomplete="nickname" placeholder="optional"></label>
+  <ul id="race-list" class="race-list"></ul>
+  <div class="rp-hand"><button data-hand-toggle class="primary alt" aria-pressed="false">Hand control</button>
+    <span>Steer with your hand via the webcam: open hand flies, move to steer and climb, pinch to boost, fist to hover. Video is processed on this device and never uploaded.</span></div>
+</section>
+<section id="challenge" class="race-modal" hidden aria-live="polite">
+  <h2>Falcon race challenge</h2><p id="ch-text"></p>
+  <div class="rr-btns"><button id="ch-go" class="primary">Race their ghost</button><button id="ch-no" class="primary alt">Not now</button></div>
+</section>
+<div id="handbox" class="handbox" hidden>
+  <div class="hb-view"><video id="hand-video" playsinline muted></video><canvas id="hand-canvas"></canvas></div>
+  <p id="hand-status" class="hb-status" aria-live="polite"></p>
+  <div class="hb-btns"><button id="hand-recentre" title="Re-centre (C)">Recentre</button><button id="hand-off">Turn off</button></div>
+</div>
 <div id="flyhud" class="flyhud" hidden>
+  <div class="hud-stack">
   <div class="hud-top">
     <span class="hud-stat"><b id="hud-alt">–</b><small>altitude</small></span>
     <span class="hud-stat"><b id="hud-hdg">–</b><small>heading</small></span>
     <span class="hud-stat"><b id="hud-spd">–</b><small>speed</small></span>
     <button id="fly-bird" class="hud-exit hud-bird" aria-pressed="true" title="Show or hide Saqr, the guide falcon (B)">Falcon: on</button>
+    <button data-hand-toggle class="hud-exit hud-bird" aria-pressed="false" title="Steer with your hand through the webcam (H)">Hand control</button>
     <button id="fly-exit" class="hud-exit">Exit flight</button>
+  </div>
+  <div id="racehud" class="racehud" hidden>
+    <span class="rh-course" id="rh-course"></span>
+    <span class="rh-time" id="rh-time">0:00.00</span>
+    <span class="rh-rings"><b id="rh-rings">0/0</b><small>rings</small></span>
+    <span class="rh-next"><i id="rh-arrow" class="rh-arrow" aria-hidden="true">▲</i><b id="rh-dist">–</b><small id="rh-dz"></small></span>
+    <span class="rh-ghost" id="rh-ghost" hidden></span>
+    <span class="rh-miss" id="rh-miss" hidden>Missed the ring: turn back</span>
+    <button id="rh-quit" class="rh-quit" title="Abandon the race">Quit race</button>
+  </div>
   </div>
   <p class="keys">
     <span><kbd>W</kbd><kbd>S</kbd> forward / back</span>
@@ -93,6 +127,8 @@
     <span><kbd>T</kbd><kbd>G</kbd> look up / down</span>
     <span><kbd>Shift</kbd> boost</span>
     <span><kbd>B</kbd> falcon</span>
+    <span><kbd>H</kbd> hand control</span>
+    <span><kbd>X</kbd> restart race</span>
     <span><kbd>Esc</kbd> exit</span>
   </p>
   <div class="touch" aria-label="Flight controls">

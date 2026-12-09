@@ -2,6 +2,8 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { initHandControl } from "./hand.js";
+import { initRace } from "./race.js";
 
 const ORIGIN = [46.685, 24.730];                 // local model origin (metres, x east / y north)
 const SUN = { az: 164, el: 33 };                  // measured from Kingdom Centre's shadow in satellite imagery
@@ -113,7 +115,8 @@ async function loadTrees() {
 const heroLayer = (() => {
   let renderer, scene, camera, groups = {}, m_;
   // Saqr, the guide falcon (data/saqr.glb: skinned, clips flap / glide / look, faces -Z, ~0.62 m long)
-  const bird = { obj: null, mixer: null, act: {}, cur: null, show: true, t: 0, prev: null, brg: null, roll: 0, pitch: 0, hs: 0, vs: 0, flapT: 0, nextBurst: 4 };
+  const bird = { obj: null, mixer: null, act: {}, cur: null, show: true, t: 0, prev: null, brg: null, roll: 0, pitch: 0, hs: 0, vs: 0, flapT: 0, nextBurst: 4, gltf: null, geo: null, scale: 1 };
+  const hooks = new Set();   // per-frame callbacks (race rings, ghost); return true to keep repainting
   const mc = maplibregl.MercatorCoordinate.fromLngLat(ORIGIN, 0), s = mc.meterInMercatorCoordinateUnits();
   const base = new THREE.Matrix4().makeTranslation(mc.x, mc.y, mc.z).scale(new THREE.Vector3(s, -s, s)).multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2));
   const SITES = { kc: [46.67441, 24.71135], fa: [46.68501, 24.69020], pif: [46.64153, 24.76369] };
@@ -135,7 +138,7 @@ const heroLayer = (() => {
         this.updateElevation(); m.triggerRepaint();
       });
       new GLTFLoader().load("data/saqr.glb", g => {
-        bird.obj = g.scene; bird.obj.visible = false; bird.obj.rotation.order = "YXZ"; scene.add(bird.obj);
+        bird.gltf = g; bird.obj = g.scene; bird.obj.visible = false; bird.obj.rotation.order = "YXZ"; scene.add(bird.obj);
         bird.obj.traverse(o => { if (o.isMesh) o.frustumCulled = false; });   // skinned bounds lag the animation
         bird.mixer = new THREE.AnimationMixer(bird.obj);
         for (const c of g.animations) bird.act[c.name] = bird.mixer.clipAction(c);
@@ -154,14 +157,23 @@ const heroLayer = (() => {
       bird.cur = a;
     },
     get bird() { return bird; },
+    get scene() { return scene; },
+    get geo() { return bird.geo; },           // {lng, lat, alt (m ASL), brg} of the falcon, updated every frame in fly mode
+    get birdScale() { return bird.scale; },
+    addHook(fn) { hooks.add(fn); m_?.triggerRepaint(); return () => hooks.delete(fn); },
+    // lng/lat/altitude above sea level -> custom-layer coordinates (x east, y up relative to centre terrain, z south)
+    toLayer(lng, lat, alt) {
+      const e0 = map.getTerrain() ? map.transform.elevation || 0 : 0, p = maplibregl.MercatorCoordinate.fromLngLat([lng, lat], alt - e0);
+      return [(p.x - mc.x) / s, p.z / s, (p.y - mc.y) / s];
+    },
     cue(name) { if (bird.obj?.visible) this.play(name, 0.25); },
     toggleBird(v) { bird.show = v ?? !bird.show; m_.triggerRepaint(); return bird.show; },
     // place the bird a fixed fraction of the way down the view ray, so it keeps a constant screen size at any altitude
     updateBird() {
       const now = performance.now() / 1000, dt = Math.min(0.1, bird.t ? now - bird.t : 0); bird.t = now;
-      const active = bird.show && (window.__fly?.on || touring);
-      bird.obj.visible = active;
-      if (!active) { bird.prev = null; return false; }
+      const flying = window.__fly?.on || touring, active = bird.show && flying;
+      if (bird.obj) bird.obj.visible = active;
+      if (!flying) { bird.prev = null; bird.geo = null; return false; }
       // With terrain on, MapLibre's custom-layer space measures height relative to the terrain under the screen
       // centre (transform.elevation); queryTerrainElevation() uses the same datum. MapLibre 4 has no
       // getFreeCameraOptions(), so take the camera from transform.getCameraPosition() (altitude above sea level).
@@ -171,8 +183,12 @@ const heroLayer = (() => {
       const F = 0.16, p = { x: cp.x + (tc.x - cp.x) * F, y: cp.y + (tc.y - cp.y) * F, z: cp.z + (tc.z - cp.z) * F };
       const dist = Math.hypot(tc.x - cp.x, tc.y - cp.y, tc.z - cp.z) * F / s;          // metres camera -> bird
       p.z -= dist * 0.05 * s;                                                           // sit a little below the screen centre
+      const gm = new maplibregl.MercatorCoordinate(p.x, p.y, p.z), gl_ = gm.toLngLat();
+      bird.geo = { lng: gl_.lng, lat: gl_.lat, alt: gm.toAltitude() + e0, brg: map.getBearing() };
+      bird.scale = dist * 0.2;
+      if (!bird.obj) return true;
       bird.obj.position.set((p.x - mc.x) / s, p.z / s, (p.y - mc.y) / s);
-      bird.obj.scale.setScalar(dist * 0.2);
+      bird.obj.scale.setScalar(bird.scale);
       // motion cues from the camera itself: turn rate -> bank, climb rate -> pitch and wingbeats
       const brg = map.getBearing();
       if (bird.prev && dt > 0) {
@@ -195,7 +211,8 @@ const heroLayer = (() => {
     render(gl, matrix) {
       if (!renderer) return;
       this.updateElevation();   // heights are relative to the terrain under the screen centre, which changes as the camera moves
-      const animating = bird.obj && this.updateBird();
+      let animating = this.updateBird();
+      for (const h of hooks) if (h()) animating = true;
       camera.projectionMatrix = new THREE.Matrix4().fromArray(matrix).multiply(base);
       renderer.resetState(); renderer.render(scene, camera);
       if (animating) map.triggerRepaint();   // keep the wingbeat running while the map is otherwise still
@@ -333,6 +350,8 @@ const fly = (() => {
   const keys = new Set();
   const touch = { fwd: 0, side: 0, up: 0, left: 0, right: 0, down: 0, tiltup: 0, tiltdown: 0 };
   const vel = { fwd: 0, side: 0, turn: 0, climb: 0, tilt: 0 };   // smoothed
+  const ext = { fwd: 0, side: 0, turn: 0, climb: 0, boost: 0 };   // external input: webcam hand control, race autopilot
+  const stopHooks = new Set(); let freeze = false, simMs = 0;   // simMs: simulated flight time (dt-capped), the race clock
   let on = false, last = 0, hudT = 0, raf = 0;
   const KEYMAP = {   // e.code is layout-independent (works with Arabic keyboards)
     fwd: ["KeyW", "ArrowUp"], back: ["KeyS", "ArrowDown"], left: ["KeyA"], right: ["KeyD"],
@@ -353,13 +372,13 @@ const fly = (() => {
 
   function frame(t) {
     if (!on) return;
-    const dt = Math.min(0.1, (t - (last || t)) / 1000); last = t;
-    const boost = pressed("boost") ? 3 : 1;
-    const target = {
-      fwd: pressed("fwd") - pressed("back") + touch.fwd,
-      side: pressed("right") - pressed("left") + touch.side,
-      turn: pressed("turnR") - pressed("turnL") + touch.right - touch.left,
-      climb: pressed("up") - pressed("down") + touch.up - touch.down,
+    const dt = Math.min(0.1, (t - (last || t)) / 1000); last = t; simMs += dt * 1000;
+    const boost = (pressed("boost") || ext.boost > 0.5) && !freeze ? 3 : 1;
+    const target = freeze ? { fwd: 0, side: 0, turn: 0, climb: 0, tilt: 0 } : {
+      fwd: pressed("fwd") - pressed("back") + touch.fwd + ext.fwd,
+      side: pressed("right") - pressed("left") + touch.side + ext.side,
+      turn: pressed("turnR") - pressed("turnL") + touch.right - touch.left + ext.turn,
+      climb: pressed("up") - pressed("down") + touch.up - touch.down + ext.climb,
       tilt: pressed("tiltUp") - pressed("tiltDown") + touch.tiltup - touch.tiltdown,
     };
     const k = Math.min(1, dt * 5);   // ~200 ms ease in/out
@@ -372,9 +391,19 @@ const fly = (() => {
     const dE = (vel.fwd * Math.sin(b) + vel.side * Math.cos(b)) * speed * dt;
     const moving = Object.values(vel).some(v => Math.abs(v) > 0.002);
     if (moving) {
+      // Yaw about the falcon, not the screen centre: MapLibre rotates the camera around the centre, which
+      // would swing the bird (16% down the view ray) sideways on a ~1 km arc instead of turning it in place.
+      let center = [c.lng + dE / (111320 * Math.cos(c.lat * Math.PI / 180)), c.lat + dN / 110574];
+      const dB = vel.turn * 55 * dt;
+      if (Math.abs(dB) > 1e-6) {
+        const M = maplibregl.MercatorCoordinate, cm = M.fromLngLat(map.transform.getCameraPosition().lngLat), tm = M.fromLngLat(center);
+        const bx = cm.x + (tm.x - cm.x) * 0.16, by = cm.y + (tm.y - cm.y) * 0.16, vx = tm.x - bx, vy = tm.y - by;
+        const r = dB * Math.PI / 180, co = Math.cos(r), si = Math.sin(r);
+        const ll = new M(bx + vx * co - vy * si, by + vx * si + vy * co, 0).toLngLat(); center = [ll.lng, ll.lat];
+      }
       map.jumpTo({
-        center: [c.lng + dE / (111320 * Math.cos(c.lat * Math.PI / 180)), c.lat + dN / 110574],
-        bearing: brg + vel.turn * 55 * dt,
+        center,
+        bearing: brg + dB,
         zoom: Math.max(11, Math.min(19, map.getZoom() - vel.climb * 0.9 * dt)),
         pitch: Math.max(0, Math.min(85, map.getPitch() + vel.tilt * 35 * dt)),
       });
@@ -403,6 +432,7 @@ const fly = (() => {
     on = false; cancelAnimationFrame(raf); keys.clear();
     Object.keys(touch).forEach(k => touch[k] = 0); Object.keys(vel).forEach(k => vel[k] = 0);
     document.body.classList.remove("flying"); $("flyhud").hidden = true; map.keyboard.enable();
+    freeze = false; Object.keys(ext).forEach(k => ext[k] = 0); stopHooks.forEach(f => f());
     $("knob").style.transform = ""; document.querySelectorAll(".pad button").forEach(b => b.classList.remove("on"));
   }
 
@@ -410,6 +440,7 @@ const fly = (() => {
     if (!on || typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.code === "Escape") { stop(); return; }
     if (e.code === "KeyB" && !e.repeat) { birdBtn(heroLayer.toggleBird()); return; }
+    if (e.code === "KeyH" && !e.repeat) { window.__hand?.toggle(); return; }
     if (ALL.has(e.code)) { keys.add(e.code); e.preventDefault(); }
   });
   addEventListener("keyup", e => keys.delete(e.code));
@@ -444,6 +475,9 @@ const fly = (() => {
   const birdBtn = v => { $("fly-bird").textContent = v ? "Falcon: on" : "Falcon: off"; $("fly-bird").setAttribute("aria-pressed", String(v)); };
   $("fly-bird").onclick = () => birdBtn(heroLayer.toggleBird());
   $("fly").onclick = start; $("fly-fab").onclick = start; $("fly-exit").onclick = stop;
-  return { start, stop, get on() { return on; } };
+  return { start, stop, get on() { return on; }, ext, altitude, onStop: f => stopHooks.add(f),
+    get freeze() { return freeze; }, set freeze(v) { freeze = !!v; }, get simMs() { return simMs; } };
 })();
 window.__fly = fly; window.__hero = heroLayer; window.__map = map;
+const hand = initHandControl({ fly, $ }); window.__hand = hand;
+window.__race = initRace({ map, fly, hero: heroLayer, hand, $, esc });

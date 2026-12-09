@@ -104,3 +104,56 @@ kbd{display:inline-block;min-width:22px;text-align:center;font:600 12px Inter,sa
 .ultra-link span{display:block;font-size:12px;opacity:.7;margin-top:2px}
 .ultra-link:hover{border-color:var(--acc)}
 .hud-bird{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+
+/* ---------- falcon race ---------- */
+.race-btn{margin-top:8px}
+.race-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;width:min(460px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;
+  background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.3);padding:18px 18px 16px}
+.race-modal h2{margin:0 0 6px;font:700 20px Inter,sans-serif}
+.race-modal .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:26px;color:var(--mut);cursor:pointer;min-width:44px;min-height:44px}
+.rp-sub,.rp-note{font-size:13px;color:var(--mut);margin:0 0 10px}.rp-note{color:var(--acc)}
+.rp-name{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);margin-bottom:10px}
+.rp-name input{font:15px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--sand);color:var(--ink)}
+.race-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.race-list li{border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.race-list p{margin:4px 0;font-size:13px}.rc-m{color:var(--mut)}
+.rc-h{display:flex;justify-content:space-between;align-items:center}
+.lvl{font:600 11px Inter,sans-serif;padding:2px 8px;border-radius:99px;color:#fff}.lvl-easy{background:#2f9e44}.lvl-normal{background:#e8a33d}.lvl-hard{background:#c92a2a}
+.rc-btns,.rr-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.rc-btns .primary,.rr-btns .primary{flex:1;min-width:120px}
+.medal{display:inline-block;font:700 12px Inter,sans-serif;text-transform:uppercase;padding:2px 9px;border-radius:99px;color:#1d1a15}
+.medal.gold{background:#ffd23f}.medal.silver{background:#cfd4da}.medal.bronze{background:#d9925b}.medal.none{background:var(--line)}
+.rp-hand{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:12px;color:var(--mut)}.rp-hand .primary{width:auto;padding:0 14px;flex:none}
+.rr-time{font:800 44px/1.1 Inter,sans-serif;font-variant-numeric:tabular-nums;margin:4px 0}
+.nb{color:#2f9e44;font-weight:700;margin:6px 0}.vs.win{color:#2f9e44;font-weight:700}.vs.lose{color:var(--acc);font-weight:700}
+.rr-link{width:100%;margin-top:8px;font:12px ui-monospace,monospace;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--sand);color:var(--ink)}
+.rr-msg{font-size:12px;color:var(--mut);margin:6px 0 0}
+.racehud{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 24px);
+  padding:8px 14px;border-radius:10px;background:rgba(20,18,15,.78);color:#fff;font:14px Inter,sans-serif;pointer-events:auto}
+.racehud small{display:block;font-size:10px;opacity:.7;text-transform:uppercase;letter-spacing:.05em}
+.rh-course{font-weight:600;opacity:.85}.rh-time{font:800 24px Inter,sans-serif;font-variant-numeric:tabular-nums;min-width:96px}
+.rh-rings,.rh-next{text-align:center}.rh-next{display:flex;gap:6px;align-items:center}
+.rh-arrow{display:inline-block;font-style:normal;color:#ff7a1a;font-size:20px;transition:transform .1s linear}
+.rh-ghost{color:#7fd3ff;font-weight:600}.rh-miss{color:#ffb3a1;font-weight:700}
+.rh-quit{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:7px;min-height:36px;padding:0 10px;cursor:pointer}
+.countdown{position:fixed;inset:0;display:grid;place-items:center;z-index:15;pointer-events:none;font:900 min(28vw,180px) Inter,sans-serif;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.handbox{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));top:calc(84px + env(safe-area-inset-top,0px));z-index:12;width:200px;
+  background:rgba(20,18,15,.82);color:#fff;border-radius:10px;padding:8px;font:12px Inter,sans-serif}
+.hb-view{position:relative;width:100%;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#000}
+.hb-view video,.hb-view canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.hb-status{margin:6px 0;min-height:16px}.hb-btns{display:flex;gap:6px}.hb-btns button{flex:1;min-height:34px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer}
+@media (pointer:coarse){.handbox{width:150px}.racehud{gap:10px;font-size:13px}.rh-time{font-size:20px;min-width:80px}}
+
+/* HUD stack: flight HUD on top, race HUD below it, in flow so a wrapped top row pushes the race HUD down */
+.hud-stack{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 24px);pointer-events:none}
+.hud-stack .hud-top{position:static;transform:none;max-width:100%}
+.hud-stack .racehud{max-width:100%}
+@media (max-width:640px){
+  .hud-stack .hud-top{flex-wrap:wrap;justify-content:center}
+  .hud-stack .hud-top .hud-exit{flex:1 1 30%;padding:8px 6px;font-size:13px}
+  .hud-stack .racehud{gap:4px 10px;padding:6px 10px}
+  .hud-stack .rh-course{display:none}
+  .hud-stack .rh-quit{min-height:32px;padding:0 10px}
+  /* while flying on a phone, keep the map attribution (top right) visible below the HUD stack */
+  body.flying .maplibregl-ctrl-bottom-right{top:calc(124px + env(safe-area-inset-top,0px))}
+  body.flying:has(#racehud:not([hidden])) .maplibregl-ctrl-bottom-right{top:calc(210px + env(safe-area-inset-top,0px))}
+}

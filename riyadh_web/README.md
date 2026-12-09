@@ -26,6 +26,24 @@ brief → stills → motion gates of the procedural-blender-animation skill (MIT
 screen size, banks with the turn rate, pitches with the climb rate, flaps on climbs / acceleration / every 5–9 s, and
 plays `look` on arrival at each tour stop. Toggle: HUD button or <kbd>B</kbd>.
 
+## Falcon race: time trials, challenge links, hand control (`site/race.js`, `site/hand.js`)
+- **Courses**: Olaya Glide (easy, 9 rings, R 150 m), Towers Run (normal, 12, R 110 m), The Needle (hard, 12, R 70 m).
+  Ring heights are metres above the terrain under each ring. A ring counts when the falcon crosses its plane, in
+  order, within R of its centre; a crossing outside R shows "Missed".
+- **Clock**: simulated flight time (the fly loop's dt, capped at 0.1 s per frame), not wall time, so a device that
+  drops below 10 fps is slowed down but not penalised. Medal thresholds: see `MEDALS` in `race.js` (set from
+  autopilot runs, below).
+- **Challenge links**: a finished run is encoded as `#race=<base64url(deflate-raw(header + 5 Hz samples))>`;
+  samples are int16 x/y/alt (m, relative to ring 1) + uint8 heading. Opening the link offers to race that run as a
+  translucent ghost. Nothing is sent to a server; best times live in `localStorage` (`saqr.best.<course>`).
+- **Hand control** (<kbd>H</kbd>, or the HUD / race-panel button): MediaPipe Hand Landmarker (tasks-vision
+  0.10.14, Apache-2.0; model self-hosted at `data/models/hand_landmarker.task`, 7.8 MB, loaded on first use) runs
+  on the device; video is never uploaded. Open hand = fly forward, fist = hover, move hand left/right = turn,
+  up/down = climb/descend, pinch = boost. Neutral position auto-calibrates (hold still ~20 frames); <kbd>C</kbd>
+  or Recentre re-calibrates. Controls release if no hand is seen for 400 ms.
+- Fly-mode turns now pivot on the falcon rather than the screen centre (MapLibre's rotation centre), which had
+  swung the bird along a ~1 km arc and made rings near the centre unreachable by turning.
+
 ## Riyadh Ultra (`site/ultra/`, WebGPU)
 Prebuilt static output of `../riyadh_ultra` (see that folder for the generator and engine patches); linked from the Places tab.
 
