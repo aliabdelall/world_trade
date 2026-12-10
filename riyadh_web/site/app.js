@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { initHandControl } from "./hand.js";
 import { initRace } from "./race.js";
+import { initTrees3D } from "./trees3d.js";
 
 const ORIGIN = [46.685, 24.730];                 // local model origin (metres, x east / y north)
 const SUN = { az: 164, el: 33 };                  // measured from Kingdom Centre's shadow in satellite imagery
@@ -102,13 +103,17 @@ try { maplibregl.setRTLTextPlugin("https://cdn.jsdelivr.net/npm/@mapbox/mapbox-g
 async function loadTrees() {
   const fc = await (await fetch("data/trees.geojson")).json();
   const k = 1 / (111320 * Math.cos(24.73 * Math.PI / 180)), kl = 1 / 110574;
-  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  let seed = 7, feats_i = 0; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const feats = fc.features.map(f => {
     const [x, y] = f.geometry.coordinates, r = 2.2 + rnd() * 1.6, ring = [];
     for (let i = 0; i <= 8; i++) { const a = i * Math.PI / 4; ring.push([x + Math.cos(a) * r * k, y + Math.sin(a) * r * kl]); }
-    return { type: "Feature", properties: { h: 6 + rnd() * 5, b: 2.5 }, geometry: { type: "Polygon", coordinates: [ring] } };
+    return { type: "Feature", properties: { h: 6 + rnd() * 5, b: 2.5, i: feats_i++ }, geometry: { type: "Polygon", coordinates: [ring] } };
   });
   map.getSource("trees").setData({ type: "FeatureCollection", features: feats });
+  // near the camera the same points are drawn as instanced 3D trees (trees3d.js), and these octagons are filtered out there
+  const pts = new Float64Array(fc.features.length * 2);
+  fc.features.forEach((f, i) => { pts[2 * i] = f.geometry.coordinates[0]; pts[2 * i + 1] = f.geometry.coordinates[1]; });
+  window.__trees3d = initTrees3D({ map, hero: heroLayer, points: pts });
 }
 
 // ------------------------------------------------------------------ landmark towers (three.js custom layer)
@@ -257,7 +262,7 @@ document.querySelectorAll("input[name=bcol]").forEach(r => r.onchange = () => {
   $("legend").hidden = !q;
 });
 $("t-terrain").onchange = e => { map.setTerrain(e.target.checked ? { source: "dem", exaggeration: 1 } : null); setTimeout(() => { heroLayer.updateElevation(); map.triggerRepaint(); }, 600); };
-$("t-trees").onchange = e => map.setLayoutProperty("trees", "visibility", e.target.checked ? "visible" : "none");
+$("t-trees").onchange = e => { map.setLayoutProperty("trees", "visibility", e.target.checked ? "visible" : "none"); window.__trees3d?.refresh(); };
 $("t-pois").onchange = e => ["pois", "pois-lbl"].forEach(id => map.setLayoutProperty(id, "visibility", e.target.checked ? "visible" : "none"));
 $("t-labels").onchange = e => ["roads-lbl", "place-lbl"].forEach(id => map.setLayoutProperty(id, "visibility", e.target.checked ? "visible" : "none"));
 

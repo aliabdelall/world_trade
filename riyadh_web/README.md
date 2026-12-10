@@ -47,6 +47,23 @@ plays `look` on arrival at each tour stop. Toggle: HUD button or <kbd>B</kbd>.
 - Fly-mode turns now pivot on the falcon rather than the screen centre (MapLibre's rotation centre), which had
   swung the bird along a ~1 km arc and made rings near the centre unreachable by turning.
 
+## 3D trees (`site/trees3d.js`, `site/data/trees/`, built by `tools/make_trees_mifblender.py`)
+From zoom 15, the 36,965 satellite-detected tree points nearest the screen centre (up to 3,500; 1,200 on touch devices)
+are drawn as instanced 3D models instead of octagonal extrusions; the extrusions stay for the rest.
+- Models were built in Blender through [MifBlender](https://github.com/mifsopo1/MifBlender) 1.5.4 (an MCP server that
+  drives a running Blender; add-on MIT, server free to use, source-available), headless here:
+  - **Street tree** (`street_tree.glb`, 952 tris, 137 KB): `bl_build_tree` preset `oval` (a Conocarpus-like dense
+    upright crown), `gameReady` output: leaf clusters baked onto 625 alpha cards, then LOD1 at 40%. The tool built it
+    9.65 m tall for a requested 7.5 m; instances are scaled 0.55–0.9.
+  - **Date palm** (`date_palm.glb`, 1,520 tris, 190 KB): MifBlender has no palm preset. Crown = `bl_build_plant` fern
+    (26 fronds, 3.3 × 8.2 m, 9,072 tris) reduced by `bl_build_lod_chain` to 1,360 tris, on a 160-tri tapered trunk.
+    The fern's 18-tri game-ready impostor was rejected: from the map's pitch it reads as a flat cap.
+- **Species are illustrative**: the detector finds canopies, not species, so each point is a palm or a broadleaf tree
+  by a hash of its coordinates (about half each).
+- Leaf-card texture is sampled without mipmaps: mipmapping averaged the ~20% alpha cover below the 0.5 cutoff, which
+  removed the leaves from every tree beyond a few hundred metres.
+- Cost: re-selecting and placing 3,500 instances takes 13–20 ms (headless CPU), at most every 350 ms while moving.
+
 ## Riyadh Ultra (`site/ultra/`, WebGPU)
 Prebuilt static output of `../riyadh_ultra` (see that folder for the generator and engine patches); linked from the Places tab.
 
