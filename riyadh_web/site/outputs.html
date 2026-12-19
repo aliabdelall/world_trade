@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Project outputs</title>
+<meta name="description" content="Every output of the Riyadh 3D project in one place: live apps, renders, video, 3D models, data, source code, and what is not deliverable yet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#efe6d6;--ink:#1d1a15;--mut:#665d50;--acc:#e2571b;--line:#d8ccb8;--card:#fffaf2;--ok:#2f7d4a;--warn:#a8571b;--no:#9b2d20}
+@media (prefers-color-scheme:dark){:root{--sand:#1b1814;--ink:#f1e9dc;--mut:#b3a893;--line:#3c352b;--card:#221e18;--ok:#6fbf86;--warn:#e39a5c;--no:#e57a6a}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--sand)}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:8px}
+.back{display:inline-block;font-weight:600;font-size:14px;margin-bottom:14px;text-decoration:none}
+h1{font-family:Archivo,Inter,sans-serif;font-stretch:80%;font-weight:750;letter-spacing:-.02em;line-height:1.05;margin:0;font-size:38px}
+.lede{margin:8px 0 0;color:var(--mut);max-width:62ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:14px;font-weight:600}
+nav.toc a{text-decoration:none}
+h2{font:750 24px/1.1 Archivo,sans-serif;font-stretch:82%;margin:34px 0 4px;scroll-margin-top:12px}
+.secnote{margin:0 0 10px;color:var(--mut);font-size:14px}
+ul.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.items li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 2px;border-bottom:1px solid var(--line)}
+ul.items .t{font-weight:600}
+ul.items .t a{font-weight:600}
+ul.items .d{grid-column:1;color:var(--mut);font-size:14px}
+ul.items .s{grid-row:1 / span 2;grid-column:2;align-self:center;font-size:12.5px;font-weight:600;white-space:nowrap;padding:2px 9px;border-radius:20px;border:1px solid currentColor}
+.s.ok{color:var(--ok)}.s.warn{color:var(--warn)}.s.no{color:var(--no)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure a{display:block}
+figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+figure.wide img{object-fit:contain;background:#14110d}
+figcaption{padding:9px 12px 11px;font-size:13.5px}
+figcaption b{display:block;font-size:14.5px}
+figcaption span{color:var(--mut)}
+code{font-size:13px;overflow-wrap:anywhere}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+@media (max-width:560px){
+  h1{font-size:30px}
+  .wrap{padding-top:20px}
+  ul.items li{grid-template-columns:1fr}
+  ul.items .s{grid-row:auto;grid-column:1;justify-self:start;margin-top:4px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="./">← Back to the Riyadh 3D explorer</a>
+  <h1>Project outputs</h1>
+  <p class="lede">Everything this project has produced, in one list: what you can open in a browser, what you can download, where the source lives, and what is not deliverable yet and why.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#apps">Live apps</a><a href="#renders">Renders &amp; video</a><a href="#models">3D models</a><a href="#data">Data</a><a href="#source">Source &amp; docs</a><a href="#missing">Not available</a>
+  </nav>
+</header>
+
+<section id="apps" aria-labelledby="h-apps">
+<h2 id="h-apps">Live apps</h2>
+<p class="secnote">Run in the browser; nothing to install.</p>
+<ul class="items">
+  <li><span class="t"><a href="./">Riyadh 3D explorer</a></span><span class="d">MapLibre map of Olaya, KAFD and King Salman Park: 75,464 buildings on terrain, landmark towers, 1,719 places, search and a guided tour.</span><span class="s ok">Live</span></li>
+  <li><span class="t"><a href="./">Fly mode with Saqr the falcon</a></span><span class="d">Free flight over the city with an animated guide falcon. In the explorer: the Fly button.</span><span class="s ok">Live</span></li>
+  <li><span class="t"><a href="./">Falcon race</a></span><span class="d">Three ring courses with medals, ghosts and shareable challenge links. In the explorer: Places tab → Falcon race.</span><span class="s ok">Live</span></li>
+  <li><span class="t"><a href="./">Hand control</a></span><span class="d">Steer the falcon with your hand through the webcam (on-device MediaPipe; video is never uploaded). Key H or the Hand control button.</span><span class="s ok">Live</span></li>
+  <li><span class="t"><a href="./">3D street trees and date palms</a></span><span class="d">36,965 satellite-detected trees, drawn as instanced 3D models from zoom 15.</span><span class="s ok">Live</span></li>
+  <li><span class="t"><a href="./">Walk around KAFD</a></span><span class="d">Street-level walker in a thobe and ghutra with building collision. In the explorer: Places tab → Walk around KAFD.</span><span class="s ok">Live</span></li>
+  <li><span class="t"><a href="ultra/">Riyadh Ultra (WebGPU)</a></span><span class="d">41,653 buildings in a 5.2M-triangle streamed city. Needs WebGPU: recent Chrome, Edge or Safari.</span><span class="s warn">WebGPU only</span></li>
+  <li><span class="t"><a href="world-trade/">World Trade globe, imports &amp; exports</a></span><span class="d">The original visualisation this repository started from: WebGL globe of World Bank trade flows, 2000–2018. Desktop layout (1280 px+); downloads about 2.6 MB of data.</span><span class="s warn">Desktop only</span></li>
+</ul>
+</section>
+
+<section id="renders" aria-labelledby="h-renders">
+<h2 id="h-renders">Renders &amp; video</h2>
+<p class="secnote">Blender Cycles, rendered headless on 4 CPU cores. Tap an image for the full-size file.</p>
+<div class="grid">
+  <figure><a href="gallery/renders/kafd_golden.jpg"><img src="gallery/thumbs/kafd_golden.jpg" alt="KAFD skyline seen from the south-east in golden light" loading="lazy" width="640" height="360"></a><figcaption><b>KAFD from the south-east</b><span>1920×1080 JPEG, 353 KB</span></figcaption></figure>
+  <figure><a href="gallery/renders/kafd_close.jpg"><img src="gallery/thumbs/kafd_close.jpg" alt="KAFD tower cluster with PIF Tower and skyways" loading="lazy" width="640" height="360"></a><figcaption><b>KAFD tower cluster</b><span>1920×1080 JPEG, 358 KB</span></figcaption></figure>
+  <figure><a href="gallery/renders/glass_canyon.jpg"><img src="gallery/thumbs/glass_canyon.jpg" alt="Looking up at a glass tower between other towers" loading="lazy" width="640" height="360"></a><figcaption><b>Glass canyon</b><span>1920×1080 JPEG, 371 KB</span></figcaption></figure>
+  <figure><a href="gallery/renders/godrays.jpg"><img src="gallery/thumbs/godrays.jpg" alt="Towers in dusty air with sun shafts" loading="lazy" width="640" height="360"></a><figcaption><b>Dust &amp; sun shafts</b><span>1920×1080 JPEG, 189 KB</span></figcaption></figure>
+  <figure><a href="gallery/renders/night_trails.jpg"><img src="gallery/thumbs/night_trails.jpg" alt="Kingdom Centre and Olaya at night with light trails" loading="lazy" width="640" height="360"></a><figcaption><b>Olaya at night, 1.5 s exposure</b><span>1920×1080 JPEG, 535 KB</span></figcaption></figure>
+  <figure><a href="gallery/renders/olaya_dusk.jpg"><img src="gallery/thumbs/olaya_dusk.jpg" alt="Kingdom Centre and Olaya at blue hour" loading="lazy" width="640" height="360"></a><figcaption><b>Kingdom Centre &amp; Olaya, blue hour</b><span>1920×1080 JPEG, 599 KB</span></figcaption></figure>
+  <figure><a href="gallery/renders/ksp_golden.jpg"><img src="gallery/thumbs/ksp_golden.jpg" alt="King Salman Park parkland looking toward Olaya" loading="lazy" width="640" height="360"></a><figcaption><b>King Salman Park toward Olaya</b><span>1920×1080 JPEG, 389 KB. Park interior is a procedural design, not the masterplan.</span></figcaption></figure>
+  <figure class="wide"><a href="gallery/renders/AB_glass_canyon.jpg"><img src="gallery/thumbs/AB_glass_canyon.jpg" alt="Side-by-side: real-time style versus path-traced glass canyon" loading="lazy" width="640" height="179"></a><figcaption><b>A/B: real-time vs path-traced, glass canyon</b><span>JPEG, 228 KB</span></figcaption></figure>
+  <figure class="wide"><a href="gallery/renders/AB_kafd_close.jpg"><img src="gallery/thumbs/AB_kafd_close.jpg" alt="Side-by-side: real-time style versus path-traced KAFD towers" loading="lazy" width="640" height="179"></a><figcaption><b>A/B: real-time vs path-traced, KAFD</b><span>JPEG, 213 KB</span></figcaption></figure>
+  <figure class="wide"><a href="gallery/renders/contact_sheet.jpg"><img src="gallery/thumbs/contact_sheet.jpg" alt="Contact sheet of all labelled renders" loading="lazy" width="569" height="640"></a><figcaption><b>Contact sheet, labelled</b><span>JPEG, 377 KB</span></figcaption></figure>
+  <figure class="wide"><a href="gallery/riyadh_hero_still.png"><img src="gallery/thumbs/riyadh_hero_still.jpg" alt="Early procedural Riyadh hero still with towers in haze" loading="lazy" width="640" height="268"></a><figcaption><b>First procedural hero still</b><span>1920×804 PNG, 2.1 MB</span></figcaption></figure>
+  <figure class="wide"><a href="gallery/riyadh_flight_preview.mp4"><img src="gallery/thumbs/riyadh_flight_preview.jpg" alt="Frame from the procedural flythrough video" loading="lazy" width="640" height="360"></a><figcaption><b>Flythrough preview (video)</b><span>20 s, 1280×720 H.264 MP4, 8.9 MB</span></figcaption></figure>
+  <figure class="wide"><a href="gallery/check_map.png"><img src="gallery/thumbs/check_map.jpg" alt="Check map: buildings coloured by height, cameras, and height-provenance histogram" loading="lazy" width="640" height="336"></a><figcaption><b>Aerial pipeline check map</b><span>Heights, height provenance, imagery tiers, cameras. PNG, 1.7 MB</span></figcaption></figure>
+  <figure class="wide"><a href="gallery/screenshot_kingdom_centre.png"><img src="gallery/thumbs/screenshot_kingdom_centre.jpg" alt="Screenshot of the web explorer at Kingdom Centre during the guided tour" loading="lazy" width="640" height="400"></a><figcaption><b>Web explorer screenshot, Kingdom Centre</b><span>1440×900 PNG, 863 KB</span></figcaption></figure>
+</div>
+<p class="secnote" style="margin-top:12px">Buildings © OpenStreetMap contributors and Microsoft Global ML Building Footprints (ODbL); HDRIs and textures from Poly Haven (CC0). Heights are mostly estimated; hero towers are approximations.</p>
+</section>
+
+<section id="models" aria-labelledby="h-models">
+<h2 id="h-models">3D models (glTF binary)</h2>
+<p class="secnote">Open in any glTF viewer, Blender, or three.js.</p>
+<ul class="items">
+  <li><span class="t"><a href="data/landmarks.glb">landmarks.glb</a></span><span class="d">Kingdom Centre, Al Faisaliah and PIF Tower, hand-modelled approximations. 857 KB, 9.6k faces.</span><span class="s ok">Download</span></li>
+  <li><span class="t"><a href="data/saqr.glb">saqr.glb</a></span><span class="d">Saqr the guide falcon: rigged, with flap, glide and look clips. 98 KB.</span><span class="s ok">Download</span></li>
+  <li><span class="t"><a href="data/walker.glb">walker.glb</a></span><span class="d">KAFD walker: MHR-based body with thobe, ghutra and agal; walk and idle clips. 445 KB. <a href="data/licenses/MHR-LICENSE.txt">MHR licence (Apache-2.0)</a>.</span><span class="s ok">Download</span></li>
+  <li><span class="t"><a href="data/trees/date_palm.glb">date_palm.glb</a></span><span class="d">Date palm, 1,520 triangles. 190 KB.</span><span class="s ok">Download</span></li>
+  <li><span class="t"><a href="data/trees/street_tree.glb">street_tree.glb</a></span><span class="d">Conocarpus-like street tree with alpha leaf cards, 952 triangles. 137 KB.</span><span class="s ok">Download</span></li>
+</ul>
+</section>
+
+<section id="data" aria-labelledby="h-data">
+<h2 id="h-data">Data</h2>
+<ul class="items">
+  <li><span class="t"><a href="data/buildings.geojson">buildings.geojson</a></span><span class="d">75,464 footprints with heights and height source (0.24% measured). 19.6 MB, 3.1 MB gzipped.</span><span class="s ok">Download</span></li>
+  <li><span class="t"><a href="data/trees.geojson">trees.geojson</a></span><span class="d">36,965 trees detected from satellite imagery (80% precision in a 30-sample audit). 3.7 MB.</span><span class="s ok">Download</span></li>
+  <li><span class="t"><a href="data/pois.geojson">pois.geojson</a></span><span class="d">1,719 places from OpenStreetMap. 382 KB.</span><span class="s ok">Download</span></li>
+  <li><span class="t"><a href="data/meta.json">meta.json</a></span><span class="d">Dataset summary used by the About tab.</span><span class="s ok">Download</span></li>
+  <li><span class="t"><a href="world-trade/categories/All.json">World Trade data (All.json)</a></span><span class="d">390,999 country-to-country flows in 17 yearly bins, used by the globe. Whitespace-compacted copy of the repository file. 21.5 MB, 2.6 MB gzipped.</span><span class="s ok">Download</span></li>
+</ul>
+</section>
+
+<section id="source" aria-labelledby="h-source">
+<h2 id="h-source">Source code &amp; documentation</h2>
+<p class="secnote">On GitHub, branch <code>claude/jolly-einstein-1zqt33</code> of <code>aliabdelall/world_trade</code>.</p>
+<ul class="items">
+  <li><span class="t"><a href="https://github.com/aliabdelall/world_trade/blob/claude/jolly-einstein-1zqt33/riyadh_web/README.md">Web explorer README</a></span><span class="d">Stack, data, falcon, race, hand control, trees, walker, verified behaviour and known limits.</span><span class="s ok">GitHub</span></li>
+  <li><span class="t"><a href="https://github.com/aliabdelall/world_trade/tree/claude/jolly-einstein-1zqt33/riyadh_web/site">Web explorer source</a></span><span class="d">The static site itself (this page included).</span><span class="s ok">GitHub</span></li>
+  <li><span class="t"><a href="https://github.com/aliabdelall/world_trade/tree/claude/jolly-einstein-1zqt33/riyadh_web/tools">Web build tools</a></span><span class="d">Data export, landmark export, falcon, trees and walker builders (Blender Python).</span><span class="s ok">GitHub</span></li>
+  <li><span class="t"><a href="https://github.com/aliabdelall/world_trade/tree/claude/jolly-einstein-1zqt33/riyadh_render/v2">Blender render pipeline (v2)</a></span><span class="d">OSM fetch, prep, scene build, render and compose scripts behind the renders above.</span><span class="s ok">GitHub</span></li>
+  <li><span class="t"><a href="https://github.com/aliabdelall/world_trade/tree/claude/jolly-einstein-1zqt33/riyadh_render/aerial">Aerial staged-build pipeline</a></span><span class="d">Terrain, imagery tiers, tree detection, measured sun, check map; README with findings and limits.</span><span class="s ok">GitHub</span></li>
+  <li><span class="t"><a href="https://github.com/aliabdelall/world_trade/blob/claude/jolly-einstein-1zqt33/riyadh_render/riyadh_scene.py">First procedural scene script</a></span><span class="d">Produced the hero still and the flythrough preview.</span><span class="s ok">GitHub</span></li>
+  <li><span class="t"><a href="https://github.com/aliabdelall/world_trade/tree/claude/jolly-einstein-1zqt33/riyadh_ultra">Riyadh Ultra generator and app</a></span><span class="d">City generator, atlas and scene tools, and the app source behind /ultra/.</span><span class="s ok">GitHub</span></li>
+  <li><span class="t"><a href="https://github.com/aliabdelall/world_trade/tree/claude/jolly-einstein-1zqt33/unity/KAFDWalk">Unity KAFD Walk project</a></span><span class="d">Unity 6 first-person game: scene builder, player, HUD, 73 OSM venues, exported KAFD mesh. See the status below.</span><span class="s ok">GitHub</span></li>
+  <li><span class="t"><a href="https://github.com/aliabdelall/world_trade/tree/claude/jolly-einstein-1zqt33/js">World Trade globe source</a></span><span class="d">Original three.js globe code at the repository root (index.htm, js/, images/).</span><span class="s ok">GitHub</span></li>
+</ul>
+</section>
+
+<section id="missing" aria-labelledby="h-missing">
+<h2 id="h-missing">Not available, and why</h2>
+<ul class="items">
+  <li><span class="t">KAFD Walk, Unity game build</span><span class="d">Never built: the build machine has no Unity licence. The C# compiles against Unity 6 assemblies, but import, scene generation, play mode and player builds are untested. The CI workflow needs Unity licence secrets. The browser walker above covers the same idea.</span><span class="s no">Blocked: Unity licence</span></li>
+  <li><span class="t">Aerial renders with satellite imagery (map, ground, final stages)</span><span class="d">Esri World Imagery is not licensed for redistribution, so these renders were never committed and are not published.</span><span class="s no">Licence</span></li>
+  <li><span class="t">MHR source data (rig.npz, lod3.npz)</span><span class="d">Raw Momentum Human Rig assets are not in the repository; download them from Meta (mhr-download-assets v1.2.2) to rebuild the walker.</span><span class="s no">Not redistributed</span></li>
+  <li><span class="t">Blender scenes and intermediate files (.blend, scene.pkl, canopy.pkl)</span><span class="d">Generated by the pipelines and too large for the repository; rebuild them with the scripts above.</span><span class="s no">Not in repo</span></li>
+</ul>
+</section>
+
+<footer>Map data © OpenStreetMap contributors. Riyadh 3D is a demonstration built from open data; heights and landmark models are approximate.</footer>
+</div>
+</body>
+</html>
