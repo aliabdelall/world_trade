@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { initHandControl } from "./hand.js";
 import { initRace } from "./race.js";
+import { initWalk } from "./walk.js";
 import { initTrees3D } from "./trees3d.js";
 
 const ORIGIN = [46.685, 24.730];                 // local model origin (metres, x east / y north)
@@ -218,7 +219,12 @@ const heroLayer = (() => {
       this.updateElevation();   // heights are relative to the terrain under the screen centre, which changes as the camera moves
       let animating = this.updateBird();
       for (const h of hooks) if (h()) animating = true;
-      camera.projectionMatrix = new THREE.Matrix4().fromArray(matrix).multiply(base);
+      // Relative-to-centre rendering: fold the (float64) offset of the map centre into the projection matrix and
+      // shift the scene by the opposite amount, so the float32 values uploaded to the GPU stay small. Without this,
+      // at street-level zooms (z > 20) geometry kilometres from ORIGIN jitters by hundreds of pixels or vanishes.
+      const cc = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter(), 0), ox = (cc.x - mc.x) / s, oz = (cc.y - mc.y) / s;
+      scene.position.set(-ox, 0, -oz);
+      camera.projectionMatrix = new THREE.Matrix4().fromArray(matrix).multiply(base).multiply(new THREE.Matrix4().makeTranslation(ox, 0, oz));
       renderer.resetState(); renderer.render(scene, camera);
       if (animating) map.triggerRepaint();   // keep the wingbeat running while the map is otherwise still
     },
@@ -261,7 +267,7 @@ document.querySelectorAll("input[name=bcol]").forEach(r => r.onchange = () => {
   map.setPaintProperty("bld", "fill-extrusion-color", ["case", ["boolean", ["feature-state", "sel"], false], "#e2571b", q ? COLOR_QUALITY() : COLOR_LOOK()]);
   $("legend").hidden = !q;
 });
-$("t-terrain").onchange = e => { map.setTerrain(e.target.checked ? { source: "dem", exaggeration: 1 } : null); setTimeout(() => { heroLayer.updateElevation(); map.triggerRepaint(); }, 600); };
+$("t-terrain").onchange = e => { map.setTerrain(e.target.checked ? { source: "dem", exaggeration: 1 } : null); setTimeout(() => { heroLayer.updateElevation(); window.__trees3d?.refresh(); map.triggerRepaint(); }, 600); };
 $("t-trees").onchange = e => { map.setLayoutProperty("trees", "visibility", e.target.checked ? "visible" : "none"); window.__trees3d?.refresh(); };
 $("t-pois").onchange = e => ["pois", "pois-lbl"].forEach(id => map.setLayoutProperty(id, "visibility", e.target.checked ? "visible" : "none"));
 $("t-labels").onchange = e => ["roads-lbl", "place-lbl"].forEach(id => map.setLayoutProperty(id, "visibility", e.target.checked ? "visible" : "none"));
@@ -486,3 +492,4 @@ const fly = (() => {
 window.__fly = fly; window.__hero = heroLayer; window.__map = map;
 const hand = initHandControl({ fly, $ }); window.__hand = hand;
 window.__race = initRace({ map, fly, hero: heroLayer, hand, $, esc });
+window.__walk = initWalk({ map, hero: heroLayer, fly, $ });

@@ -157,3 +157,9 @@ kbd{display:inline-block;min-width:22px;text-align:center;font:600 12px Inter,sa
   body.flying .maplibregl-ctrl-bottom-right{top:calc(124px + env(safe-area-inset-top,0px))}
   body.flying:has(#racehud:not([hidden])) .maplibregl-ctrl-bottom-right{top:calc(210px + env(safe-area-inset-top,0px))}
 }
+
+/* walk mode */
+.walk-btn{background:#3b6e5a}
+.walk-status{position:absolute;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);margin:0;font:600 14px Inter,sans-serif;background:rgba(20,17,13,.72);padding:6px 12px;border-radius:8px}
+.walk-status:empty{display:none}
+.walkhud .hud-bird[aria-pressed=true]{background:#3b6e5a}

@@ -64,6 +64,31 @@ are drawn as instanced 3D models instead of octagonal extrusions; the extrusions
   removed the leaves from every tree beyond a few hundred metres.
 - Cost: re-selecting and placing 3,500 instances takes 13–20 ms (headless CPU), at most every 350 ms while moving.
 
+## Walk around KAFD (`site/walk.js`, `site/data/walker.glb`, built by `tools/make_walker_mhr.py`)
+- **Figure.** Body mesh, skeleton and skin weights come from Meta's Momentum Human Rig (MHR v1.2.2, Apache-2.0; licence in `site/data/licenses/MHR-LICENSE.txt`). The script uses the LOD3 mesh (4,899 vertices) and folds MHR's 127 joints into 23 deform bones (twist, finger and face joints merge into their nearest kept ancestor and their skin weights are summed). No Epic/MetaHuman data is used. The script reads MHR's `rig.npz` and `lod3.npz` (`mhr-download-assets --release v1.2.2 --lod 3`); those files are not in the repo.
+- **Clothing.**
+  - Thobe: the torso and arm surface offset along its normals; sleeves loosen from 1.5 cm to 3.5 cm toward the wrist.
+  - Skirt: lofted from waist to ankle. Its weights are blended toward the pelvis and smoothed around each ring so the hem doesn't tear between the legs.
+  - Ghutra: a cap shell plus a drape open at the front, with a red and white check texture.
+  - Agal: two cords.
+  - Body faces hidden by the clothing are deleted.
+- **Animation.** Two in-place clips: `walk` (1.0 s loop) and `idle` (4.0 s loop). Each frame, the pelvis height is adjusted so the lowest foot touches the ground.
+  - Over the frames where the lower foot is the stance foot, it moves back at 1.0–1.8 m/s.
+  - The game uses 1.3 m/s at timeScale 1 (median 1.25 over all frames). Foot slide is visible at other speeds.
+- **Size.** 10,766 triangles, 445 KB GLB, 4 bone influences per vertex.
+- **Controls.**
+  - Keyboard: W/S walk, A/D turn, Shift run (3.4 m/s), R/F or the mouse wheel for camera distance, T/G for camera pitch.
+  - Touch: a joystick (up to walk, sideways to turn) and a Run toggle.
+- **Collision.**
+  - Building outlines come from the map's own `buildings` source (`querySourceFeatures`), so the 19.5 MB GeoJSON is not fetched again.
+  - They are binned in a 25 m grid and tested as a 0.35 m body circle against each polygon.
+  - If the full step is blocked, the walker slides along the wall by trying each axis separately.
+- **Street-level camera: three measured MapLibre limits.**
+  1. With terrain on, the camera never goes below about 16 m above the ground (16.1–16.3 m at z21–22.5, at any field of view). Walk mode therefore turns terrain off and restores it on exit. The 30 m DEM is flat at this scale anyway.
+  2. Overzoomed building extrusions stop drawing above z22 (drawn at z22, none at z22.5 or z23.4). Zoom is capped at 22 and the camera gets closer by widening the field of view, up to 70°. That gives a camera distance of about 6 m on a phone and about 9 m on a 750 px tall window.
+  3. Float32 precision: at z22 the world is about 2.1e9 px wide. The three.js layer now folds the map-centre offset into the projection matrix in float64 and shifts the scene by the opposite amount (relative-to-centre rendering). This also benefits the trees and the falcon.
+- **Ground.** At street level the ground is the 10 m Sentinel-2 image (blurry). The Esri imagery layer looks much sharper here.
+
 ## Riyadh Ultra (`site/ultra/`, WebGPU)
 Prebuilt static output of `../riyadh_ultra` (see that folder for the generator and engine patches); linked from the Places tab.
 
