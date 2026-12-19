@@ -1,0 +1,504 @@
+<title>SpudCell molecular explorer</title>
+<meta name="claude:search" content="Interactive 3D explorer of the SpudCell synthetic cell from the University of Minnesota: a lipid vesicle with a seven-plasmid genome and a borrowed protein-making kit. Viewers orbit the whole cell, watch a feeder vesicle fuse, zoom into a crowded patch of interior with molecules drawn from real PDB structures moving by Brownian motion, and inspect each molecule's backbone. Like a Goodsell molecular illustration made interactive, with copy-number tables and sources.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0e1218);--ink:light-dark(#141a22,#e8ecf1);--mute:light-dark(#566070,#9aa6b5);--line:light-dark(#d9d5cc,#263040);--card:light-dark(#ffffff,#151b24);--acc:#e4572e;--sup:#4f8fd6;--enc:#e0a234;--str:#7fbf7a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;color:var(--mute)}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.hero{background:#0b0f15;color:#e8ecf1;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(20px,3vw,40px))}
+.hero .lede{color:#a9b4c3}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:18px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.viewport{position:relative;background:#0e141c;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+@media(max-width:600px){.viewport{aspect-ratio:4/5}}
+.viewport canvas{display:block;width:100%;height:100%;touch-action:none}
+.tabs{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.tabs button,.ctl button,.ctl select{font:600 14px "Instrument Sans",sans-serif;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid #33404f;background:rgba(14,20,28,.85);color:#e8ecf1;cursor:pointer}
+.tabs button[aria-selected=true]{background:#e8ecf1;color:#0e141c;border-color:#e8ecf1}
+.ctl{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:2}
+.ctl select{font-size:16px}
+.ctl label{font-size:13px;color:#a9b4c3;display:flex;gap:6px;align-items:center}
+.note{position:absolute;top:58px;left:10px;max-width:min(520px,calc(100% - 20px));font-size:13px;line-height:1.4;color:#d5dce6;pointer-events:none;z-index:1;background:rgba(14,20,28,.72);padding:6px 9px;border-radius:8px}
+.note:empty{display:none}
+.scale{position:absolute;right:14px;top:14px;font-size:13px;color:#e8ecf1;text-align:right;z-index:1;pointer-events:none}
+.scale i{display:block;height:3px;background:#e8ecf1;margin:4px 0 0 auto}
+@media(max-width:600px){.scale{top:auto;bottom:118px}}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#a9b4c3;font-size:15px}
+.side{background:#121922;border-radius:14px;padding:14px;max-height:min(80vh,760px);overflow:auto}
+.side h3{color:#e8ecf1}
+.tier{margin:12px 0 4px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;color:#c3ccd8}
+.tier b{width:10px;height:10px;border-radius:3px;display:inline-block}
+.mol{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#e8ecf1;font:14px "Instrument Sans",sans-serif;padding:6px 4px;border-radius:7px;cursor:pointer;min-height:36px}
+.mol:hover,.mol[aria-pressed=true]{background:#1f2a37}
+.mol .sw{width:12px;height:12px;border-radius:50%}
+.mol .n{font-variant-numeric:tabular-nums;color:#a9b4c3;font-size:13px}
+.flag{color:#f0b25a}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.insp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:800px){.insp{grid-template-columns:minmax(0,1fr)}}
+.insp .viewport{aspect-ratio:1/1}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:10px 0}
+dt{color:var(--mute);font-size:14px}dd{margin:0;font-variant-numeric:tabular-nums}
+.plas{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start}
+.pbar{height:22px;border-radius:5px;display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:600;color:#10151c;white-space:nowrap}
+.genes{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.genes span{font-size:12px;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--mute)}
+.big{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0}
+.figs div{border-top:3px solid var(--ink);padding-top:8px}
+.figs small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:8px;align-items:center;font-size:14px}
+.bar span:nth-child(2){height:12px;border-radius:4px;background:var(--sup)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+@media(max-width:600px){.bar{grid-template-columns:110px minmax(0,1fr) 72px}}
+ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:75ch}
+code{font-size:14px;overflow-wrap:anywhere}
+.small{font-size:14px;color:var(--mute)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Inside SpudCell, molecule by molecule</h1>
+    <p class="lede">The University of Minnesota's synthetic cell (Gaut et al., bioRxiv preprint, July 2026) is a lipid vesicle with a seven-plasmid genome and a borrowed protein-making kit. Every count below is calculated from the concentrations in the paper and the PURE system, and every shape comes from a real structure.</p>
+    <div class="stage">
+      <div class="viewport" id="vp">
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tab-cell" aria-selected="true">Whole cell</button>
+          <button role="tab" id="tab-lumen" aria-selected="false">Inside, 300 nm</button>
+        </div>
+        <div class="note" id="note"></div>
+        <div class="scale" id="scale"><span id="scale-t">500 nm</span><i id="scale-b" style="width:80px"></i></div>
+        <div class="ctl" id="ctl-cell">
+          <label for="dia">Diameter <select id="dia"><option value="1.0">1.0 µm</option><option value="1.5" selected>1.5 µm</option><option value="2.0">2.0 µm</option></select></label>
+          <button id="resample">New cell (resample)</button>
+          <button id="feed">Feed: fuse a feeder</button>
+        </div>
+        <div class="ctl" id="ctl-lumen" hidden>
+          <label for="eftu">EF-Tu <select id="eftu"><option value="0.92">0.92 µM (table)</option><option value="21">21 µM (likely)</option></select></label>
+          <label for="load">Kit loading <select id="load"><option value="1">canonical PURE</option><option value="2">2× (SpudCell, inferred)</option></select></label>
+          <button id="pause">Pause motion</button>
+        </div>
+        <div class="loading" id="loading">Loading structures…</div>
+      </div>
+      <aside class="side" aria-label="Molecules in this view">
+        <h3 id="side-title">Copies in one 1.5 µm cell</h3>
+        <div id="legend"></div>
+        <p class="small" style="margin-top:10px">Select a molecule to inspect its backbone below. <span class="flag">Amber</span> counts are illustrative: no molar concentration is published.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>A sparse vesicle, not a crowded bacterium</h2>
+    <p>The paper gives its own conversion: in a 1.5 µm liposome of 1.77 fL, 1 nM equals 1.06 copies. Applied to the kit, that puts about 1,300 ribosomes and roughly ten copies of each plasmid in a cell. Small molecules outnumber everything else by five orders of magnitude.</p>
+    <div class="figs" id="figs"></div>
+    <div class="grid2">
+      <div>
+        <h3>Small molecules per 1.5 µm cell</h3>
+        <div class="bars" id="metab"></div>
+        <p class="small" style="margin-top:8px">Log scale. Amino acids, tRNA, creatine phosphate and potassium glutamate are from SpudCell's own 10× energy mix; NTPs use the canonical PURE values because the paper's 50× rNTP mix concentrations are not stated.</p>
+      </div>
+      <div>
+        <h3>How each count is calculated</h3>
+        <p><code>N = c × V × N<sub>A</sub></code>, with <code>V = (4/3)πr³</code>. For the ribosome at 1.2 µM in 1.77 fL: 1.2×10⁻⁶ mol/L × 1.77×10⁻¹⁵ L × 6.022×10²³ = <b>1,279</b>.</p>
+        <p>Loading is random (Poisson), so each new cell gets a different draw. With the fusion gene's plasmid at 3 nM, a 1.0 µm vesicle has a mean of 0.95 copies and a <b>39%</b> chance of none, so it can never feed. At 2.0 µm that chance falls to 0.05%, which is why the cells are made at 2 µm.</p>
+        <p class="small">Per-protein counts use the published PURE concentrations, not measurements inside SpudCell. SpudCell uses PURExpress Solution B at 60% of the reaction volume, which may roughly double the protein and ribosome loading (an inference; the paper gives no ribosome molarity).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card)">
+  <div class="wrap">
+    <h2 id="insp-title">Ribosome</h2>
+    <div class="insp">
+      <div class="viewport" id="vp2"></div>
+      <div>
+        <p id="insp-desc"></p>
+        <dl id="insp-dl"></dl>
+        <p class="small" id="insp-note">Dots are Cα atoms (protein) and phosphorus atoms (RNA/DNA). Drag to rotate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The genome: 90.3 kbp in seven plasmids</h2>
+    <p>Supplementary Table S6 lists seven plasmids that sum to exactly 90.3 kbp. The paper's text says "eight plasmids" in one place, and news coverage says seven, eight or nine; this page follows the table. Each plasmid goes in at about 10 nM (the α-hemolysin plasmid at 3 nM in cell-cycle runs).</p>
+    <div class="plas" id="plas"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card)">
+  <div class="wrap grid2">
+    <div>
+      <h2>Feeding and dividing</h2>
+      <p>The cell makes α-hemolysin with a 6×His tag in a loop of the pore, so the tag faces outward. Feeder liposomes 0.4 µm across carry 0.6 mol% Ni-NTA lipid, dock on the tag and fuse, delivering lipid, ribosomes, enzymes, tRNA and sugar but no DNA.</p>
+      <p>One feeder adds 0.034 fL of volume but 0.50 µm² of membrane. A 1.5 µm cell ends up with about <b>5.8% more membrane</b> than a sphere of its new volume needs. That spare membrane is what protein crowding bends into a division. Division also needs streptavidin and linker proteins supplied from outside.</p>
+    </div>
+    <div>
+      <h2>What it is not</h2>
+      <ul>
+        <li>It cannot make ribosomes: every ribosome is borrowed from <i>E. coli</i> and arrives through feeders.</li>
+        <li>It runs for 5 to 10 generations before the borrowed machinery wears out, and after five generations only about 30% of daughters still have every plasmid.</li>
+        <li>It has no metabolic genes and needs constant feeding. Adamala calls it "obviously not living".</li>
+        <li>The work is a preprint and has not been peer reviewed.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Caveats and sources</h2>
+    <ul>
+      <li><b>EF-Tu.</b> The published PURE table gives 0.92 µM, below the ribosome concentration, which is biochemically implausible; 0.92 mg/mL would be about 21 µM. The close-up lets you switch between the two.</li>
+      <li><b>Illustrative counts.</b> The 20 synthetases (shown by MetRS and AspRS), MTF, pyrophosphatase and Phi29 are given in activity units, and α-hemolysin and GFP are products whose amounts vary. Their counts are placeholders, marked in amber.</li>
+      <li><b>Shapes.</b> Plasmid coil sizes and tube thickness are schematic. α-hemolysin and GFP are not from <i>E. coli</i>; tRNA is yeast tRNA-Phe, standing in for the mixed <i>E. coli</i> tRNA pool. EF-G, IF2, IF3 and RF1 are AlphaFold models.</li>
+      <li><b>Motion.</b> Brownian steps use Stokes–Einstein diffusion in water at 25 °C with radius 0.066·M<sup>1/3</sup> nm (M in Da); the kit is more viscous, so real motion is somewhat slower. On screen, 1 second shows 1 microsecond.</li>
+      <li><b>Lipids.</b> DOPE:DOPC:cholesterol 1:3:1 molar. Headgroup counts assume 0.7 nm² per lipid, which was not independently sourced.</li>
+    </ul>
+    <p class="small">Paper: Gaut, Deich, Cash, Hoog, Engelhart, Adamala, "A Chemically Defined Synthetic Cell Capable Of Growth And Replication", bioRxiv, DOI 10.64898/2026.07.01.735724 (preprint). <a href="https://cbs.umn.edu/blog-posts/worlds-first-synthetic-cell-complete-life-cycle">UMN press release</a> · <a href="https://www.quantamagazine.org/for-the-first-time-a-cell-built-from-scratch-grows-and-divides-20260701/">Quanta</a> · PURE concentrations: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10521753/">PMC10521753</a> (Shimizu et al. 2001 formulation). Structures: RCSB PDB (CC0 1.0): <span id="pdbs"></span>; AlphaFold DB (CC-BY 4.0): <span id="afs"></span>. Visual conventions follow Goodsell's flat functional colours and Jenkinson &amp; McGill's finding that crowding with random motion teaches best.</p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const NA = 6.02214e23, uM = 1e-6;
+const T = { sup: "Supplied, not encoded", enc: "Encoded by the genome", str: "Structural" };
+// conc in µM for the drawn unit; ill = illustrative placeholder; B = in PURExpress Solution B (scaled by loading)
+const MOLS = [
+  { id: "ribosome", name: "70S ribosome", tier: "sup", c: 1.2, B: 1, col: "#5b9be0", why: "Builds every protein. SpudCell cannot make its own, so ribosomes arrive in feeder liposomes." },
+  { id: "trna", name: "tRNA (mixed pool)", tier: "sup", c: 20.7, col: "#8ec5f0", why: "Carries amino acids to the ribosome. 0.518 g/L from SpudCell's energy mix, divided by ~25 kDa." },
+  { id: "eftu", name: "EF-Tu", tier: "sup", c: 0.92, B: 1, col: "#c98bd9", why: "Delivers charged tRNA to the ribosome. Not on any plasmid in Table S6, so it is supplied, not encoded.", flag: "table value probably a unit error" },
+  { id: "if1", name: "IF1", tier: "enc", c: 2.7, B: 1, col: "#f2c14e", gene: "pLD2", why: "Initiation factor 1." },
+  { id: "if2", name: "IF2", tier: "enc", c: 0.4, B: 1, col: "#e8a33d", gene: "pLD3", why: "Initiation factor 2; brings the first tRNA to the ribosome." },
+  { id: "if3", name: "IF3", tier: "enc", c: 1.5, B: 1, col: "#f5d27a", gene: "pLD2", why: "Initiation factor 3; keeps ribosome subunits apart until initiation." },
+  { id: "efts", name: "EF-Ts", tier: "enc", c: 0.66, B: 1, col: "#d98b5f", gene: "pLD2", why: "Recharges EF-Tu with GTP." },
+  { id: "efg", name: "EF-G", tier: "enc", c: 0.26, B: 1, col: "#e07a4f", gene: "pLD3", why: "Moves the ribosome one codon along the mRNA." },
+  { id: "rf1", name: "RF1", tier: "enc", c: 0.25, B: 1, col: "#f09a7a", gene: "pLD1", why: "Release factor: reads stop codons UAA/UAG." },
+  { id: "rf2", name: "RF2", tier: "enc", c: 0.24, B: 1, col: "#f0b38f", gene: "pLD3", why: "Release factor: reads stop codons UAA/UGA." },
+  { id: "rf3", name: "RF3", tier: "enc", c: 0.17, B: 1, col: "#c46a4a", gene: "pLD3", why: "Recycles RF1 and RF2." },
+  { id: "rrf", name: "RRF", tier: "enc", c: 0.5, B: 1, col: "#e6b85c", gene: "pLD3", why: "Ribosome recycling factor; splits the ribosome after a protein is finished." },
+  { id: "mtf", name: "MTF", tier: "enc", c: 0.1, ill: 1, B: 1, col: "#d9c06a", gene: "pLD2", why: "Adds the formyl group to the starting methionine-tRNA." },
+  { id: "metrs", name: "Synthetases (MetRS shown)", tier: "enc", c: 0.2, ill: 1, B: 1, col: "#f4a259", gene: "pLD1–3", why: "20 aminoacyl-tRNA synthetases attach each amino acid to its tRNA. All 20 are encoded across pLD1, pLD2 and pLD3." },
+  { id: "asprs", name: "Synthetases (AspRS shown)", tier: "enc", c: 0.1, ill: 1, B: 1, col: "#e98a3a", gene: "pLD3", why: "Aspartyl-tRNA synthetase, a dimer; stands in for the larger synthetases." },
+  { id: "t7rnap", name: "T7 RNA polymerase", tier: "enc", c: 0.101, B: 1, col: "#ef6f6c", gene: "T7RNAP", why: "Copies the plasmid genes into mRNA. 10 µg/mL ÷ 98.9 kDa." },
+  { id: "phi29", name: "Phi29 DNA polymerase", tier: "enc", c: 0.05, ill: 1, col: "#d64550", gene: "pREP", why: "Copies the plasmids by rolling-circle replication. Added at 0.4 U/µL and also encoded on pREP." },
+  { id: "ahl", name: "α-hemolysin pore (6×His)", tier: "enc", c: 0, ill: 1, col: "#9bd17a", gene: "αHL", why: "Membrane pore whose outward His tag docks feeder liposomes for fusion." },
+  { id: "gfp", name: "GFP (reporter)", tier: "enc", c: 0.5, ill: 1, col: "#5fd68a", gene: "GFP", why: "Fluorescent reporter made by the cell; the amount depends on how long it has been running." },
+  { id: "ck", name: "Creatine kinase", tier: "sup", c: 0.1, B: 1, col: "#7a8fb5", why: "Regenerates ATP from creatine phosphate. 4 µg/mL ÷ 40 kDa." },
+  { id: "myk", name: "Myokinase", tier: "sup", c: 0.127, B: 1, col: "#94a7c9", why: "Adenylate kinase; recycles AMP. 3 µg/mL ÷ 23.6 kDa." },
+  { id: "ndk", name: "NDP kinase", tier: "sup", c: 0.012, B: 1, col: "#6a7ea3", why: "Regenerates GTP, CTP and UTP. 1.1 µg/mL ÷ 93.7 kDa (the 6-chain model drawn)." },
+  { id: "ppase", name: "Pyrophosphatase", tier: "sup", c: 0.05, ill: 1, B: 1, col: "#b3c1da", why: "Breaks down pyrophosphate released by polymerases." },
+];
+const PLAS = [
+  { n: "pREP", kb: 4.6, col: "#d64550", genes: ["Phi29 DNA polymerase"] },
+  { n: "pLD1", kb: 30.1, col: "#f4a259", genes: ["RF1", "HisRS", "TyrRS", "CysRS", "TrpRS", "SerRS", "ValRS", "MetRS", "ArgRS", "GlnRS", "LeuRS", "ThrRS", "LysRS"] },
+  { n: "pLD2", kb: 20.0, col: "#f2c14e", genes: ["AsnRS", "IleRS", "AlaRS", "PheRS1", "PheRS2", "MTF", "EF-Ts", "IF3", "IF1"] },
+  { n: "pLD3", kb: 23.4, col: "#e07a4f", genes: ["AspRS", "ProRS", "GlyRS1", "GlyRS2", "GluRS", "RF3", "RF2", "RRF", "EF-G", "IF2"] },
+  { n: "GFP", kb: 2.5, col: "#5fd68a", genes: ["GFP reporter"] },
+  { n: "T7RNAP", kb: 5.4, col: "#ef6f6c", genes: ["T7 RNA polymerase"] },
+  { n: "αHL", kb: 4.3, col: "#9bd17a", genes: ["α-hemolysin, 6×His"], nM: 3 },
+];
+const METAB = [
+  ["K-glutamate", 70], ["Creatine phosphate", 25], ["20 amino acids", 7.2], ["NTPs (ATP, GTP, CTP, UTP)", 6], ["tRNA", 0.0207], ["Ribosomes", 0.0012],
+];
+const $ = id => document.getElementById(id);
+const vol = d => 4 / 3 * Math.PI * (d / 2 * 1e-6) ** 3 * 1e3; // diameter µm -> litres
+const count = (cuM, L) => cuM * uM * L * NA;
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + " million" : n >= 100 ? Math.round(n).toLocaleString("en-US") : n >= 10 ? n.toFixed(0) : n.toFixed(1);
+function poisson(l) { if (l > 50) return Math.max(0, Math.round(l + Math.sqrt(l) * gauss())); let L = Math.exp(-l), k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L); return k - 1; }
+function gauss() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+// ---------- static sections
+{
+  const V = vol(1.5);
+  $("figs").innerHTML = [
+    [fmt(count(1.2, V)), "ribosomes (1.2 µM)"], ["≈ 10.6", "copies of each plasmid at 10 nM"], [fmt(count(20.7, V)), "tRNA molecules"],
+    [(V * 1e15).toFixed(2) + " fL", "volume of a 1.5 µm cell"], ["≈ 20 million", "membrane lipids (estimate)"]
+  ].map(([a, b]) => `<div><span class="big">${a}</span><small>${b}</small></div>`).join("");
+  const mx = Math.log10(count(70e3, V)), mn = Math.log10(count(0.5, V));
+  $("metab").innerHTML = METAB.map(([n, mM]) => { const c = count(mM * 1e3, V); return `<div class="bar"><span>${n}</span><span style="width:${Math.max(3, (Math.log10(c) - mn) / (mx - mn) * 100)}%"></span><span>${fmt(c)}</span></div>`; }).join("");
+  const maxkb = 30.1;
+  $("plas").innerHTML = PLAS.map(p => `<div class="prow"><b>${p.n}</b><div><div class="pbar" style="width:${Math.max(18, p.kb / maxkb * 100)}%;background:${p.col}">${p.kb} kbp</div><div class="genes">${p.genes.map(g => `<span>${g}</span>`).join("")}</div></div></div>`).join("")
+    + `<p class="small">Gene order within each plasmid is not shown; the table lists genes, not positions. Bar length is proportional to plasmid size.</p>`;
+}
+
+// ---------- 3D
+const vp = $("vp"), R = new THREE.WebGLRenderer({ antialias: true });
+R.setPixelRatio(Math.min(2, devicePixelRatio)); vp.prepend(R.domElement);
+const cam = new THREE.PerspectiveCamera(40, 1, 1, 20000);
+const ctrls = new THREE.OrbitControls(cam, R.domElement); ctrls.enableDamping = true;
+const lights = s => { s.add(new THREE.HemisphereLight(0xffffff, 0x334455, 0.75)); const d = new THREE.DirectionalLight(0xffffff, 0.85); d.position.set(1, 2, 1.5); s.add(d); };
+const BG = new THREE.Color("#0e141c");
+let data = null, view = "cell", paused = false;
+const sCell = new THREE.Scene(), sLum = new THREE.Scene();
+[sCell, sLum].forEach(s => { s.background = BG; lights(s); });
+
+function size() {
+  const w = vp.clientWidth, h = vp.clientHeight;
+  R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  I.size();
+}
+// merged bead geometry for one molecule (nm)
+const ico = new THREE.IcosahedronGeometry(1, 1);
+function beadGeo(beads, scale = 1) {
+  const P = ico.attributes.position.array, N = ico.attributes.normal.array, n = P.length / 3;
+  const pos = new Float32Array(beads.length * n * 3), nor = new Float32Array(beads.length * n * 3);
+  beads.forEach((b, j) => { for (let i = 0; i < n; i++) { const o = (j * n + i) * 3; for (let k = 0; k < 3; k++) { pos[o + k] = (b[k] + P[i * 3 + k] * b[3]) * scale; nor[o + k] = N[i * 3 + k]; } } });
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); return g;
+}
+const mat = c => new THREE.MeshLambertMaterial({ color: c });
+
+// ---------- whole-cell view
+const cell = { group: new THREE.Group(), d: 1.5, counts: {}, feed: null };
+sCell.add(cell.group);
+function sphereShell(r, col, op) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 48), new THREE.MeshPhongMaterial({ color: col, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide, shininess: 60 }));
+  return m;
+}
+function coil(kb, rng) { // schematic closed supercoil, Rg ~ 30 nm·(kb/5)^0.5
+  const Rg = 30 * Math.sqrt(kb / 5), pts = [], K = 5, a = [];
+  for (let i = 0; i < K; i++) a.push([gauss(), gauss(), gauss(), gauss(), gauss(), gauss()]);
+  for (let t = 0; t < 96; t++) { const u = t / 96 * 2 * Math.PI; let p = [0, 0, 0]; a.forEach((c, i) => { const f = i + 1; for (let k = 0; k < 3; k++) p[k] += (c[k] * Math.cos(f * u) + c[k + 3] * Math.sin(f * u)) / f; }); pts.push(new THREE.Vector3(...p).multiplyScalar(Rg * 0.7)); }
+  return new THREE.CatmullRomCurve3(pts, true);
+}
+function buildCell() {
+  const g = cell.group; while (g.children.length) { const c = g.children.pop(); c.geometry?.dispose(); }
+  const r = cell.d * 500, V = vol(cell.d);
+  cell.r = r;
+  const shell = sphereShell(r, 0xbfd7ea, 0.16); g.add(shell); cell.shell = shell;
+  const rim = new THREE.Mesh(new THREE.SphereGeometry(r * 1.004, 64, 48), new THREE.MeshBasicMaterial({ color: 0x9fc3e0, wireframe: true, transparent: true, opacity: 0.05 })); g.add(rim);
+  const inside = rr => { let p; do { p = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1); } while (p.length() > 1); return p.multiplyScalar(rr); };
+  cell.counts = {};
+  // ribosomes: instanced spheres at true size (r = 10 nm)
+  const nR = poisson(count(1.2, V)); cell.counts.ribosome = nR;
+  const ribGeo = data ? beadGeo(data.ribosome.beads, 1) : new THREE.SphereGeometry(10, 10, 8);
+  const rib = new THREE.InstancedMesh(ribGeo, mat("#5b9be0"), nR); const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(1, 1, 1);
+  for (let i = 0; i < nR; i++) { Q.random(); rib.setMatrixAt(i, M.compose(inside(r - 15), Q, S)); }
+  g.add(rib);
+  // other proteins + tRNA as points coloured by molecule (true counts)
+  const pos = [], col = []; const C = new THREE.Color();
+  MOLS.forEach(m => { if (m.id === "ribosome" || m.id === "ahl") return; const n = poisson(count(m.c, V)); cell.counts[m.id] = n; C.set(m.col); for (let i = 0; i < n; i++) { pos.push(...inside(r - 5).toArray()); col.push(C.r, C.g, C.b); } });
+  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); pg.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  g.add(new THREE.Points(pg, new THREE.PointsMaterial({ size: 4, vertexColors: true, sizeAttenuation: true })));
+  // plasmids: Poisson-sampled copies, schematic coils
+  PLAS.forEach(p => {
+    const n = poisson(count((p.nM || 10) / 1000, V)); cell.counts["pl_" + p.n] = n;
+    for (let i = 0; i < n; i++) { const c = coil(p.kb); const tube = new THREE.Mesh(new THREE.TubeGeometry(c, 160, 3.5, 5, true), mat(p.col)); const rg = 30 * Math.sqrt(p.kb / 5); tube.position.copy(inside(Math.max(10, r - rg * 1.6))); g.add(tube); }
+  });
+  // α-hemolysin pores on the surface (illustrative: 300)
+  const nA = 300; cell.counts.ahl = nA;
+  const ag = data ? beadGeo(data.ahl.beads, 1) : new THREE.CylinderGeometry(5, 5, 10, 8);
+  const ah = new THREE.InstancedMesh(ag, mat("#9bd17a"), nA); const up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i < nA; i++) { const n = new THREE.Vector3(gauss(), gauss(), gauss()).normalize(); Q.setFromUnitVectors(up, n); ah.setMatrixAt(i, M.compose(n.clone().multiplyScalar(r), Q, S)); }
+  g.add(ah);
+  cell.feed = null;
+  legend(); fitCell();
+}
+const fitK = () => 1 / Math.min(1, cam.aspect);
+function fitCell() { const r = cell.r * 1.15 * fitK(); cam.near = 5; cam.far = 30000; cam.position.set(r * 1.0, r * 0.55, r * 2.9); ctrls.target.set(0, 0, 0); cam.updateProjectionMatrix(); }
+function startFeed() {
+  if (cell.feed) return;
+  const rf = 200, g = new THREE.Group();
+  g.add(sphereShell(rf, 0xe6c78a, 0.28));
+  const V = vol(0.4), nR = poisson(count(1.2, V)); const pts = [];
+  for (let i = 0; i < nR; i++) { let p; do { p = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1); } while (p.length() > 1); pts.push(...p.multiplyScalar(rf - 12).toArray()); }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+  g.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0x5b9be0, size: 16 })));
+  const dir = new THREE.Vector3(0.6, 0.45, 0.66).normalize();
+  sCell.add(g); cell.feed = { g, rf, dir, t: 0, r0: cell.r, nR };
+}
+function stepFeed(dt) {
+  const f = cell.feed; if (!f) return;
+  f.t += dt; const r0 = f.r0, rf = f.rf, r1 = Math.cbrt(r0 ** 3 + rf ** 3);
+  if (f.t < 3) { const d = r0 + rf + 600 * (1 - f.t / 3) ** 2; f.g.position.copy(f.dir).multiplyScalar(d); note(`Feeder liposome (0.4 µm, 0.6 mol% Ni-NTA lipid) approaching the His-tagged α-hemolysin pores. It carries about ${f.nR} ribosomes and no DNA.`); }
+  else if (f.t < 6) { const u = (f.t - 3) / 3, e = u * u * (3 - 2 * u); f.g.scale.setScalar(Math.max(0.001, Math.cbrt(1 - e))); f.g.position.copy(f.dir).multiplyScalar(r0 + rf * (1 - e) * 0.9); cell.group.scale.setScalar((r0 + (r1 - r0) * e) / r0); note(`Docked and fusing: lumens mix. Volume +${(vol(0.4) * 1e15).toFixed(3)} fL, membrane +${(4 * Math.PI * 0.2 ** 2).toFixed(2)} µm².`); }
+  else { const ex = ((r0 ** 2 + rf ** 2) / r1 ** 2 - 1) * 100; note(`Fused. Diameter ${(2 * r0 / 1000).toFixed(2)} → ${(2 * r1 / 1000).toFixed(3)} µm, and ${ex.toFixed(1)}% more membrane than a sphere of the new volume needs. Spare membrane like this is what crowding bends into a division.`); if (f.t > 11) { sCell.remove(f.g); cell.group.scale.setScalar(1); cell.feed = null; note(cellNote()); } }
+}
+const cellNote = () => `One ${cell.d} µm cell, every molecule at its calculated count. Ribosomes are drawn at true size; small proteins and tRNA are dots, plasmid coils are schematic.`;
+
+// ---------- lumen close-up (300 nm cube, true-count Poisson draws, bead models, Brownian motion)
+const L = 300, lum = { types: [], meta: null, mem: null };
+const kT = 1.380649e-23 * 298.15, eta = 0.89e-3;
+function buildLumen() {
+  lum.types.forEach(t => { sLum.remove(t.mesh); t.mesh.geometry.dispose(); }); lum.types = [];
+  if (lum.meta) { sLum.remove(lum.meta); lum.meta.geometry.dispose(); }
+  if (lum.mem) { sLum.remove(lum.mem); }
+  const V = (L * 1e-9) ** 3 * 1e3, load = +$("load").value, eftu = +$("eftu").value;
+  const counts = {}; const M = new THREE.Matrix4(), S = new THREE.Vector3(1, 1, 1);
+  MOLS.forEach(m => {
+    if (m.id === "ahl") return;
+    let c = m.id === "eftu" ? eftu : m.c; if (m.B) c *= load;
+    const n = poisson(count(c, V)); counts[m.id] = n; if (!n) return;
+    const d = data[m.id], mass = d.mass_kda * 1e3, rh = 0.066 * Math.cbrt(mass) * 1e-9; // m
+    const D = kT / (6 * Math.PI * eta * rh) * 1e18, Dr = kT / (8 * Math.PI * eta * rh ** 3); // nm²/s, rad²/s
+    const mesh = new THREE.InstancedMesh(beadGeo(d.beads), mat(m.col), n); mesh.userData.id = m.id;
+    const st = [];
+    for (let i = 0; i < n; i++) { const p = new THREE.Vector3((Math.random() - .5) * L, (Math.random() - .5) * L * 0.92 - L * 0.04, (Math.random() - .5) * L); const q = new THREE.Quaternion().random(); st.push({ p, q }); mesh.setMatrixAt(i, M.compose(p, q, S)); }
+    sLum.add(mesh); lum.types.push({ id: m.id, mesh, st, D, Dr });
+  });
+  // α-hemolysin pores in the membrane floor (illustrative: 4)
+  const ah = data.ahl, mesh = new THREE.InstancedMesh(beadGeo(ah.beads), mat("#9bd17a"), 4); const st = [];
+  for (let i = 0; i < 4; i++) { const p = new THREE.Vector3((Math.random() - .5) * L * 0.8, -L / 2 + 1, (Math.random() - .5) * L * 0.8); const q = new THREE.Quaternion(); st.push({ p, q }); mesh.setMatrixAt(i, M.compose(p, q, S)); }
+  sLum.add(mesh); lum.types.push({ id: "ahl", mesh, st, D: 0, Dr: 0 }); counts.ahl = 4;
+  // small molecules: 1 in 200 shown
+  const sm = METAB.slice(0, 4).reduce((a, [, mM]) => a + count(mM * 1e3, V), 0), ns = Math.round(sm / 200), pos = new Float32Array(ns * 3);
+  for (let i = 0; i < ns * 3; i++) pos[i] = (Math.random() - .5) * L;
+  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  lum.meta = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0x6d7b8d, size: 0.9, transparent: true, opacity: 0.55 })); sLum.add(lum.meta);
+  lum.nsmall = sm;
+  // bilayer floor: two leaflets of headgroup points, DOPE:DOPC:cholesterol 1:3:1
+  const per = Math.round(L * L / 0.7), hp = new Float32Array(per * 2 * 3), hc = new Float32Array(per * 2 * 3), C = new THREE.Color();
+  const cols = ["#d9b26f", "#e8d7a8", "#a88f5c"];
+  for (let i = 0; i < per * 2; i++) { const leaf = i < per ? 1 : -1; hp[i * 3] = (Math.random() - .5) * L; hp[i * 3 + 1] = -L / 2 + leaf * 2; hp[i * 3 + 2] = (Math.random() - .5) * L; const u = Math.random() * 5; C.set(cols[u < 1 ? 0 : u < 4 ? 1 : 2]); hc[i * 3] = C.r; hc[i * 3 + 1] = C.g; hc[i * 3 + 2] = C.b; }
+  const mg = new THREE.BufferGeometry(); mg.setAttribute("position", new THREE.BufferAttribute(hp, 3)); mg.setAttribute("color", new THREE.BufferAttribute(hc, 3));
+  lum.mem = new THREE.Points(mg, new THREE.PointsMaterial({ size: 0.9, vertexColors: true })); sLum.add(lum.mem);
+  lum.counts = counts; legend();
+}
+const tmpQ = new THREE.Quaternion(), tmpV = new THREE.Vector3(), M4 = new THREE.Matrix4(), ONE = new THREE.Vector3(1, 1, 1);
+function stepLumen(dt) {
+  if (paused) return;
+  const t = dt * 1e-6; // 1 s on screen = 1 µs
+  for (const ty of lum.types) {
+    if (!ty.D) continue;
+    const s = Math.sqrt(2 * ty.D * t), sr = Math.sqrt(2 * ty.Dr * t);
+    ty.st.forEach((o, i) => {
+      o.p.x += s * gauss(); o.p.y += s * gauss(); o.p.z += s * gauss();
+      for (const k of ["x", "z"]) { if (o.p[k] > L / 2) o.p[k] -= L; if (o.p[k] < -L / 2) o.p[k] += L; }
+      if (o.p.y > L / 2) o.p.y -= L * 0.9; if (o.p.y < -L / 2 + 8) o.p.y = -L / 2 + 8 + Math.abs(o.p.y - (-L / 2 + 8));
+      tmpV.set(gauss(), gauss(), gauss()).normalize(); tmpQ.setFromAxisAngle(tmpV, sr * Math.abs(gauss())); o.q.premultiply(tmpQ);
+      ty.mesh.setMatrixAt(i, M4.compose(o.p, o.q, ONE));
+    });
+    ty.mesh.instanceMatrix.needsUpdate = true;
+  }
+}
+function fitLumen() { const k = fitK(); cam.near = 1; cam.far = 4000; cam.position.set(L * 0.95 * k, L * 0.35 * k, L * 1.25 * k); ctrls.target.set(0, -L * 0.1, 0); cam.updateProjectionMatrix(); }
+
+// ---------- legend / notes / scale
+function note(t) { $("note").textContent = t; }
+function legend() {
+  const cs = view === "cell" ? cell.counts : lum.counts || {};
+  $("side-title").textContent = view === "cell" ? `Copies in this ${cell.d} µm cell` : "Copies in this 300 nm cube";
+  let h = "";
+  for (const t of ["sup", "enc"]) {
+    h += `<div class="tier"><b style="background:var(--${t})"></b>${T[t]}</div>`;
+    MOLS.filter(m => m.tier === t).forEach(m => { const n = cs[m.id]; h += `<button class="mol" data-id="${m.id}" aria-pressed="${insp.id === m.id}"><span class="sw" style="background:${m.col}"></span><span>${m.name}</span><span class="n${m.ill ? " flag" : ""}">${n == null ? "–" : n.toLocaleString("en-US")}</span></button>`; });
+  }
+  if (view === "cell") {
+    h += `<div class="tier"><b style="background:var(--enc)"></b>Plasmids (Poisson draw)</div>` + PLAS.map(p => `<div class="mol" style="cursor:default"><span class="sw" style="background:${p.col}"></span><span>${p.n} · ${p.kb} kbp</span><span class="n">${cs["pl_" + p.n] ?? "–"}</span></div>`).join("");
+    const lam = count(3e-3, vol(cell.d));
+    h += `<p class="small" style="margin-top:8px">Chance this size of cell gets no αHL plasmid: <b>${(Math.exp(-lam) * 100).toPrecision(2)}%</b> (mean ${lam.toFixed(2)} copies).</p>`;
+  } else {
+    h += `<div class="tier"><b style="background:var(--str)"></b>${T.str}</div><p class="small">Lipid headgroups in the floor: ${Math.round(L * L / 0.7 * 2).toLocaleString("en-US")} (DOPE:DOPC:cholesterol 1:3:1). Grey dots: amino acids, NTPs, creatine phosphate and K-glutamate, 1 in 200 shown (${fmt(lum.nsmall || 0)} in this cube).</p>`;
+  }
+  $("legend").innerHTML = h;
+  document.querySelectorAll("#legend button.mol").forEach(b => b.onclick = () => inspect(b.dataset.id, true));
+}
+function updScale() {
+  const d = cam.position.distanceTo(ctrls.target), h = vp.clientHeight, nmPerPx = 2 * d * Math.tan(cam.fov * Math.PI / 360) / h;
+  const want = nmPerPx * 110, steps = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000]; const v = steps.find(s => s >= want * 0.6) || 2000;
+  $("scale-t").textContent = v >= 1000 ? v / 1000 + " µm" : v + " nm"; $("scale-b").style.width = Math.round(v / nmPerPx) + "px";
+}
+function setView(v) {
+  view = v; $("tab-cell").setAttribute("aria-selected", v === "cell"); $("tab-lumen").setAttribute("aria-selected", v === "lumen");
+  $("ctl-cell").hidden = v !== "cell"; $("ctl-lumen").hidden = v !== "lumen";
+  if (v === "cell") { fitCell(); note(cellNote()); } else { if (!lum.types.length) buildLumen(); fitLumen(); note("A 300 nm cube of the interior next to the membrane, at true copy numbers. Motion is Brownian only: 1 s on screen = 1 µs. Nothing moves toward a target."); }
+  legend();
+}
+
+// ---------- inspector
+const vp2 = $("vp2"), R2 = new THREE.WebGLRenderer({ antialias: true }); R2.setPixelRatio(Math.min(2, devicePixelRatio)); vp2.appendChild(R2.domElement);
+const s2 = new THREE.Scene(); s2.background = BG; lights(s2);
+const cam2 = new THREE.PerspectiveCamera(35, 1, 0.1, 1000), c2 = new THREE.OrbitControls(cam2, R2.domElement); c2.enableDamping = true; c2.autoRotate = true; c2.autoRotateSpeed = 1.2;
+const insp = { id: "ribosome", obj: null };
+const I = { size() { const w = vp2.clientWidth, h = vp2.clientHeight; R2.setSize(w, h, false); cam2.aspect = w / h; cam2.updateProjectionMatrix(); } };
+function inspect(id, scroll) {
+  const m = MOLS.find(x => x.id === id), d = data[id]; insp.id = id;
+  if (insp.obj) { s2.remove(insp.obj); insp.obj.traverse(o => o.geometry?.dispose()); }
+  const g = new THREE.Group(), tr = d.trace, base = new THREE.Color(m.col), C = new THREE.Color();
+  const sp = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.16, 1), new THREE.MeshLambertMaterial(), tr.length), M = new THREE.Matrix4();
+  const lines = [];
+  tr.forEach((a, i) => {
+    M.makeTranslation(a[0], a[1], a[2]); sp.setMatrixAt(i, M);
+    const k = a[3], ch = a[4]; if (k === 1) C.set("#f2f2f2"); else C.copy(base).offsetHSL(ch ? ((ch * 0.13) % 0.24) - 0.12 : 0, 0, ch ? ((ch * 0.07) % 0.16) - 0.08 : 0); sp.setColorAt(i, C);
+    const b = tr[i + 1]; if (b && b[4] === ch && d.trace_step === 1) { const dd = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); if (dd < (k ? 0.8 : 0.45)) lines.push(a[0], a[1], a[2], b[0], b[1], b[2]); }
+  });
+  g.add(sp);
+  if (lines.length) { const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(lines, 3)); g.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x8796a8, transparent: true, opacity: 0.5 }))); }
+  s2.add(g); insp.obj = g;
+  const ext = Math.max(...d.size_nm); cam2.position.set(0, ext * 0.25, ext * 2.0); c2.target.set(0, 0, 0); cam2.near = ext / 100; cam2.far = ext * 20; cam2.updateProjectionMatrix();
+  $("insp-title").textContent = m.name;
+  $("insp-desc").textContent = m.why;
+  const [kind, acc] = d.src.split(":"), V = vol(1.5);
+  const rows = [
+    ["Structure", `${kind === "pdb" ? "PDB" : "AlphaFold"} ${acc}`], ["Shown", d.desc], ["Size", d.size_nm.join(" × ") + " nm"],
+    ["Mass", `≈ ${d.mass_kda.toLocaleString("en-US")} kDa (from ${d.residues ? d.residues + " residues" : ""}${d.residues && d.nucleotides ? ", " : ""}${d.nucleotides ? d.nucleotides + " nucleotides" : ""})`],
+    ["Where it comes from", m.tier === "sup" ? "Supplied (feeders / kit)" : `Encoded on ${m.gene}`],
+    ["Concentration", m.id === "ahl" ? "membrane protein, amount not published" : m.ill ? `not published as molarity; ${m.c} µM placeholder` : `${m.c} µM${m.flag ? " (" + m.flag + ")" : ""}`],
+    ["Copies per 1.5 µm cell", m.id === "ahl" ? "not known" : (m.ill ? "≈ " : "") + fmt(count(m.c, V)) + (m.ill ? " (illustrative)" : "")],
+  ];
+  $("insp-dl").innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b.replace(/[<>&]/g, "")}</dd>`).join("");
+  document.querySelectorAll("#legend button.mol").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id));
+  if (scroll) $("insp-title").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
+// ---------- loop
+let last = 0;
+function loop(t) {
+  const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+  if (view === "cell") { stepFeed(dt); if (!cell.feed && !reduce) cell.group.rotation.y += dt * 0.05; R.render(sCell, cam); } else { stepLumen(dt); R.render(sLum, cam); }
+  ctrls.update(); updScale();
+  c2.update(); R2.render(s2, cam2);
+  requestAnimationFrame(loop);
+}
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduce) { paused = true; c2.autoRotate = false; $("pause").textContent = "Play motion"; }
+new ResizeObserver(size).observe(vp); new ResizeObserver(() => I.size()).observe(vp2);
+
+$("tab-cell").onclick = () => setView("cell"); $("tab-lumen").onclick = () => setView("lumen");
+$("dia").onchange = e => { cell.d = +e.target.value; buildCell(); note(cellNote()); };
+$("resample").onclick = () => { buildCell(); note(cellNote()); };
+$("feed").onclick = startFeed;
+$("eftu").onchange = buildLumen; $("load").onchange = buildLumen;
+$("pause").onclick = () => { paused = !paused; $("pause").textContent = paused ? "Play motion" : "Pause motion"; };
+
+fetch("molecules.json").then(r => r.json()).then(d => {
+  data = d; $("loading").hidden = true;
+  const src = Object.values(d).map(x => x.src);
+  $("pdbs").textContent = [...new Set(src.filter(s => s.startsWith("pdb")).map(s => s.slice(4)))].join(", ");
+  $("afs").textContent = src.filter(s => s.startsWith("af")).map(s => "AF-" + s.slice(3)).join(", ");
+  size(); buildCell(); note(cellNote()); inspect("ribosome", false); requestAnimationFrame(loop);
+}).catch(e => { $("loading").textContent = "Could not load structure data."; });
+}
+</script>
