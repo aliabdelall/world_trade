@@ -3,172 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Riyadh 3D</title>
-<meta name="description" content="Explore Riyadh in 3D: 75,000 buildings, landmark towers, 1,700 places and satellite-detected trees, with honest data provenance.">
+<title>Projects</title>
+<meta name="description" content="Interactive projects: a 3D Riyadh explorer with flight, street-level walking and falcon time trials; a WebGPU streamed city; a synthetic-cell molecular explorer; a bioelectricity simulator; and a world trade globe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-<link href="style.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<style>
+/* Layout: a column of large project cards over a compact index of everything else.
+   Palette taken from the Riyadh explorer so the hub and the apps read as one site. */
+:root{
+  --bg:#faf8f5; --panel:#ffffff; --sunk:#f1ede7; --fg:#1b1814; --fg2:#59514a; --fg3:#8c8278;
+  --line:#e2dbd2; --line2:#cdc4b8; --accent:#d0501e; --ink:#2f2a24;
+  --f-disp:"Archivo",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14120f; --panel:#1c1915; --sunk:#241f1a; --fg:#f0ebe4; --fg2:#b3a99e; --fg3:#847a70;
+  --line:#2e2821; --line2:#453d33; --accent:#f07846; --ink:#f0ebe4;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#14120f; --panel:#1c1915; --sunk:#241f1a; --fg:#f0ebe4; --fg2:#b3a99e; --fg3:#847a70;
+  --line:#2e2821; --line2:#453d33; --accent:#f07846; --ink:#f0ebe4;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-disp);margin:0;line-height:1.1;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(2.6rem,8vw,4.4rem);font-weight:800;font-stretch:88%}
+h2{font-size:1.05rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+h3{font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+.eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);font-weight:500}
+.lede{font-size:1.1rem;color:var(--fg2);max-width:58ch}
+.small{font-size:.88rem;color:var(--fg2)}
+.tiny{font-size:.78rem;color:var(--fg3);line-height:1.5}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 4rem);padding-bottom:3rem;
+  background:var(--panel);border-bottom:1px solid var(--line)}
+.hero .inner{display:flex;flex-direction:column;gap:1.1rem}
+
+section{padding-block:3rem}
+.sechead{display:flex;align-items:baseline;gap:.9rem;margin-bottom:1.4rem}
+.sechead .rule{flex:1;height:1px;background:var(--line)}
+
+/* feature cards */
+.feats{display:grid;gap:1.4rem}
+@media(min-width:680px){.feats{grid-template-columns:1fr 1fr}}
+.feats>*{min-width:0}
+.feat{grid-column:span 1;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.feat:hover{border-color:var(--accent);transform:translateY(-2px)}
+@media(min-width:680px){.feat.lead{grid-column:span 2}}
+.feat .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--sunk);border-bottom:1px solid var(--line)}
+.feat.lead .shot{aspect-ratio:21/9}
+.feat .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.feat .top{display:flex;justify-content:space-between;align-items:baseline;gap:.7rem}
+.feat .go{font-size:.78rem;color:var(--accent);white-space:nowrap;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.15rem}
+.tag{font-size:.7rem;letter-spacing:.04em;padding:.16rem .45rem;border-radius:3px;background:var(--sunk);
+  color:var(--fg2);border:1px solid var(--line)}
+.need{font-size:.72rem;color:var(--accent);border:1px solid currentColor;border-radius:3px;padding:.1rem .4rem}
+
+/* no-shot card */
+.feat .glyph{aspect-ratio:16/10;border-bottom:1px solid var(--line);background:var(--sunk);
+  display:flex;align-items:center;justify-content:center;padding:1rem}
+.feat .glyph svg{width:100%;height:100%;max-height:170px}
+
+/* index list */
+.idx{display:grid;gap:0;border-top:1px solid var(--line)}
+.idx a.row{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;padding:.7rem .2rem;
+  border-bottom:1px solid var(--line);text-decoration:none;color:inherit;align-items:baseline}
+.idx a.row:hover{background:var(--sunk)}
+.idx .nm{font-weight:500}
+.idx .ds{grid-column:1/-1;font-size:.82rem;color:var(--fg3);line-height:1.45}
+.idx .kind{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);white-space:nowrap}
+
+footer{border-top:1px solid var(--line);padding-block:2rem 3rem;color:var(--fg3);font-size:.82rem}
+footer a{color:var(--fg2)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-<div id="map" aria-label="3D map of Riyadh"></div>
 
-<aside id="panel" class="panel" data-open="false">
-  <button id="grab" class="grab" aria-label="Expand panel"></button>
-  <header class="head">
-    <h1>Riyadh 3D</h1>
-    <p class="sub">Olaya, KAFD and King Salman Park, from open data</p>
-  </header>
-  <div class="search">
-    <input id="q" type="search" placeholder="Search places, e.g. Kingdom Centre, café" autocomplete="off" aria-label="Search places">
-    <ul id="results" class="results" hidden></ul>
+<div class="hero">
+  <div class="wrap inner">
+    <span class="eyebrow">Built in this workspace</span>
+    <h1>Projects</h1>
+    <p class="lede">Five interactive things, each built from real data and each honest about where that data came from:
+    a 3D city you can fly, walk and race through; a streamed WebGPU version of the same city; a synthetic cell at true
+    molecular copy numbers; a bioelectricity simulator; and a globe of world trade.</p>
   </div>
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="places" aria-selected="true">Places</button>
-    <button role="tab" data-tab="layers" aria-selected="false">Layers</button>
-    <button role="tab" data-tab="about" aria-selected="false">About the data</button>
-  </nav>
+</div>
 
-  <section id="tab-places" class="tab">
-    <div class="actions">
-      <button id="tour" class="primary">Guided tour</button>
-      <button id="fly" class="primary alt">Fly over Riyadh</button>
-    </div>
-    <button id="race-open" class="primary race-btn">Falcon race: time trials</button>
-    <button id="walk" class="primary race-btn walk-btn">Walk around KAFD (street level)</button>
-    <a class="ultra-link" href="/ultra/">
-      <b>Riyadh Ultra 3D</b>
-      <span>41,653 buildings, 5.2M-triangle streamed city (WebGPU: recent Chrome, Edge or Safari)</span>
+<div class="wrap">
+
+<section>
+  <div class="feats">
+
+    <a class="feat lead" href="explore.html">
+      <img class="shot" src="gallery/cards/explorer.jpg" alt="Aerial 3D view of central Riyadh with labelled towers" width="800" height="500" loading="eager">
+      <div class="body">
+        <div class="top"><h3>Riyadh 3D explorer</h3><span class="go">Open &rarr;</span></div>
+        <p class="small">Olaya, KAFD, Digital City and King Salman Park built from OpenStreetMap and Microsoft building
+        footprints on SRTM terrain, with hand-modelled landmark towers. Fly it with the keyboard or on-screen controls,
+        drop to street level and walk around KAFD, race a falcon through timed courses and send the ghost run to someone
+        as a link, or steer with your hand through the webcam.</p>
+        <div class="tags"><span class="tag">MapLibre + three.js</span><span class="tag">41k buildings</span>
+          <span class="tag">2,676 trees</span><span class="tag">Fly · walk · race</span><span class="tag">Hand tracking</span></div>
+      </div>
     </a>
-    <ul id="landmarks" class="lm"></ul>
-  </section>
 
-  <section id="tab-layers" class="tab" hidden>
-    <fieldset>
-      <legend>Imagery</legend>
-      <label><input type="radio" name="img" value="s2" checked> Sentinel-2, 10 m (open licence)</label>
-      <label><input type="radio" name="img" value="esri"> High resolution (Esri)</label>
-      <label><input type="radio" name="img" value="none"> None</label>
-    </fieldset>
-    <fieldset>
-      <legend>Buildings</legend>
-      <label><input type="radio" name="bcol" value="look" checked> Natural colours</label>
-      <label><input type="radio" name="bcol" value="quality"> Colour by height source</label>
-    </fieldset>
-    <fieldset>
-      <legend>Show</legend>
-      <label><input type="checkbox" id="t-terrain" checked> Terrain (SRTM)</label>
-      <label><input type="checkbox" id="t-trees" checked> Trees from satellite</label>
-      <label><input type="checkbox" id="t-pois" checked> Places</label>
-      <label><input type="checkbox" id="t-labels" checked> Street and district names</label>
-    </fieldset>
-    <div id="legend" class="legend" hidden></div>
-  </section>
+    <a class="feat" href="bioelectricity/">
+      <img class="shot" src="gallery/cards/bioelectricity.jpg" alt="A grid of cells coloured by membrane voltage beside simulation controls" width="800" height="500" loading="lazy">
+      <div class="body">
+        <div class="top"><h3>Voltage and form</h3><span class="go">Open &rarr;</span></div>
+        <p class="small">Michael Levin's bioelectricity research, examined rather than illustrated. A validated bistable
+        membrane-voltage model you can paint on settles whether a voltage pattern written into a tissue stays written.
+        Every claim is tiered as measured, interpreted or metaphysical, with a replication audit.</p>
+        <div class="tags"><span class="tag">Live simulation</span><span class="tag">Evidence-tiered</span><span class="tag">Cited</span></div>
+      </div>
+    </a>
 
-  <section id="tab-about" class="tab" hidden>
-    <p><b>Only <span id="pct-measured">0.24%</span> of building heights are measured.</b> The rest are estimated from building type and footprint size, so treat individual heights as approximate. Switch Layers → “Colour by height source” to see which is which.</p>
-    <table class="facts"><tbody id="facts"></tbody></table>
-    <p class="small">Buildings: © OpenStreetMap contributors and Microsoft Global ML Building Footprints (ODbL). Trees: detected from Esri imagery, 80% precision in a 30-sample audit. Terrain: SRTM via AWS Terrain Tiles. Labels: OpenFreeMap / OpenMapTiles. Imagery: EOX Sentinel-2 cloudless 2016 (CC BY 4.0) or Esri World Imagery (Esri, Maxar, Earthstar Geographics). Landmark towers are hand-modelled approximations. Walker: body mesh and skeleton from Meta’s Momentum Human Rig (MHR v1.2.2, <a href="data/licenses/MHR-LICENSE.txt">Apache-2.0</a>), clothing and animation made for this site.</p>
-    <p class="small">Found something wrong? Fix it in OpenStreetMap and it will flow into the next rebuild.</p>
-    <p class="small"><a href="outputs.html">All project outputs</a>: renders, video, 3D models, data downloads, source code and the original World Trade globe.</p>
-  </section>
-</aside>
+    <a class="feat" href="synthetic-cell/">
+      <img class="shot" src="gallery/cards/synthetic-cell.jpg" alt="Three-dimensional rendering of a synthetic cell interior with ribosomes and RNA" width="800" height="500" loading="lazy">
+      <div class="body">
+        <div class="top"><h3>SpudCell molecular explorer</h3><span class="go">Open &rarr;</span></div>
+        <p class="small">The University of Minnesota's cell-from-scratch design at true copy numbers: 1,314 ribosomes,
+        22,148 tRNA, 23 real structures from the Protein Data Bank and AlphaFold, Brownian motion at physical diffusion
+        rates, the feeding cycle and the seven-plasmid genome.</p>
+        <div class="tags"><span class="tag">Real PDB structures</span><span class="tag">True counts</span><span class="tag">Stokes–Einstein</span></div>
+      </div>
+    </a>
 
-<div id="card" class="card" hidden role="dialog" aria-live="polite"></div>
-<div id="caption" class="caption" hidden><span id="cap-text"></span><button id="stop">Stop tour</button></div>
-<button id="fly-fab" class="fly-fab" aria-label="Fly over Riyadh">Fly</button>
+    <a class="feat" href="world-trade/">
+      <img class="shot" src="gallery/cards/world-trade.jpg" alt="Dark globe with glowing orange trade arcs over the Americas" width="800" height="500" loading="lazy">
+      <div class="body">
+        <div class="top"><h3>World Trade globe</h3><span class="go">Open &rarr;</span></div>
+        <p class="small">Imports and exports between every pair of countries from 2000 to 2018, World Bank figures,
+        drawn as arcs on a globe you can scrub through time. The project this repository is named after.</p>
+        <div class="tags"><span class="tag">World Bank</span><span class="tag">2000–2018</span><span class="tag">WebGL</span></div>
+      </div>
+    </a>
 
-<div id="countdown" class="countdown" hidden aria-live="assertive"></div>
-<section id="race-result" class="race-modal" hidden aria-live="polite"></section>
-<section id="race-panel" class="race-modal race-panel" hidden aria-labelledby="race-title">
-  <button id="race-close" class="x" aria-label="Close">×</button>
-  <h2 id="race-title">Falcon time trials</h2>
-  <p class="rp-sub">Fly Saqr through every ring in order. Best times and ghosts stay in this browser; share a run as a challenge link.</p>
-  <p id="race-note" class="rp-note" hidden></p>
-  <label class="rp-name">Your name on challenge links <input id="race-name" maxlength="20" autocomplete="nickname" placeholder="optional"></label>
-  <ul id="race-list" class="race-list"></ul>
-  <div class="rp-hand"><button data-hand-toggle class="primary alt" aria-pressed="false">Hand control</button>
-    <span>Steer with your hand via the webcam: open hand flies, move to steer and climb, pinch to boost, fist to hover. Video is processed on this device and never uploaded.</span></div>
+    <a class="feat" href="ultra/">
+      <div class="glyph" aria-hidden="true">
+        <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="gq" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d0501e" stop-opacity=".9"/><stop offset="1" stop-color="#d0501e" stop-opacity=".15"/>
+          </linearGradient></defs>
+          <g stroke="var(--line2)" stroke-width="1">
+            <path d="M10 150 L160 190 L310 150 L160 110 Z"/><path d="M10 150 L10 130 M310 150 L310 130 M160 190 L160 170"/>
+          </g>
+          <g fill="url(#gq)" stroke="var(--accent)" stroke-width="1.1" stroke-opacity=".55">
+            <path d="M92 146 L118 153 L118 108 L92 101 Z"/><path d="M118 153 L140 147 L140 96 L118 108 Z"/>
+            <path d="M146 158 L170 165 L170 60 L146 53 Z"/><path d="M170 165 L192 158 L192 44 L170 60 Z"/>
+            <path d="M200 152 L222 158 L222 118 L200 112 Z"/><path d="M222 158 L242 152 L242 106 L222 118 Z"/>
+            <path d="M44 158 L66 164 L66 134 L44 128 Z"/><path d="M66 164 L86 158 L86 122 L66 134 Z"/>
+            <path d="M250 150 L272 156 L272 126 L250 120 Z"/><path d="M272 156 L292 150 L292 114 L272 126 Z"/>
+          </g>
+          <g stroke="var(--accent)" stroke-width="1" stroke-opacity=".35">
+            <path d="M146 53 L170 60 L192 44"/><path d="M92 101 L118 108 L140 96"/>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="top"><h3>Riyadh Ultra</h3><span class="go">Open &rarr;</span></div>
+        <p class="small">The same city rebuilt as a 5.2-million-triangle streamed mesh with procedural façades along the
+        Faisaliah – Kingdom Centre – KAFD spine, rendered through a virtual-geometry pipeline.</p>
+        <div class="tags"><span class="need">Needs WebGPU</span><span class="tag">41,653 buildings</span><span class="tag">5.2M triangles</span></div>
+      </div>
+    </a>
+
+  </div>
 </section>
-<section id="challenge" class="race-modal" hidden aria-live="polite">
-  <h2>Falcon race challenge</h2><p id="ch-text"></p>
-  <div class="rr-btns"><button id="ch-go" class="primary">Race their ghost</button><button id="ch-no" class="primary alt">Not now</button></div>
+
+<section>
+  <div class="sechead"><h2>Everything else</h2><span class="rule"></span></div>
+  <div class="idx">
+    <a class="row" href="outputs.html">
+      <span class="nm">All project outputs</span><span class="kind">Index</span>
+      <span class="ds">Every render, video, 3D model, dataset and source directory produced here, with its licence and a live status check.</span>
+    </a>
+    <a class="row" href="gallery/renders/contact_sheet.jpg">
+      <span class="nm">Blender renders</span><span class="kind">Images</span>
+      <span class="ds">Path-traced views of Olaya, KAFD and King Salman Park — contact sheet of all ten, plus golden hour, night trails, god rays and glass-canyon studies.</span>
+    </a>
+    <a class="row" href="gallery/riyadh_flight_preview.mp4">
+      <span class="nm">Aerial flight preview</span><span class="kind">Video</span>
+      <span class="ds">Camera flight over the rendered city, from the staged-build aerial pipeline.</span>
+    </a>
+    <a class="row" href="research/levin-bioelectricity-report.md">
+      <span class="nm">Michael Levin and bioelectricity</span><span class="kind">Report</span>
+      <span class="ds">Research synthesis behind Voltage and form: the evidence tiers, the replication audit, the BETSE parameter set, and what would settle the open questions.</span>
+    </a>
+    <a class="row" href="research/synthetic-cell-report.md">
+      <span class="nm">Building a cell from scratch</span><span class="kind">Report</span>
+      <span class="ds">Research behind SpudCell: the University of Minnesota design, its molecular inventory, and how to represent it honestly.</span>
+    </a>
+    <a class="row" href="https://github.com/aliabdelall/world_trade/tree/claude/jolly-einstein-1zqt33">
+      <span class="nm">Source code</span><span class="kind">GitHub</span>
+      <span class="ds">Everything here: the web apps, the Blender pipelines, the Riyadh Ultra generator and the data build tools.</span>
+    </a>
+  </div>
 </section>
-<div id="handbox" class="handbox" hidden>
-  <div class="hb-view"><video id="hand-video" playsinline muted></video><canvas id="hand-canvas"></canvas></div>
-  <p id="hand-status" class="hb-status" aria-live="polite"></p>
-  <div class="hb-btns"><button id="hand-recentre" title="Re-centre (C)">Recentre</button><button id="hand-off">Turn off</button></div>
-</div>
-<div id="flyhud" class="flyhud" hidden>
-  <div class="hud-stack">
-  <div class="hud-top">
-    <span class="hud-stat"><b id="hud-alt">–</b><small>altitude</small></span>
-    <span class="hud-stat"><b id="hud-hdg">–</b><small>heading</small></span>
-    <span class="hud-stat"><b id="hud-spd">–</b><small>speed</small></span>
-    <button id="fly-bird" class="hud-exit hud-bird" aria-pressed="true" title="Show or hide Saqr, the guide falcon (B)">Falcon: on</button>
-    <button data-hand-toggle class="hud-exit hud-bird" aria-pressed="false" title="Steer with your hand through the webcam (H)">Hand control</button>
-    <button id="fly-exit" class="hud-exit">Exit flight</button>
-  </div>
-  <div id="racehud" class="racehud" hidden>
-    <span class="rh-course" id="rh-course"></span>
-    <span class="rh-time" id="rh-time">0:00.00</span>
-    <span class="rh-rings"><b id="rh-rings">0/0</b><small>rings</small></span>
-    <span class="rh-next"><i id="rh-arrow" class="rh-arrow" aria-hidden="true">▲</i><b id="rh-dist">–</b><small id="rh-dz"></small></span>
-    <span class="rh-ghost" id="rh-ghost" hidden></span>
-    <span class="rh-miss" id="rh-miss" hidden>Missed the ring: turn back</span>
-    <button id="rh-quit" class="rh-quit" title="Abandon the race">Quit race</button>
-  </div>
-  </div>
-  <p class="keys">
-    <span><kbd>W</kbd><kbd>S</kbd> forward / back</span>
-    <span><kbd>A</kbd><kbd>D</kbd> slide</span>
-    <span><kbd>Q</kbd><kbd>E</kbd> or <kbd>←</kbd><kbd>→</kbd> turn</span>
-    <span><kbd>R</kbd><kbd>F</kbd> climb / descend</span>
-    <span><kbd>T</kbd><kbd>G</kbd> look up / down</span>
-    <span><kbd>Shift</kbd> boost</span>
-    <span><kbd>B</kbd> falcon</span>
-    <span><kbd>H</kbd> hand control</span>
-    <span><kbd>X</kbd> restart race</span>
-    <span><kbd>Esc</kbd> exit</span>
-  </p>
-  <div class="touch" aria-label="Flight controls">
-    <div id="stick" class="stick" aria-label="Move: drag to fly forward, back and sideways"><div id="knob" class="knob"></div></div>
-    <div class="pad">
-      <button data-ctl="up" aria-label="Climb">▲</button>
-      <button data-ctl="tiltup" aria-label="Look up">Look ↑</button>
-      <button data-ctl="left" aria-label="Turn left">⟲</button>
-      <button data-ctl="right" aria-label="Turn right">⟳</button>
-      <button data-ctl="down" aria-label="Descend">▼</button>
-      <button data-ctl="tiltdown" aria-label="Look down">Look ↓</button>
-    </div>
-  </div>
+
 </div>
 
-<div id="walkhud" class="flyhud walkhud" hidden>
-  <div class="hud-top">
-    <span class="hud-stat"><b id="walk-spd">–</b><small>speed</small></span>
-    <span class="hud-stat"><b id="walk-hdg">–</b><small>heading</small></span>
-    <button id="walk-run" class="hud-exit hud-bird" aria-pressed="false" title="Toggle running (or hold Shift)">Run</button>
-    <button id="walk-exit" class="hud-exit">Exit walk</button>
-  </div>
-  <p id="walk-status" class="walk-status" aria-live="polite"></p>
-  <p class="keys">
-    <span><kbd>W</kbd><kbd>S</kbd> walk / back</span>
-    <span><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> turn</span>
-    <span><kbd>Shift</kbd> run</span>
-    <span><kbd>R</kbd><kbd>F</kbd> or wheel: camera nearer / farther</span>
-    <span><kbd>T</kbd><kbd>G</kbd> camera up / down</span>
-    <span><kbd>Esc</kbd> exit</span>
-  </p>
-  <div class="touch" aria-label="Walking controls">
-    <div id="walk-stick" class="stick" aria-label="Move: drag up to walk, sideways to turn"><div id="walk-knob" class="knob"></div></div>
-  </div>
-</div>
+<footer><div class="wrap">
+  <p>Buildings © OpenStreetMap contributors and Microsoft Global ML Building Footprints (ODbL). Terrain SRTM via AWS
+  Terrain Tiles. Labels OpenFreeMap / OpenMapTiles. Imagery EOX Sentinel-2 cloudless (CC BY 4.0) or Esri World Imagery.
+  Walker from Meta's Momentum Human Rig (Apache-2.0). Structures from the RCSB PDB (CC0) and AlphaFold DB (CC BY 4.0).
+  Trade figures from the World Bank. Landmark towers are hand-modelled approximations, not survey data.</p>
+</div></footer>
 
-<div id="loading" class="loading">Loading 75,464 buildings…</div>
-
-<script type="module" src="app.js"></script>
+<script>
+// Challenge links shared before the explorer moved pointed at "/#race=...". Keep them working.
+(function(){
+  var h = location.hash;
+  if (/^#race=[A-Za-z0-9_-]+$/.test(h)) location.replace("explore.html" + location.search + h);
+})();
+</script>
 </body>
 </html>
