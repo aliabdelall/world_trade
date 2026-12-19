@@ -1,0 +1,943 @@
+<title>Voltage and form</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="An interactive explorer for Michael Levin's developmental bioelectricity research, built around a working simulation of bistable resting membrane potential in a gap-junction-coupled cell sheet. Paint voltage domains, block gap junctions, misexpress ion channels and watch whether a pattern holds or washes out. Every claim carries an evidence tier: measured result, Levin's interpretation, or metaphysics. Includes the real experimental numbers, the transduction chain, a replication audit, and the TTFields distinction.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: single measured column; full-bleed instrument panels break out to a wider track.
+   Palette is the voltage colormap itself - the physical variable the page is about. */
+:root{
+  --vm-hyper:#17306e; --vm-pol:#2a55a8; --vm-mid:#6d7f8e; --vm-dep:#c9552b; --vm-hot:#e89a2c;
+  --bg:#f6f7f9; --panel:#ffffff; --sunken:#eceef2; --fg:#14181f; --fg2:#4a5461; --fg3:#78818e;
+  --line:#d8dde4; --line2:#c2c9d3; --accent:#2a55a8; --warn:#c9552b;
+  --t1:#2a55a8; --t1bg:#e7edf9; --t2:#8a6410; --t2bg:#f7efdc; --t3:#5f5570; --t3bg:#efecf3;
+  --f-disp:"IBM Plex Sans Condensed",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1116; --panel:#161b23; --sunken:#1d232c; --fg:#e6eaf0; --fg2:#a7b1be; --fg3:#78828f;
+  --line:#272e39; --line2:#37404d; --accent:#7ba3e8; --warn:#eb8156;
+  --t1:#8fb0ed; --t1bg:#182338; --t2:#d6ab4e; --t2bg:#2b2416; --t3:#a897bd; --t3bg:#241f2c;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --panel:#161b23; --sunken:#1d232c; --fg:#e6eaf0; --fg2:#a7b1be; --fg3:#78828f;
+  --line:#272e39; --line2:#37404d; --accent:#7ba3e8; --warn:#eb8156;
+  --t1:#8fb0ed; --t1bg:#182338; --t2:#d6ab4e; --t2bg:#2b2416; --t3:#a897bd; --t3bg:#241f2c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wide{max-width:1120px}
+h1,h2,h3,h4{font-family:var(--f-disp);text-wrap:balance;margin:0;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,7vw,4rem);font-weight:700}
+h2{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:600}
+h4{font-size:.95rem;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+code,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.num{font-size:.92em}
+.lede{font-size:1.1rem;color:var(--fg2);max-width:62ch}
+.small{font-size:.86rem;color:var(--fg2)}
+.tiny{font-size:.78rem;color:var(--fg3);line-height:1.5}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+section{padding-block:3.5rem}
+section+section{border-top:1px solid var(--line)}
+.stack{display:flex;flex-direction:column;gap:1rem}
+.stack-lg{display:flex;flex-direction:column;gap:2rem}
+
+/* tier badges */
+.tier{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:.2rem .5rem;border-radius:3px;font-weight:500;white-space:nowrap}
+.tier.t1{background:var(--t1bg);color:var(--t1)}
+.tier.t2{background:var(--t2bg);color:var(--t2)}
+.tier.t3{background:var(--t3bg);color:var(--t3)}
+.tier::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+
+/* header */
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--panel)}
+.bar-in{display:flex;align-items:center;gap:.9rem;padding-block:.6rem;flex-wrap:wrap}
+.bar-name{font-family:var(--f-disp);font-weight:700;font-size:1rem;margin-right:auto}
+.bar a{color:var(--fg2);text-decoration:none;font-size:.82rem;font-family:var(--f-mono)}
+.bar a:hover{color:var(--accent)}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem);padding-bottom:3rem;background:var(--panel);border-bottom:1px solid var(--line)}
+
+/* panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.1rem}
+.sunk{background:var(--sunken);border:1px solid var(--line);border-radius:5px;padding:.8rem 1rem}
+.grid{display:grid;gap:1rem}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.grid>*{min-width:0}
+
+/* voltage scale */
+.vscale{height:30px;border-radius:4px;border:1px solid var(--line2)}
+.vticks{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.7rem;color:var(--fg3);margin-top:.25rem}
+.band{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0;border-top:1px solid var(--line)}
+.chip{width:14px;height:14px;border-radius:3px;flex:none;margin-top:.3rem;border:1px solid rgba(0,0,0,.18)}
+
+/* instrument */
+.inst{display:grid;gap:1rem}
+.inst{align-items:start}
+@media(min-width:860px){.inst{grid-template-columns:minmax(0,1fr) 270px}}
+canvas{display:block;max-width:100%}
+#sheet{width:100%;aspect-ratio:3/2;image-rendering:pixelated;border:1px solid var(--line2);border-radius:4px;background:var(--sunken);touch-action:none;cursor:crosshair}
+#iv{width:100%;aspect-ratio:16/10;border:1px solid var(--line2);border-radius:4px;background:var(--sunken)}
+.ctl{display:flex;flex-direction:column;gap:.3rem}
+.ctl label{font-family:var(--f-mono);font-size:.72rem;color:var(--fg2);display:flex;justify-content:space-between;gap:.5rem}
+.ctl label b{color:var(--fg);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.btnrow{display:flex;flex-wrap:wrap;gap:.4rem}
+button{font-family:var(--f-body);font-size:.8rem;padding:.4rem .7rem;border-radius:4px;border:1px solid var(--line2);
+  background:var(--panel);color:var(--fg);cursor:pointer;line-height:1.3}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] button[aria-pressed=true]{color:#0e1116}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button[aria-pressed=true]{color:#0e1116}}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.readout{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;font-family:var(--f-mono);font-size:.78rem}
+.readout span:nth-child(odd){color:var(--fg3)}
+.readout span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+
+/* data cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1rem;display:flex;flex-direction:column;gap:.55rem}
+.card .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem}
+.stat{font-family:var(--f-mono);font-size:1.5rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.caveat{font-size:.8rem;color:var(--warn);border-left:2px solid var(--warn);padding-left:.6rem;line-height:1.5}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.tbl th,.tbl td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);font-weight:500}
+.tbl td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* bias bar */
+.bias{display:flex;height:34px;border-radius:4px;overflow:hidden;border:1px solid var(--line2);font-family:var(--f-mono);font-size:.72rem}
+.bias div{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden}
+
+ol.src{font-size:.82rem;color:var(--fg2);padding-left:1.4rem;display:flex;flex-direction:column;gap:.45rem;margin:0}
+ol.src a{word-break:break-word}
+ul.tight{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.4rem;font-size:.9rem;color:var(--fg2)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="bar">
+  <div class="wrap wide bar-in">
+    <span class="bar-name">Voltage and form</span>
+    <a href="#cell">Cell</a><a href="#sheet-sec">Sheet</a><a href="#exp">Experiments</a>
+    <a href="#interp">Interpretation</a><a href="#audit">Audit</a><a href="#params">Parameters</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap stack">
+    <span class="eyebrow">Developmental bioelectricity · the Levin programme, examined</span>
+    <h1>Voltage and&nbsp;form</h1>
+    <p class="lede">Every cell holds a voltage across its membrane. The claim under examination is that this voltage is not
+    just a consequence of metabolism but an <em>instruction</em> — a slow, tissue-scale variable that tells cells what to
+    build. This page runs the physics, reports the measurements, and separates what has been shown from what has been
+    proposed.</p>
+    <div class="sunk stack" style="gap:.5rem">
+      <span class="eyebrow">How to read this page</span>
+      <div class="grid g3" style="gap:.6rem">
+        <div><span class="tier t1">Measured</span><p class="tiny" style="margin-top:.35rem">Published results with numbers,
+        units and a citation. Includes simulation output from the model on this page.</p></div>
+        <div><span class="tier t2">Interpreted</span><p class="tiny" style="margin-top:.35rem">Levin's reading of those
+        results — memory, decision, goal-directedness. The data are real; the vocabulary is a choice.</p></div>
+        <div><span class="tier t3">Metaphysical</span><p class="tiny" style="margin-top:.35rem">TAME, the cognitive light
+        cone, Platonic space. Framework claims that no experiment currently distinguishes.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section id="scale">
+  <div class="stack">
+    <div class="hd" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <h2>The variable</h2><span class="tier t1">Measured</span>
+    </div>
+    <p class="lede">Resting membrane potential, V<sub>mem</sub>, in millivolts. Negative means the inside of the cell is
+    negative relative to outside. The organising observation of the field is that this value tracks cell state: quiescent
+    and terminally differentiated cells sit hyperpolarised, proliferative and plastic cells sit depolarised.</p>
+    <div>
+      <div class="vscale" id="vbar"></div>
+      <div class="vticks"><span>−90</span><span>−70</span><span>−50</span><span>−30</span><span>−10</span><span>+10</span><span>+30 mV</span></div>
+    </div>
+    <div>
+      <div class="band"><span class="chip" style="background:#1d3b85"></span><div>
+        <h4>Hyperpolarised · −60 to −90 mV</h4>
+        <p class="small">Quiescent, terminally differentiated. <span class="num">−83.9 mV</span> for the K⁺-dominant ion
+        profile in the BETSE model; <span class="num">−84.1 mV</span> by voltage dye in the same cell.<sup>1</sup>
+        Hyperpolarising CHO cells to <span class="num">−75 mV</span> blocks division entirely.<sup>2</sup></p></div></div>
+      <div class="band"><span class="chip" style="background:#6d7f8e"></span><div>
+        <h4>Intermediate · −45 to −60 mV</h4>
+        <p class="small">Progenitor-like. BETSE intermediate profile <span class="num">−58.5 mV</span>.<sup>1</sup>
+        Unsynchronised MCF-10A non-tumour breast epithelium falls here, <span class="num">−40 to −58 mV</span>.<sup>3</sup>
+        Mitotic arrest in CHO cells begins at <span class="num">−45 mV</span>.<sup>2</sup></p></div></div>
+      <div class="band"><span class="chip" style="background:#c9552b"></span><div>
+        <h4>Depolarised · −5 to −30 mV</h4>
+        <p class="small">Proliferative, plastic, neoplastic. MCF-7 breast cancer cells in G1 sit at
+        <span class="num">−9 mV</span>, hyperpolarising to about <span class="num">−30 mV</span> in S phase.<sup>3</sup>
+        BETSE depolarised profile <span class="num">−5.2 mV</span>.<sup>1</sup> The cell cycle resumes on depolarisation to
+        <span class="num">−10 mV</span>.<sup>2</sup></p></div></div>
+    </div>
+    <p class="caveat">The canonical "V<sub>mem</sub> scale" figure reproduced across Levin's reviews traces to a 1986
+    synthesis (Binggeli &amp; Weinstein), not to one modern dataset. And for the two systems the lab actually works in most
+    — <em>Xenopus</em> embryonic ectoderm and planarian cells — <strong>no calibrated millivolt value exists at all.</strong>
+    Those are reported as relative voltage-dye intensity. The word "mV" does not appear in the full text of Chernet &amp;
+    Levin 2013 or 2014, nor in Beane et al. 2011. Voltage dyes of this class resolve roughly 2–10% fluorescence change per
+    100 mV, which is several mV at best with averaging.</p>
+  </div>
+</section>
+
+<section id="cell">
+  <div class="stack">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <h2>One cell: why there are two states</h2><span class="tier t1">Measured</span>
+    </div>
+    <p class="lede">A cell with two voltage-gated conductances that feed back in opposite directions — one that opens when
+    hyperpolarised and one that opens when depolarised — has an N-shaped current–voltage curve. Where that curve crosses
+    zero, the cell can rest. An N-shape crosses zero three times: two stable states and an unstable threshold between them.
+    That is the whole basis of the "bioelectric switch".</p>
+    <div class="inst">
+      <div class="panel"><canvas id="iv" width="800" height="500"></canvas>
+        <p class="tiny" style="margin-top:.6rem">Total ionic current I(V) in nanoamps against membrane potential. Filled
+        circles are stable rest states, the open circle the unstable threshold. Drag the sliders to see bistability appear
+        and disappear.</p>
+      </div>
+      <div class="stack" style="gap:.9rem">
+        <div class="ctl"><label>K⁺ conductance g<sub>pol</sub> <b><span id="l-gpol"></span> nS</b></label>
+          <input type="range" id="s-gpol" min="0" max="0.6" step="0.01" value="0.30"></div>
+        <div class="ctl"><label>Depolarising g<sub>dep</sub> <b><span id="l-gdep"></span> nS</b></label>
+          <input type="range" id="s-gdep" min="0" max="0.3" step="0.005" value="0.12"></div>
+        <div class="ctl"><label>Residual K⁺ leak <b><span id="l-gkl"></span> nS</b></label>
+          <input type="range" id="s-gkl" min="0" max="0.4" step="0.01" value="0.15"></div>
+        <div class="ctl"><label>Background leak <b><span id="l-gl"></span> nS</b></label>
+          <input type="range" id="s-gl" min="0" max="0.06" step="0.0025" value="0.015"></div>
+        <div class="sunk"><div class="readout">
+          <span>E<sub>K</sub></span><span id="r-ek"></span>
+          <span>E<sub>Na</sub></span><span id="r-ena"></span>
+          <span>E<sub>Cl</sub></span><span id="r-ecl"></span>
+          <span>rest states</span><span id="r-roots"></span>
+          <span>equal-area A</span><span id="r-maxwell"></span>
+        </div></div>
+        <button id="iv-reset">Reset to fitted values</button>
+        <p class="tiny">Nernst potentials from 140/5 mM K⁺, 12/145 mM Na⁺, 10/110 mM Cl⁻ at 22 °C, RT/F = 25.44 mV.
+        The equal-area integral A decides whether a boundary between the two states sits still (A ≈ 0) or sweeps one
+        state across the tissue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="wrap wide">
+<section id="sheet-sec">
+  <div class="stack">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <h2>A sheet of cells: can voltage hold a pattern?</h2><span class="tier t1">Measured</span>
+    </div>
+    <p class="lede">Couple those bistable cells through gap junctions and you get the system Levin's claims actually rest
+    on. The question the simulator answers is narrow and decisive: <strong>if you write a voltage pattern into a tissue,
+    does it stay written?</strong> Paint on the sheet, change the coupling, and watch.</p>
+    <div class="inst">
+      <div class="panel stack" style="gap:.7rem">
+        <canvas id="sheet" width="72" height="48"></canvas>
+        <div class="btnrow">
+          <button data-tool="dep" aria-pressed="true">Depolarise</button>
+          <button data-tool="hyp" aria-pressed="false">Hyperpolarise</button>
+          <button data-tool="na" aria-pressed="false">Add Na⁺ channels</button>
+          <button data-tool="k" aria-pressed="false">Add K⁺ channels</button>
+          <button data-tool="gj" aria-pressed="false">Block junctions</button>
+        </div>
+        <div><div class="vscale" id="vbar2" style="height:14px"></div>
+          <div class="vticks"><span>−90</span><span>−46 threshold</span><span>+30 mV</span></div></div>
+      </div>
+      <div class="stack" style="gap:.9rem">
+        <div class="ctl"><label>Gap-junction coupling <b><span id="l-ggj"></span> nS</b></label>
+          <input type="range" id="s-ggj" min="-1.3" max="0.9" step="0.02" value="-0.6">
+          <p class="tiny">Electrical length constant λ = <span class="num" id="l-lam"></span> cells. Below ~1 cell,
+          neighbours can hold different voltages. Above it, the tissue is one conductor.</p></div>
+        <div class="ctl"><label><span>Channel-expression feedback</span></label>
+          <div class="btnrow"><button id="b-fb" aria-pressed="false">Off</button></div>
+          <p class="tiny">Hypothesis, not measured: a cell that stays depolarised shifts its channel complement to favour
+          depolarisation. In vivo this would take hours; here it is scaled to τ = 4 s so you can watch it.</p></div>
+        <div class="sunk"><div class="readout">
+          <span>model time</span><span id="r-t"></span>
+          <span>mean V<sub>mem</sub></span><span id="r-mean"></span>
+          <span>depolarised</span><span id="r-frac"></span>
+          <span>junctions blocked</span><span id="r-gj"></span>
+        </div></div>
+        <div class="stack" style="gap:.4rem">
+          <span class="eyebrow">Run an experiment</span>
+          <div class="btnrow" style="flex-direction:column;align-items:stretch">
+            <button data-pre="patch">1 · Write a voltage patch</button>
+            <button data-pre="stripe">2 · Misexpress a channel stripe</button>
+            <button data-pre="octanol">3 · The octanol experiment</button>
+            <button data-pre="reset">Reset to rest</button>
+          </div>
+        </div>
+        <div class="sunk"><p class="tiny" id="pre-note" style="color:var(--fg2)">Pick an experiment, or paint directly on
+        the sheet. The simulation runs in real time: one second on screen is one second of model time.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="wrap">
+<section id="findings">
+  <div class="stack-lg">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <h2>Three things the simulation settles</h2><span class="tier t1">Measured</span>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="hd"><h4>Voltage alone stores nothing</h4><span class="stat">&lt;2 s</span></div>
+        <p class="small">A depolarised patch written into a uniformly polarised sheet collapses completely in under two
+        seconds — at 400 cells, at 900 cells, at any size tested. The electrical time constant is C/g ≈ 0.76 ms and the
+        front speed scale is thousands of cells per second. There is no slow variable in voltage by itself.</p>
+        <p class="tiny">Measured on the model here, 40×40 and 60×60 sheets, g<sub>gj</sub> = 4 nS.</p></div>
+      <div class="card"><div class="hd"><h4>Coupling is the switch</h4><span class="stat">λ</span></div>
+        <p class="small">At g<sub>gj</sub> = 0.25 nS (λ ≈ 0.7 cells) a locally rewritten domain stays exactly where it was
+        put. At 1 nS and above the depolarisation escapes its boundary and flips the entire sheet. Pattern stability is
+        set by the length constant, not by how hard you push.</p>
+        <p class="tiny">This matches what the parameter literature implies independently: with 10⁵ junctions per cell at
+        68 pS each, fully open coupling is ~6.8 µS per cell pair, far above membrane leak, so coupled tissue is a
+        near-isopotential syncytium until junctions gate shut.<sup>1</sup></p></div>
+      <div class="card"><div class="hd"><h4>Memory must live in the channels</h4><span class="stat">s</span></div>
+        <p class="small">A pattern written as channel-expression heterogeneity is stable indefinitely, and the voltage map
+        reads it out. With slow expression feedback added and coupling low, a transient depolarising drug permanently
+        rewrites the pattern: stripe −14.4 mV, surround −72.3 mV after washout. At higher coupling the same drug flips
+        everything and nothing is stored.</p>
+        <p class="tiny">The feedback term is a hypothesis with no measured parameters. It is in the model because without
+        some slow variable the system demonstrably cannot hold a pattern for days.</p></div>
+    </div>
+    <p class="caveat">This is the most useful thing on the page and also the most uncomfortable for the popular telling.
+    "The pattern is stored in the voltage" cannot be literally true in a well-coupled tissue of bistable cells. Either the
+    tissue is weakly coupled, or the memory is in something slower than voltage and voltage is its readout. Levin's own
+    2017 planaria paper is careful about this: it states the mechanism is hypothetical and that no cell type storing the
+    state has been identified.</p>
+  </div>
+</section>
+
+<section id="exp">
+  <div class="stack-lg">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <h2>The experiments, with their numbers</h2><span class="tier t1">Measured</span>
+    </div>
+
+    <div class="stack">
+      <h3>Two-headed planaria</h3>
+      <p class="small">Block gap junctions with octanol for the first 48 h after amputation and a fraction of
+      <em>Dugesia japonica</em> trunk fragments regenerate a head at both ends. The result that matters is what happens on
+      recutting in plain water, with the drug long gone (undetectable by GC-MS within hours of washout).</p>
+      <div class="grid g3">
+        <div class="card"><div class="hd"><h4>First regeneration</h4><span class="stat">25%</span></div>
+          <p class="small">Double-headed at 21 days post-amputation, pharyngeal fragments. 72% "cryptic" single-head,
+          N = 573. Octanol 127 µM.<sup>4</sup></p></div>
+        <div class="card"><div class="hd"><h4>Recut a two-headed worm</h4><span class="stat">100%</span></div>
+          <p class="small">Double-headed again, in plain water, N = 100, persisting through repeated recuts and spontaneous
+          fission.<sup>4</sup></p></div>
+        <div class="card"><div class="hd"><h4>Recut a <em>cryptic</em> worm</h4><span class="stat">23%</span></div>
+          <p class="small">Double-headed, N = 155. These animals are anatomically normal and normal for every molecular
+          marker tested, yet carry a latent altered setpoint.<sup>4</sup></p></div>
+      </div>
+      <p class="small">The cryptic worm is the empirical core of the non-genetic pattern-memory claim: indistinguishable
+      from wild type by anatomy and by head and tail markers (PC2, <em>ndk</em>, FzT), but with a measurable loss of the
+      head–tail voltage gradient — wild-type tails hyperpolarise relative to heads (p &lt; 0.01), cryptic tails do not
+      (p &gt; 0.05), and cryptic worms that later became two-headed showed posterior depolarisation (p = 0.025).<sup>4</sup>
+      The state is reversible: two-headed worms recut with the H⁺/K⁺-ATPase inhibitor SCH-28080 regenerated single-headed
+      in 34% of cases (N = 102).</p>
+      <p class="caveat">Read the 100% and the 23% as different claims. Pattern memory as actually measured is a
+      <strong>23–25% stochastic bias</strong>; the 100% figure applies only to worms that are already two-headed, where
+      existing bipolar anatomy could enforce the outcome by itself. Levin's own 2021 review puts penetrance at roughly
+      30%. Durant et al. 2017 also carries unresolved internal inconsistencies — Results describe 48 h of octanol while
+      Methods state daily replacement for three days; the SCH-28080 persistence is three generations in a figure legend
+      and four in the text.</p>
+    </div>
+
+    <div class="stack">
+      <h3>Other head shapes, and ectopic eyes</h3>
+      <div class="grid g2">
+        <div class="card"><div class="hd"><h4>Cross-species head morphology</h4><span class="tier t1">Measured</span></div>
+          <p class="small">The same blockade in <em>Girardia dorotocephala</em> produced heads — with matching brain
+          shape and neoblast distribution — resembling other planarian genera, in genomically wild-type animals.
+          Procrustes distances placed each pseudo-morph nearer the mimicked species than its own.<sup>5</sup></p>
+          <p class="caveat" style="color:var(--warn)">Group sizes are 7, 13, 5 and 6 animals. The effect reverts
+          spontaneously: remodelling begins between days 10 and 17 with no further injury, and by day 30 the shapes are
+          back to wild type.</p></div>
+        <div class="card"><div class="hd"><h4>Eyes outside the eye field</h4><span class="tier t1">Measured</span></div>
+          <p class="small">Hyperpolarising non-eye cells in <em>Xenopus</em> embryos induces histologically normal ectopic
+          eyes far outside the anterior neural field, through a Ca²⁺-channel-dependent pathway upstream of the eye-field
+          transcription factors.<sup>6</sup></p>
+          <p class="caveat" style="color:var(--warn)">The famous "tadpoles saw through eyes on their tails" result is a
+          <em>different experiment</em>: those eyes were surgically grafted primordia, not voltage-induced. Of 134 imaged
+          animals only 6 had processes terminating at the spinal cord and none reached the brain; 6 of 31 spinally
+          innervated animals (19.2%) reached the learning criterion that 40% of wild types reached.<sup>7</sup></p></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h3>Cancer: depolarisation as an instruction</h3>
+      <p class="small">In the <em>Xenopus</em> oncogene-induced tumour model, forcing hyperpolarisation suppresses tumour
+      formation, and the suppression can be abolished one step at a time. That suppression screen is the strongest causal
+      evidence in the programme, because it does not merely correlate voltage with state — it identifies what carries the
+      signal.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Blocked</th><th>Reagent</th><th class="n">Dose</th><th>What it shows</th></tr></thead>
+        <tbody>
+          <tr><td>Serotonin transporter (SERT)</td><td>Fluoxetine</td><td class="n">10 µM</td><td>Voltage-gated serotonin transport is in the path</td></tr>
+          <tr><td>Gap-junctional communication</td><td>Lindane</td><td class="n">1.7 mM</td><td>Signal moves between cells, not only within them</td></tr>
+          <tr><td>Gap junctions, genetically</td><td>Dominant-negative connexin H7</td><td class="n">0.5 ng mRNA</td><td>Confirms the pharmacology</td></tr>
+          <tr><td>Voltage-gated Ca²⁺ channels</td><td>Cadmium chloride</td><td class="n">0.1 mM</td><td>Ca²⁺ entry transduces the voltage change</td></tr>
+          <tr><td>Butyrate transporter SLC5A8</td><td>Vito-C mRNA</td><td class="n">1 ng</td><td>Links voltage to a metabolite</td></tr>
+          <tr><td>Histone deacetylase 1</td><td>Dominant-negative HDAC1</td><td class="n">0.5 ng mRNA</td><td>Terminates in chromatin, i.e. transcription</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Read end to end, the chain is <strong>V<sub>mem</sub> → voltage-gated Ca²⁺ and serotonin transport →
+      SLC5A8 → butyrate → HDAC1 → transcription</strong>. Each arrow is supported by a loss-of-function result in the same
+      assay.<sup>8</sup> This is a mechanism with a molecular endpoint, and it is the part of the work least often
+      discussed in popular coverage.</p>
+    </div>
+
+    <div class="stack">
+      <h3>Xenobots and Anthrobots</h3>
+      <p class="small">Dissociated <em>Xenopus</em> skin cells, reassembled, behave as motile multicellular constructs
+      whose shape was in some cases chosen by an evolutionary search algorithm. Version 3 showed "kinematic
+      self-replication": a construct gathers loose cells into piles that themselves become constructs.
+      Anthrobots are the same idea from human tracheal epithelium.</p>
+      <p class="caveat">For the record, since it is frequently miscited: <strong>xenobot v3 is PNAS 118(49):e2112672118
+      (2021)</strong>, not <em>Science Advances</em>. And "self-replication" here is kinematic aggregation of supplied
+      loose cells, not reproduction in any genetic sense — the constructs do not grow, divide or pass on information.</p>
+    </div>
+  </div>
+</section>
+
+<section id="interp">
+  <div class="stack-lg">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <h2>The interpretive layer</h2><span class="tier t2">Interpreted</span>
+    </div>
+    <p class="lede">Here the same data get a different vocabulary. Levin describes tissues as <em>remembering</em> a target
+    morphology, cells as <em>agents</em> navigating an "anatomical morphospace", and regeneration as <em>problem-solving</em>
+    toward a setpoint. Nothing in this section is a new measurement. The question is whether the vocabulary earns its keep.</p>
+    <div class="grid g2">
+      <div class="panel stack" style="gap:.7rem">
+        <h4>What "memory" means, drawn to scale</h4>
+        <div class="bias">
+          <div style="flex:23;background:var(--vm-dep)">23%</div>
+          <div style="flex:77;background:var(--vm-pol)">77% regenerate normally</div>
+        </div>
+        <p class="tiny">Cryptic worms recut in plain water, N = 155. The honest description is a stable change in the
+        <em>probability distribution</em> of outcomes that survives the removal of the stimulus and several rounds of
+        regeneration. "Memory" is a defensible word for that. "The worm remembers it should have two heads" is not what
+        was measured.</p>
+      </div>
+      <div class="panel stack" style="gap:.7rem">
+        <h4>Where the framing does real work</h4>
+        <p class="small">The agential framing is not idle. It generated the experiment: if the target morphology is stored
+        as a setpoint rather than specified by the genome, then changing the setpoint without touching the genome should
+        change the outcome — which is exactly the cryptic-worm result. A framework that produces a novel, risky, confirmed
+        prediction has earned a hearing.</p>
+        <p class="tiny">The counter-position, argued in the peer-reviewed criticism, is that every such result also has a
+        mechanistic description with no cognitive vocabulary in it, and that the cognitive version adds no predictive
+        content it did not already have.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tame">
+  <div class="stack">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <h2>TAME, and Platonic space</h2><span class="tier t3">Metaphysical</span>
+    </div>
+    <p class="lede">The Technological Approach to Mind Everywhere proposes a continuum of cognitive systems indexed by the
+    size of a "cognitive light cone" — how far in space and time a system's goals extend. The 2026 extension proposes that
+    biological forms are discovered in a Platonic space of possible patterns rather than constructed.</p>
+    <ul class="tight">
+      <li>No experiment currently on offer distinguishes TAME from its deflationary alternative. The light cone is a
+      descriptive axis, not a measurement with units.</li>
+      <li>Two of Levin's own named collaborators, Sara Walker and Ricard Solé, publicly decline to endorse the 2026
+      Platonic-space extension. Criticism of the framework is abundant; criticism of the underlying experiments is rare.</li>
+      <li>The technical critique of the sorting-algorithm paper — which claimed unexpected problem-solving in simple
+      algorithms — is the most concrete of the objections, and it is a critique of the analysis, not of a wet-lab result.</li>
+    </ul>
+    <p class="caveat">This tier should not be used to support or to discredit the first tier. The bioelectric experiments
+    stand or fall on replication and effect size; they do not become stronger if TAME is right or weaker if it is wrong.
+    The traffic goes the other way far too often in both directions.</p>
+  </div>
+</section>
+
+<section id="audit">
+  <div class="stack-lg">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <h2>The audit</h2><span class="tier t1">Measured</span>
+    </div>
+
+    <div class="stack">
+      <h3>Independent replication</h3>
+      <p class="lede">This is the weakest link in the programme as currently documented. For each of the four flagship
+      results, a search found <strong>no peer-reviewed replication by a laboratory unconnected to Levin</strong>.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Flagship result</th><th>Independent replication</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Two-headed planaria / pattern memory</td><td>None found</td><td>One self-reported, non-peer-reviewed account exists. Treat as anecdote.</td></tr>
+          <tr><td>Ectopic eye induction</td><td>None found</td><td>No published failed replication either. The literature is silent, not negative.</td></tr>
+          <tr><td>Bioelectric left–right asymmetry</td><td>Partly contradicted</td><td>Independent work places ion flux upstream of node ciliogenesis rather than as an alternative early mechanism.</td></tr>
+          <tr><td>Limb-regeneration cocktail</td><td>None found</td><td>Primary result is from Levin's and Kaplan's own groups.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">The left–right case is the instructive one, because it is old enough (1995–2005) for the wider field
+      to have tested it. The independent verdict is "partly right, mechanism reinterpreted": ion flux matters, but largely
+      through cilia. That is a reasonable template for how the newer and more spectacular claims may eventually resolve.</p>
+    </div>
+
+    <div class="stack">
+      <h3>The limb-regeneration papers are not bioelectric</h3>
+      <p class="small">Both adult <em>Xenopus</em> hindlimb results — the progesterone bioreactor (Herrera-Rincon et al.
+      2018) and the five-drug BioDome (Murugan et al. 2022) — are <strong>hormone and growth-factor cocktails delivered
+      by a wearable device</strong> — progesterone in the 2018 study, and in 2022 a five-drug mix of BDNF, growth
+      hormone, 1,4-DPCA, resolvin D5 and retinoic acid. They are frequently presented as demonstrations of bioelectric medicine. They are not
+      manipulations of resting membrane potential, and the ion-channel story does not carry them.</p>
+    </div>
+
+    <div class="stack">
+      <h3>TTFields is a different thing entirely</h3>
+      <p class="small">The single most common error in popular accounts is treating the FDA-approved glioblastoma device as
+      clinical validation of this field. It shares one word with it.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th></th><th>TTFields / Optune</th><th>Levin's bioelectrics</th></tr></thead>
+        <tbody>
+          <tr><th>Signal</th><td>Exogenous 200 kHz alternating field, applied externally</td><td>Endogenous DC resting potential and gap-junctional state</td></tr>
+          <tr><th>Mechanism</th><td>Antimitotic — physically disrupts spindle and organelle assembly in dividing cells</td><td>Instructive patterning cue acting on transcription</td></tr>
+          <tr><th>Goal</th><td>Kill dividing cells</td><td>Normalise them</td></tr>
+          <tr><th>Evidence</th><td>EF-14: 695 patients, median OS 20.9 vs 16.0 months, HR 0.63 (95% CI 0.53–0.76), P &lt; .001<sup>9</sup></td><td>Preclinical only</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tiny">For completeness, TTFields' own record is mixed: EF-11 in recurrent glioblastoma was negative on its
+      primary endpoint (median survival 6.6 vs 6.0 months, HR 0.86, 95% CI 0.66–1.12, P = 0.27), and the recurrent-disease
+      approval rested on interim data from the first 315 patients. Skin toxicity under the arrays occurred in 52% of
+      treated patients.<sup>9,10</sup></p>
+    </div>
+
+    <div class="stack">
+      <h3>Clinical status</h3>
+      <div class="grid g2">
+        <div class="card"><div class="hd"><h4>Registered clinical trials</h4><span class="stat" style="color:var(--warn)">0</span></div>
+          <p class="small">Direct queries of the ClinicalTrials.gov v2 API on 2026-12-19 for "Morphoceuticals", "limb
+          regeneration bioelectric" and "Astonishing Labs" each returned an empty study list.</p></div>
+        <div class="card"><div class="hd"><h4>Morphoceuticals</h4><span class="stat">$8M</span></div>
+          <p class="small">Seed-2, February 2023, led by Prime Movers Lab. Co-founded by Levin and David Kaplan. Still
+          preclinical; described as engaging the FDA on amputation-stump health. No published mammalian limb-regeneration
+          result was found.</p></div>
+      </div>
+      <p class="caveat">The gap between the publicity and the registry is the most concrete over-claiming datapoint in this
+      audit — and it is attributable to press releases, not to the peer-reviewed papers, which are generally careful.</p>
+    </div>
+
+    <div class="stack">
+      <h3>Four things the popular account gets wrong about the toolkit</h3>
+      <p class="small">Each of these is a reagent or instrument widely attributed to this literature that a full-text
+      search of six primary Levin papers did not find in it.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Commonly attributed</th><th>Status</th><th>What the literature actually uses</th></tr></thead>
+        <tbody>
+          <tr><td>KCNQ1/KCNE1 misexpressed to set V<sub>mem</sub></td><td>Not found</td><td>KCNQ1 appears only as an entry in an oncogene table. The channels actually misexpressed are Kir4.1, GlyR-F99A, HCN2, Kv1.5, V-ATPase and H⁺/K⁺-ATPase.</td></tr>
+          <tr><td>Connexin 26</td><td>Zero mentions</td><td>Cx43, Cx45 and Cx41.8 are the connexins tabulated.</td></tr>
+          <tr><td>Carbenoxolone, heptanol as GJ blockers</td><td>Zero mentions</td><td>Octanol (planaria, 48 h, 127 µM); lindane 1.7 mM and dominant-negative connexin H7 0.5 ng (<em>Xenopus</em>).</td></tr>
+          <tr><td>ASAP, ArcLight voltage reporters</td><td>Zero mentions</td><td>DiBAC4(3) and CC2-DMPE — slow-response partitioning dyes giving relative, not calibrated, readings.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tiny">Also absent: K⁺/Cl⁻ cotransporters (KCC/NKCC) have no presence in this literature, and
+      voltage-sensitive phosphatases are named in review figures but have no primary Levin experiment behind them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="falsify">
+  <div class="stack">
+    <h2>What would settle it</h2>
+    <p class="lede">Framework arguments have stalled. These are experiments whose outcomes would move the empirical tier,
+    which is where the question actually lives.</p>
+    <ul class="tight">
+      <li><strong>Calibrated electrophysiology in planaria and <em>Xenopus</em> ectoderm.</strong> Sharp-electrode or
+      patch recordings giving absolute millivolts in the two systems the claims rest on. Everything currently rides on
+      relative dye intensity in exactly the tissues where no calibrated value exists.</li>
+      <li><strong>A pre-registered, multi-laboratory replication of the cryptic worm.</strong> Blinded phenotype scoring,
+      powered for a 23% effect against a near-zero baseline. This single experiment carries more weight than any other
+      item on the list.</li>
+      <li><strong>Identify the cell type that stores the setpoint.</strong> Levin's own paper states none has been found.
+      A positive answer would convert the strongest interpretive claim into a mechanistic one; continued failure after a
+      serious search would weaken it.</li>
+      <li><strong>Measure junctional conductance in nS per junction in the relevant embryonic tissue.</strong> The
+      simulation on this page shows the whole question of pattern stability turns on λ, and λ is currently taken from a
+      model, not a measurement — from a parameter set whose own paper is internally inconsistent about it.</li>
+      <li><strong>Test the expression-feedback hypothesis directly.</strong> Does sustained depolarisation shift channel
+      transcription on a timescale of hours, and is that shift sufficient to hold a domain after washout? This is the slow
+      variable the physics requires and that nobody has measured.</li>
+      <li><strong>Publish the mammalian limb work, positive or negative.</strong> A company exists on the strength of a
+      frog result; the rodent data are the hinge.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="params">
+  <div class="stack-lg">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <h2>Parameters</h2><span class="tier t1">Measured</span>
+    </div>
+    <div class="stack">
+      <h3>The published set (BETSE, Pietak &amp; Levin 2016)</h3>
+      <p class="small">The best available parameter source for this field: open access, internally consistent apart from
+      one noted contradiction, and validated against a measured <em>Xenopus</em> oocyte potential of −39.1 mV (model:
+      −37.6 mV).<sup>1</sup></p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Quantity</th><th class="n">Value</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Membrane capacitance C<sub>mem</sub></td><td class="n">0.022 F/m² = 2.2 µF/cm²</td><td>Roughly double the textbook neuronal 1 µF/cm². Treat as tunable.</td></tr>
+          <tr><td>Membrane thickness</td><td class="n">7.5 nm</td><td></td></tr>
+          <tr><td>Temperature</td><td class="n">310 K</td><td>RT/F ≈ 26.7 mV; 61.5 mV per decade</td></tr>
+          <tr><td>Cell volume</td><td class="n">7.85 × 10⁻¹⁶ m³</td><td></td></tr>
+          <tr><td>Permeabilities P<sub>K</sub> : P<sub>Na</sub> : P<sub>Cl</sub></td><td class="n">1.765 : 0.537 : 0.138 nm/s</td><td>Fitted to <em>Xenopus</em> oocyte; ratio 1 : 0.30 : 0.078</td></tr>
+          <tr><td>Voltage-gated maxima</td><td class="n">NaV 2667, KV1.2 667 nm/s</td><td>67 nm/s in the deficiency model</td></tr>
+          <tr><td>Extracellular Na⁺ / K⁺ / Cl⁻</td><td class="n">145 / 5 / 105 mM</td><td>Human-plasma reference, plus impermeant anion X⁻ 10 mM out, 80 mM in</td></tr>
+          <tr><td>Na/K-ATPase α<sub>pump</sub></td><td class="n">2.0 × 10⁻⁷ s⁻¹·m²</td><td>ΔG<sub>ATP</sub> = 37 kJ/mol</td></tr>
+          <tr><td>Gap junction, single channel</td><td class="n">68 pS</td><td>1.5 nm pore, d<sub>gj</sub> = 26 nm, 10⁵ per cell, gating ν½ = 15 mV</td></tr>
+          <tr><td>Equilibration time</td><td class="n">20–30 min</td><td>Fast events 1–200 ms; self-excitation period ~100 ms</td></tr>
+        </tbody>
+      </table></div>
+      <p class="caveat">The source is internally inconsistent on gap junctions: §2.9 assigns 68 pS to a diffusion-scaling
+      coefficient of 1.0 × 10⁻⁶ while §3.3.1 assigns 68 pS to 1.0 × 10⁻⁷ and 6.8 pS to 1.0 × 10⁻⁶. Separately, GHK agrees
+      with the full electrodiffusion model to ~2 mV at hyperpolarised potentials but diverges by ~6 mV near 0 mV — so the
+      simplified equation is least reliable in precisely the depolarised regime that the cancer claims are about.</p>
+    </div>
+    <div class="stack">
+      <h3>This page's model</h3>
+      <p class="small">A reduced two-conductance bistable model, not BETSE. It was fitted so that the stable states land on
+      the reported values rather than being derived from permeabilities, because the systems in question have no calibrated
+      potentials to derive them from.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Parameter</th><th class="n">Value</th><th>Provenance</th></tr></thead>
+        <tbody>
+          <tr><td>E<sub>K</sub>, E<sub>Na</sub>, E<sub>Cl</sub></td><td class="n">−84.8, +63.4, −61.0 mV</td><td>Nernst, 140/5, 12/145, 10/110 mM, 22 °C</td></tr>
+          <tr><td>Stable states</td><td class="n">−71.2 and −20.4 mV</td><td>Fitted to the reported polarised/depolarised bands</td></tr>
+          <tr><td>Threshold</td><td class="n">−46.1 mV</td><td>Unstable root of I(V)</td></tr>
+          <tr><td>Equal-area integral A</td><td class="n">−0.034</td><td>Tuned to ≈ 0 so a domain wall is stationary</td></tr>
+          <tr><td>C</td><td class="n">12.6 pF</td><td>20 µm cell at 1 µF/cm²</td></tr>
+          <tr><td>g<sub>gj</sub></td><td class="n">0.25 nS default</td><td>Chosen because above ~1 nS no pattern survives</td></tr>
+          <tr><td>Expression feedback τ, g</td><td class="n">hours in vivo; 0.02 nS</td><td><strong>Hypothesis.</strong> No measured parameters exist.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tiny">Validated against: correct Nernst potentials; three roots with the correct stability; the Maxwell
+      equal-area condition; persistence of a channel-expression stripe; collapse of a voltage-only patch at every size
+      tested; and permanent rewriting after transient drug exposure at low coupling but not at high coupling.</p>
+    </div>
+  </div>
+</section>
+
+<section id="src">
+  <div class="stack">
+    <h2>Sources</h2>
+    <ol class="src">
+      <li>Pietak A, Levin M. Exploring instructive physiological signaling with the bioelectric tissue simulation engine. <em>Front. Bioeng. Biotechnol.</em> 4:55 (2016).</li>
+      <li>Cone CD. Unified theory on the basic mechanism of normal mitotic control and oncogenesis. <em>J. Theor. Biol.</em> 30:151–181 (1971), as tabulated in ref. 3.</li>
+      <li>Yang M, Brackenbury WJ. Membrane potential and cancer progression. <em>Front. Physiol.</em> 4:185 (2013). Carries the MCF-7 (Wonderlin et al. 1995) and MCF-10A (Marino et al. 1994; Fraser et al. 2005) values.</li>
+      <li>Durant F, Morokuma J, Fields C, Williams K, Adams DS, Levin M. Long-term, stochastic editing of regenerative anatomy via targeting endogenous bioelectric gradients. <em>Biophys. J.</em> 112:2231–2243 (2017). PMC5443973. See also Oviedo NJ et al., <em>Dev. Biol.</em> 339:188–199 (2010), PMC2823934.</li>
+      <li>Emmons-Bell M et al. Gap junctional blockade stochastically induces different species-specific head anatomies in genetically wild-type <em>Girardia dorotocephala</em> flatworms. <em>Int. J. Mol. Sci.</em> 16:27865–27896 (2015). PMC4661923.</li>
+      <li>Pai VP, Aw S, Shomrat T, Lemire JM, Levin M. Transmembrane voltage potential controls embryonic eye patterning in <em>Xenopus laevis</em>. <em>Development</em> 139:313–323 (2012). A corrigendum was later issued.</li>
+      <li>Blackiston DJ, Levin M. Ectopic eyes outside the head in <em>Xenopus</em> tadpoles provide sensory data for light-mediated learning. <em>J. Exp. Biol.</em> 216:1031–1040 (2013). PMC3587383.</li>
+      <li>Chernet BT, Levin M. Transmembrane voltage potential is an essential cellular parameter for the detection and control of tumor development in a <em>Xenopus</em> model. <em>Dis. Model. Mech.</em> 6:595–607 (2013); and Chernet BT, Levin M. Transmembrane voltage potential of somatic cells controls oncogene-mediated tumorigenesis at long-range. <em>Oncotarget</em> 5:3287–3306 (2014). PMC3634644, PMC4102810.</li>
+      <li>Stupp R et al. Effect of tumor-treating fields plus maintenance temozolomide vs maintenance temozolomide alone on survival in patients with glioblastoma. <em>JAMA</em> 318:2306–2316 (2017).</li>
+      <li>Stupp R et al. NovoTTF-100A versus physician's choice chemotherapy in recurrent glioblastoma. <em>Eur. J. Cancer</em> 48:2192–2202 (2012).</li>
+      <li>Levin M. Molecular bioelectricity: how endogenous voltage potentials control cell behavior and instruct pattern regulation in vivo. <em>Mol. Biol. Cell</em> 25:3835–3850 (2014). PMC4244194. Source of the ion-translocator-in-cancer table.</li>
+      <li>Kriegman S, Blackiston D, Levin M, Bongard J. Kinematic self-replication in reconfigurable organisms. <em>PNAS</em> 118(49):e2112672118 (2021).</li>
+      <li>Murugan NJ et al. Acute multidrug delivery via a wearable bioreactor facilitates long-term limb regeneration and functional recovery in adult <em>Xenopus laevis</em>. <em>Sci. Adv.</em> 8:eabj2164 (2022). Herrera-Rincon C et al., <em>Cell Rep.</em> 25:1593–1609 (2018).</li>
+      <li>ClinicalTrials.gov v2 API, queried 2026-12-19.</li>
+    </ol>
+    <p class="tiny">Research notes with per-claim citations and confidence flags are in the project repository under
+    <code>research_notes/Michael Levin bioelectricity/</code>. Where a claim could only be verified from a search extract
+    rather than full text, the notes say so; those are not stated as settled here.</p>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- shared physics ---------- */
+var RTF=25.44;
+function nernst(z,ci,co){return (RTF/z)*Math.log(co/ci);}
+var EK=nernst(1,140,5), ENA=nernst(1,12,145), ECL=nernst(-1,10,110);
+var P={gKleak:0.15,gPol:0.30,Vpol:-47,sPol:2.5,gDep:0.12,Vdep:-62,sDep:13,gLeak:0.015,Eleak:-20,
+       C:12.6,ggj:0.25,gExpr:0.02,tauExpr:4000};
+function gP(V,p){return p.gKleak+p.gPol/(1+Math.exp((V-p.Vpol)/p.sPol));}
+function gD(V,p){return p.gDep/(1+Math.exp((p.Vdep-V)/p.sDep));}
+function Iion(V,p){return gP(V,p)*(V-EK)+gD(V,p)*(V-ENA)+p.gLeak*(V-p.Eleak);}
+function roots(p){
+  var out=[],prev=Iion(-115,p),V,c,a,b,m,k,Vr;
+  for(V=-114.8;V<=45;V+=0.2){c=Iion(V,p);
+    if(prev*c<0){a=V-0.2;b=V;for(k=0;k<60;k++){m=(a+b)/2;if(Iion(a,p)*Iion(m,p)<=0)b=m;else a=m;}
+      Vr=(a+b)/2;out.push({V:Vr,stable:(Iion(Vr+0.05,p)-Iion(Vr-0.05,p))>0});}
+    prev=c;}
+  return out;
+}
+/* voltage colormap: the page's palette */
+var CMAP=[[-95,13,22,58],[-85,23,48,110],[-70,42,85,168],[-58,63,127,184],[-46,109,127,142],
+          [-35,184,118,63],[-20,201,85,43],[-5,224,140,50],[15,232,186,110],[40,243,219,170]];
+function vcol(v){
+  var i,a,b,t;
+  if(v<=CMAP[0][0])return[CMAP[0][1],CMAP[0][2],CMAP[0][3]];
+  for(i=1;i<CMAP.length;i++){if(v<=CMAP[i][0]){a=CMAP[i-1];b=CMAP[i];t=(v-a[0])/(b[0]-a[0]);
+    return[Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t),Math.round(a[3]+(b[3]-a[3])*t)];}}
+  b=CMAP[CMAP.length-1];return[b[1],b[2],b[3]];
+}
+function cssGrad(lo,hi){
+  var s=[],i,n=24,v,c;
+  for(i=0;i<=n;i++){v=lo+(hi-lo)*i/n;c=vcol(v);s.push("rgb("+c[0]+","+c[1]+","+c[2]+") "+(100*i/n).toFixed(1)+"%");}
+  return "linear-gradient(90deg,"+s.join(",")+")";
+}
+var g1=document.getElementById("vbar"),g2=document.getElementById("vbar2");
+if(g1)g1.style.background=cssGrad(-90,30);
+if(g2)g2.style.background=cssGrad(-90,30);
+
+function cv(name,fb){var s=getComputedStyle(document.documentElement).getPropertyValue(name).trim();return s||fb;}
+
+/* ---------- I-V plot ---------- */
+var ivc=document.getElementById("iv"),ivx=ivc.getContext("2d");
+var ids=["gpol","gdep","gkl","gl"],keys={gpol:"gPol",gdep:"gDep",gkl:"gKleak",gl:"gLeak"};
+function ivParams(){
+  var p={},k;for(k in P)p[k]=P[k];
+  ids.forEach(function(id){p[keys[id]]=parseFloat(document.getElementById("s-"+id).value);});
+  return p;
+}
+function drawIV(){
+  var p=ivParams(),W=ivc.width,H=ivc.height,L=62,R=14,T=16,B=40;
+  var V0=-110,V1=40,I0=-3.2,I1=3.2;
+  var X=function(v){return L+(v-V0)/(V1-V0)*(W-L-R);},Y=function(i){return T+(I1-i)/(I1-I0)*(H-T-B);};
+  var fg=cv("--fg","#14181f"),fg3=cv("--fg3","#78818e"),line=cv("--line2","#c2c9d3"),acc=cv("--accent","#2a55a8");
+  ivx.clearRect(0,0,W,H);
+  ivx.font="500 15px 'IBM Plex Mono',monospace";ivx.lineWidth=1;
+  // grid
+  ivx.strokeStyle=line;ivx.globalAlpha=.5;
+  var v,i;
+  for(v=-100;v<=40;v+=20){ivx.beginPath();ivx.moveTo(X(v),T);ivx.lineTo(X(v),H-B);ivx.stroke();}
+  for(i=-3;i<=3;i+=1){ivx.beginPath();ivx.moveTo(L,Y(i));ivx.lineTo(W-R,Y(i));ivx.stroke();}
+  ivx.globalAlpha=1;
+  // zero line
+  ivx.strokeStyle=fg3;ivx.lineWidth=1.5;ivx.beginPath();ivx.moveTo(L,Y(0));ivx.lineTo(W-R,Y(0));ivx.stroke();
+  // axis labels
+  ivx.fillStyle=fg3;ivx.textAlign="center";
+  for(v=-100;v<=40;v+=20)ivx.fillText(String(v),X(v),H-B+22);
+  ivx.textAlign="right";
+  for(i=-3;i<=3;i+=1)ivx.fillText(i.toFixed(0),L-8,Y(i)+5);
+  ivx.textAlign="center";ivx.fillText("V_mem (mV)",(L+W-R)/2,H-6);
+  ivx.save();ivx.translate(14,(T+H-B)/2);ivx.rotate(-Math.PI/2);ivx.fillText("I (nA)",0,0);ivx.restore();
+  // curve
+  ivx.strokeStyle=acc;ivx.lineWidth=2.6;ivx.beginPath();
+  var first=true,cur;
+  for(v=V0;v<=V1;v+=0.4){cur=Iion(v,p);var yy=Math.max(T-20,Math.min(H-B+20,Y(cur)));
+    if(first){ivx.moveTo(X(v),yy);first=false;}else ivx.lineTo(X(v),yy);}
+  ivx.stroke();
+  // roots
+  var rs=roots(p);
+  rs.forEach(function(r){
+    var c=vcol(r.V);ivx.beginPath();ivx.arc(X(r.V),Y(0),7,0,6.2832);
+    if(r.stable){ivx.fillStyle="rgb("+c[0]+","+c[1]+","+c[2]+")";ivx.fill();ivx.strokeStyle=fg;ivx.lineWidth=1.5;ivx.stroke();}
+    else{ivx.fillStyle=cv("--panel","#fff");ivx.fill();ivx.strokeStyle=fg;ivx.lineWidth=2;ivx.stroke();}
+    ivx.fillStyle=fg;ivx.textAlign="center";ivx.fillText(r.V.toFixed(1),X(r.V),Y(0)-14);
+  });
+  // readouts
+  document.getElementById("r-ek").textContent=EK.toFixed(1)+" mV";
+  document.getElementById("r-ena").textContent="+"+ENA.toFixed(1)+" mV";
+  document.getElementById("r-ecl").textContent=ECL.toFixed(1)+" mV";
+  var st=rs.filter(function(r){return r.stable;});
+  document.getElementById("r-roots").textContent=st.length===2?"2 stable, bistable":(st.length+" stable");
+  // Maxwell integral between outer stable states
+  var A="n/a";
+  if(st.length===2){var s=0,lo=st[0].V,hi=st[st.length-1].V,n=2000,dv=(hi-lo)/n;
+    for(i=0;i<n;i++)s+=Iion(lo+dv*(i+0.5),p)*dv;A=s.toFixed(2);}
+  document.getElementById("r-maxwell").textContent=A;
+  ids.forEach(function(id){
+    var el=document.getElementById("s-"+id),lab=document.getElementById("l-"+id);
+    lab.textContent=parseFloat(el.value).toFixed(id==="gl"?4:2);
+  });
+}
+ids.forEach(function(id){document.getElementById("s-"+id).addEventListener("input",drawIV);});
+document.getElementById("iv-reset").addEventListener("click",function(){
+  document.getElementById("s-gpol").value=0.30;document.getElementById("s-gdep").value=0.12;
+  document.getElementById("s-gkl").value=0.15;document.getElementById("s-gl").value=0.015;drawIV();
+});
+
+/* ---------- sheet ---------- */
+var SW=72,SH=48,SN=SW*SH;
+var sc=document.getElementById("sheet"),sx=sc.getContext("2d");
+var img=sx.createImageData(SW,SH);
+var V=new Float64Array(SN),dK=new Float64Array(SN),dNa=new Float64Array(SN),
+    gjf=new Float64Array(SN),sE=new Float64Array(SN),tmp=new Float64Array(SN);
+var sp={},tool="dep",fb=false,modelT=0;
+for(var k in P)sp[k]=P[k];
+function restV(){var r=roots(sp).filter(function(x){return x.stable;});return r.length?r[0].V:-71.2;}
+function resetSheet(){
+  var v=restV(),i;
+  for(i=0;i<SN;i++){V[i]=v;dK[i]=0;dNa[i]=0;gjf[i]=1;}
+  setExpr();modelT=0;
+}
+function setExpr(){for(var i=0;i<SN;i++)sE[i]=1/(1+Math.exp(-(V[i]+46.1)/4));}
+function stepSheet(dtMs){
+  var sub=4,dt=dtMs/sub,s,y,x,i,v,gp,gd,I,c,sxv;
+  for(s=0;s<sub;s++){
+    for(y=0;y<SH;y++)for(x=0;x<SW;x++){
+      i=y*SW+x;v=V[i];sxv=fb?sE[i]:0;
+      gp=gP(v,sp)+dK[i]+(fb?(1-sxv)*sp.gExpr:0);
+      gd=gD(v,sp)+dNa[i]+(fb?sxv*sp.gExpr:0);
+      I=gp*(v-EK)+gd*(v-ENA)+sp.gLeak*(v-sp.Eleak);
+      c=0;
+      if(x>0)c+=(V[i-1]-v)*Math.min(gjf[i],gjf[i-1]);
+      if(x<SW-1)c+=(V[i+1]-v)*Math.min(gjf[i],gjf[i+1]);
+      if(y>0)c+=(V[i-SW]-v)*Math.min(gjf[i],gjf[i-SW]);
+      if(y<SH-1)c+=(V[i+SW]-v)*Math.min(gjf[i],gjf[i+SW]);
+      tmp[i]=v+(-I+sp.ggj*c)/sp.C*dt;
+    }
+    V.set(tmp);
+    if(fb){var kk=dt/sp.tauExpr;for(i=0;i<SN;i++)sE[i]+=(1/(1+Math.exp(-(V[i]+46.1)/4))-sE[i])*kk;}
+  }
+  modelT+=dtMs;
+}
+function drawSheet(){
+  var d=img.data,i,c,blocked=0,sum=0,dep=0;
+  for(i=0;i<SN;i++){
+    c=vcol(V[i]);
+    var dim=gjf[i]<0.5?0.55:1;
+    d[i*4]=Math.round(c[0]*dim);d[i*4+1]=Math.round(c[1]*dim);d[i*4+2]=Math.round(c[2]*dim);d[i*4+3]=255;
+    if(gjf[i]<0.5)blocked++;
+    sum+=V[i];if(V[i]>-46.1)dep++;
+  }
+  sx.putImageData(img,0,0);
+  document.getElementById("r-t").textContent=(modelT/1000).toFixed(1)+" s";
+  document.getElementById("r-mean").textContent=(sum/SN).toFixed(1)+" mV";
+  document.getElementById("r-frac").textContent=(100*dep/SN).toFixed(0)+"%";
+  document.getElementById("r-gj").textContent=(100*blocked/SN).toFixed(0)+"%";
+}
+/* coupling slider: log scale, plus lambda */
+function lam(){
+  var v=restV(),h=0.05,gm=(Iion(v+h,sp)-Iion(v-h,sp))/(2*h);
+  return gm>0?Math.sqrt(sp.ggj/gm):Infinity;
+}
+var sg=document.getElementById("s-ggj");
+function syncGgj(){
+  sp.ggj=Math.pow(10,parseFloat(sg.value));
+  document.getElementById("l-ggj").textContent=sp.ggj.toFixed(sp.ggj<1?2:1);
+  var L=lam();document.getElementById("l-lam").textContent=isFinite(L)?L.toFixed(1):"-";
+}
+sg.addEventListener("input",syncGgj);
+/* tools */
+Array.prototype.forEach.call(document.querySelectorAll("[data-tool]"),function(b){
+  b.addEventListener("click",function(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tool]"),function(o){o.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");tool=b.getAttribute("data-tool");
+  });
+});
+var fbBtn=document.getElementById("b-fb");
+fbBtn.addEventListener("click",function(){
+  fb=!fb;fbBtn.setAttribute("aria-pressed",fb?"true":"false");fbBtn.textContent=fb?"On":"Off";
+  if(fb)setExpr();
+});
+/* painting */
+var painting=false;
+function paintAt(ev){
+  var r=sc.getBoundingClientRect();
+  var px=Math.floor((ev.clientX-r.left)/r.width*SW),py=Math.floor((ev.clientY-r.top)/r.height*SH);
+  var rad=2,yy,xx,i;
+  for(yy=py-rad;yy<=py+rad;yy++)for(xx=px-rad;xx<=px+rad;xx++){
+    if(xx<0||yy<0||xx>=SW||yy>=SH)continue;
+    i=yy*SW+xx;
+    if(tool==="dep"){V[i]=-14;if(fb)sE[i]=1;}
+    else if(tool==="hyp"){V[i]=-80;if(fb)sE[i]=0;}
+    else if(tool==="na"){dNa[i]=0.04;dK[i]=0;}
+    else if(tool==="k"){dK[i]=0.25;dNa[i]=0;}
+    else if(tool==="gj"){gjf[i]=0;}
+  }
+}
+sc.addEventListener("pointerdown",function(e){painting=true;sc.setPointerCapture(e.pointerId);paintAt(e);e.preventDefault();});
+sc.addEventListener("pointermove",function(e){if(painting){paintAt(e);e.preventDefault();}});
+sc.addEventListener("pointerup",function(e){painting=false;});
+sc.addEventListener("pointercancel",function(){painting=false;});
+/* presets */
+var note=document.getElementById("pre-note");
+function setSlider(nS){sg.value=Math.log(nS)/Math.LN10;syncGgj();}
+var PRE={
+  patch:function(){
+    resetSheet();setSlider(4.0);
+    for(var y=14;y<34;y++)for(var x=26;x<46;x++)V[y*SW+x]=-20.4;
+    if(fb)setExpr();
+    note.innerHTML="<strong>400 cells written to the depolarised state</strong>, coupling 4 nS. Watch the clock: it is "+
+      "gone in under two seconds, and it would be gone at any size. Voltage by itself has no slow variable to hold a "+
+      "pattern with. Now drop the coupling slider and write it again.";
+  },
+  stripe:function(){
+    resetSheet();setSlider(0.25);
+    for(var y=0;y<SH;y++)for(var x=30;x<42;x++)dNa[y*SW+x]=0.04;
+    note.innerHTML="<strong>A stripe of cells given extra depolarising channels</strong> \u2014 0.04 nS, which settles at "+
+      "about \u221210 mV against a \u221271 mV surround. This pattern is stable indefinitely, because it is stored in the "+
+      "channel complement and the voltage map is only reading it out. The dose threshold is sharp: at 0.03 nS the stripe "+
+      "merely shifts to \u221255 mV and stays polarised. Raise the coupling and the stripe bleeds into its surround.";
+  },
+  octanol:function(){
+    resetSheet();setSlider(0.25);
+    if(!fb){fb=true;fbBtn.setAttribute("aria-pressed","true");fbBtn.textContent="On";}
+    setExpr();
+    for(var y=0;y<SH;y++)for(var x=30;x<42;x++){gjf[y*SW+x]=0;dNa[y*SW+x]=0.6;}
+    note.innerHTML="<strong>Gap junctions blocked and a depolarising drug applied in a stripe.</strong> Hold it, then "+
+      "press this button again to wash out \u2014 the drug is removed but the rewritten domain stays. That is the logic of "+
+      "the octanol planaria result. The wash-out only sticks while coupling is low; raise it and the whole sheet flips "+
+      "instead.";
+    washPending=true;
+  },
+  reset:function(){resetSheet();note.textContent="Back to a uniform resting sheet at "+restV().toFixed(1)+" mV.";}
+};
+var washPending=false;
+Array.prototype.forEach.call(document.querySelectorAll("[data-pre]"),function(b){
+  b.addEventListener("click",function(){
+    var key=b.getAttribute("data-pre");
+    if(key==="octanol"&&washPending){
+      for(var i=0;i<SN;i++){dNa[i]=0;gjf[i]=1;}
+      washPending=false;
+      note.innerHTML="<strong>Washed out.</strong> Drug gone, junctions restored. The stripe holds its depolarised state "+
+        "because the slow expression variable followed the voltage while the drug was on. Note what this means: the "+
+        "memory is not in the voltage, it is in the channels, and the voltage is the readout.";
+      return;
+    }
+    PRE[key]();
+  });
+});
+/* loop */
+var last=0;
+function frame(ts){
+  if(!last)last=ts;
+  var dt=Math.min(50,ts-last);last=ts;
+  stepSheet(dt);drawSheet();
+  requestAnimationFrame(frame);
+}
+/* init */
+syncGgj();resetSheet();
+/* open in a real working state: the stable channel-expression pattern */
+for(var yy=0;yy<SH;yy++)for(var xx=30;xx<42;xx++)dNa[yy*SW+xx]=0.04;
+drawIV();drawSheet();
+requestAnimationFrame(frame);
+/* redraw the plot if the theme flips */
+if(window.matchMedia){
+  var mq=window.matchMedia("(prefers-color-scheme: dark)");
+  if(mq.addEventListener)mq.addEventListener("change",drawIV);
+}
+})();
+</script>
