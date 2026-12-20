@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Kinetic: an interactive 3D superhero character built from Meta's Momentum Human Rig. Physique derived by anthropometric measurement and least-squares solve, not sculpted by eye.">
+<title>Kinetic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="An interactive 3D superhero character viewer. Orbit the figure, play its idle, flight and landing animations, and read how the physique was derived by measurement from Meta's Momentum Human Rig rather than sculpted by eye. Shows the anthropometric table, the bone rig, and the licensing provenance of every input.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: full-bleed stage with a floating control bar; spec panel below.
+   Palette pulled from the character's own materials - suit indigo, cape crimson, emblem gold. */
+:root{
+  --suit:#2a3a8c; --cape:#8f2030; --gold:#c89a2e;
+  --bg:#0e1016; --panel:#171a23; --sunk:#1f2430; --fg:#eef1f6; --fg2:#a8b0c0; --fg3:#737c8d;
+  --line:#272d3a; --line2:#39414f; --accent:#7f9bf0;
+  --f-disp:"Archivo",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-disp);margin:0;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7vw,3.8rem);font-weight:800;font-stretch:88%}
+h2{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
+.lede{color:var(--fg2);max-width:62ch}
+.small{font-size:.88rem;color:var(--fg2)}
+.tiny{font-size:.78rem;color:var(--fg3);line-height:1.5}
+code,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+header{padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);padding-bottom:1.4rem}
+header .in{display:flex;flex-direction:column;gap:.8rem}
+
+/* stage */
+.stage{position:relative;background:linear-gradient(180deg,#141821,#0b0d12);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#cv{display:block;width:100%;height:min(74vh,660px);touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:.45rem;flex-wrap:wrap;
+  justify-content:center;padding:.7rem max(16px,env(safe-area-inset-left,0px));
+  padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,transparent,rgba(8,10,14,.86) 45%)}
+button{font-family:var(--f-body);font-size:.82rem;padding:.42rem .8rem;border-radius:5px;
+  border:1px solid var(--line2);background:rgba(23,26,35,.9);color:var(--fg);cursor:pointer;line-height:1.3}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button[aria-pressed=true]{background:var(--suit);border-color:#4a5fc0;color:#fff}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hud{position:absolute;top:.7rem;left:max(16px,env(safe-area-inset-left,0px));
+  font-family:var(--f-mono);font-size:.7rem;color:var(--fg3);pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mono);
+  font-size:.8rem;color:var(--fg2);background:var(--bg)}
+
+section{padding-block:2.6rem}
+section+section{border-top:1px solid var(--line)}
+.grid{display:grid;gap:1.2rem}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}}
+.grid>*{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:1rem 1.1rem;
+  display:flex;flex-direction:column;gap:.5rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:.42rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--fg3);font-weight:500}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:#6fd39a}.dn{color:#e8926a}
+ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.4rem;font-size:.9rem;color:var(--fg2)}
+.note{border-left:2px solid var(--gold);padding-left:.7rem;font-size:.85rem;color:var(--fg2)}
+footer{border-top:1px solid var(--line);padding-block:1.8rem 2.6rem;color:var(--fg3);font-size:.8rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<header class="wrap in">
+  <div class="in">
+    <span class="eyebrow">Built from Meta's Momentum Human Rig · Apache-2.0</span>
+    <h1>Kinetic</h1>
+    <p class="lede">A superhero figure whose physique was <em>measured into existence</em> rather than sculpted by eye:
+    the body starts as a parametric scan-derived human, and every change to it was solved against anthropometric
+    targets and then verified on the resulting mesh.</p>
+  </div>
+</header>
+
+<div class="stage">
+  <canvas id="cv"></canvas>
+  <div class="hud"><span id="hud">—</span></div>
+  <div class="load" id="load">loading model…</div>
+  <div class="bar">
+    <button data-clip="idle" aria-pressed="true">Idle</button>
+    <button data-clip="fly" aria-pressed="false">Flight</button>
+    <button data-clip="land" aria-pressed="false">Landing</button>
+    <button id="spin" aria-pressed="true">Turntable</button>
+    <button id="bones" aria-pressed="false">Show rig</button>
+    <button id="reset">Reset view</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section>
+  <div class="grid g2">
+    <div class="card">
+      <h2>How the body was derived</h2>
+      <p class="small">The Momentum Human Rig ships a parametric body: 117 identity shape vectors over a 4,899-vertex
+      mesh, plus 68 skeletal scaling parameters. I measured what each shape vector does to shoulder breadth, chest
+      depth, waist and limb girths, built a Jacobian from those measurements, and solved a ridge-regularised least
+      squares for a target physique — keeping every coefficient inside ±3 standard deviations so the body stays a
+      plausible human.</p>
+      <p class="small">The first solve produced a <strong>pot belly</strong>. It had optimised chest depth while leaving
+      waist depth unconstrained, which gained +5.7 cm at the gut. Adding waist depth as a heavily weighted negative
+      target fixed it.</p>
+    </div>
+    <div class="card">
+      <h2>Where the shape space ran out</h2>
+      <p class="small">The identity space is built from real human variation, and real humans do not vary toward comic
+      proportions. No single shape vector raises the shoulder-to-waist ratio at all: the dominant axis is body mass,
+      which widens the waist (+4.6 cm per unit) faster than the shoulders (+1.4 cm).</p>
+      <p class="small">So the shape space was taken as far as it honestly goes, and the rest of the silhouette was built
+      explicitly as muscle-group displacement fields — deltoids, pectorals, lats, biceps, forearms, quadriceps, calves —
+      with a waist taper, applied along vertex normals with smooth anatomical falloffs.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Measured result</h2>
+  <p class="small" style="margin:.5rem 0 1rem">Every figure below was measured on the finished mesh, not on the linear
+  prediction. Vertices are segmented by dominant skin weight, so the arms cannot contaminate torso measurements, and
+  limb girths are cross-sections cut perpendicular to the bone axis.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Measurement</th><th>MHR average male</th><th>Kinetic</th><th>Change</th></tr></thead>
+    <tbody id="tbl"></tbody>
+  </table></div>
+  <p class="note" style="margin-top:1rem">Bideltoid breadth is the honest shoulder measure. An earlier version of this
+  analysis used a clavicle-band width that was blind to the deltoids and reported a shoulder-to-waist ratio of 1.26;
+  that metric was degenerate — it returned exactly the same number as chest breadth. The corrected figures are the ones
+  in the table.</p>
+</section>
+
+<section>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Proportion</h2>
+      <p class="small">Comic figures read as tall because the head is small relative to the body. A continuous
+      piecewise-linear vertical remap stretches the legs by 16.5%, the torso by 10.5% and the head by 1.5%, taking the
+      figure from 172.5 cm at 7.6 heads to <span class="num">191 cm at about 8.2 heads</span>.</p>
+      <p class="tiny">The same remap is applied to the mesh vertices and to the joint rest positions, so the bind pose
+      stays consistent and the skinning does not drift.</p>
+    </div>
+    <div class="card">
+      <h2>Costume and rig</h2>
+      <p class="small">The body mesh <em>is</em> the suit — regions are assigned by material rather than modelled as an
+      offset shell, so nothing can poke through at the seams. Only the cape, emblem and belt buckle are separate
+      geometry. The cape hangs off four extra bones chained to the upper spine and is driven by a travelling wave, so it
+      sways at rest and streams in flight.</p>
+      <p class="tiny">23 deform bones from 127 MHR joints (twist, finger and face joints folded into the nearest kept
+      ancestor, skin weights summed), plus 4 cape bones. <span class="num" id="stats">—</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Provenance</h2>
+  <ul>
+    <li><strong>Body mesh, skeleton and shape space:</strong> Meta Momentum Human Rig v1.2.2, Apache-2.0.</li>
+    <li><strong>No Epic, Unreal or MetaHuman data is used.</strong> The Humanoit project's own pipeline depends on Epic
+    MetaHuman assets under the Unreal Engine EULA, which is a licence this work does not accept and does not need;
+    the MHR body is a complete, openly licensed substitute.</li>
+    <li><strong>Costume, animation, sculpting and emblem:</strong> generated by the build script, no third-party assets.</li>
+    <li><strong>Character:</strong> invented. Not modelled on, named after, or derived from any existing comics
+    character or any real person.</li>
+  </ul>
+</section>
+
+</div>
+
+<footer class="wrap">Model 5,268 vertices · 10,450 triangles · 27 bones · 3 animation clips · 490 KB GLB.</footer>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+            "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const M=[["stature","172.5","191.0","cm, after the proportion remap",1],
+         ["bideltoid","50.63","52.96","shoulder breadth, deltoid to deltoid",1],
+         ["chest_dp","27.17","28.55","chest depth",1],
+         ["waist_br","35.22","31.13","waist breadth",-1],
+         ["waist_dp","28.55","25.34","waist depth",-1],
+         ["hip_br","37.85","31.95","hip breadth",-1],
+         ["uparm_g","35.13","38.40","upper-arm girth",1],
+         ["forearm_g","26.04","29.75","forearm girth",1],
+         ["thigh_g","54.47","55.84","thigh girth",1],
+         ["calf_g","38.05","40.79","calf girth",1],
+         ["V_ratio","1.44","1.70","shoulder : waist",1]];
+document.getElementById('tbl').innerHTML=M.map(([k,a,b,d,s])=>{
+  const dv=(+b)-(+a), good=(s>0?dv>0:dv<0);
+  return `<tr><td><code>${k}</code><br><span class="tiny">${d}</span></td>
+    <td class="n">${a}</td><td class="n">${b}</td>
+    <td class="n ${good?'up':'dn'}">${dv>0?'+':''}${dv.toFixed(2)}</td></tr>`;}).join('');
+
+const cv=document.getElementById('cv');
+const rend=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+rend.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x0b0d12,7,22);
+const cam=new THREE.PerspectiveCamera(32,1,0.1,100);
+scene.add(new THREE.HemisphereLight(0xbfd4ff,0x2a2620,1.5));
+const key=new THREE.DirectionalLight(0xfff2e0,2.8); key.position.set(3.5,6,4.5); scene.add(key);
+const rim=new THREE.DirectionalLight(0x7f9bf0,2.0); rim.position.set(-4,3,-4.5); scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffd9b0,0.7); fill.position.set(0,1.5,6); scene.add(fill);
+const grid=new THREE.GridHelper(14,28,0x343c4c,0x232834);
+grid.material.transparent=true; grid.material.opacity=.55; scene.add(grid);
+
+let mixer,acts={},cur='idle',skel=null,spin=true;
+const VIEW={idle:{d:4.3,y:1.02},fly:{d:5.0,y:1.35},land:{d:4.3,y:0.85}};
+let yaw=0.35,pitch=0.06,dist=4.3,tgt=new THREE.Vector3(0,1.02,0);
+function resize(){
+  const w=cv.clientWidth,h=cv.clientHeight;
+  if(!w||!h)return;
+  rend.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();
+}
+addEventListener('resize',resize);
+
+let SRC='hero.glb';
+if(self.__HERO_B64){const bin=atob(self.__HERO_B64);const u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  SRC=URL.createObjectURL(new Blob([u],{type:'model/gltf-binary'}));}
+new GLTFLoader().load(SRC,gl=>{
+  scene.add(gl.scene);
+  mixer=new THREE.AnimationMixer(gl.scene);
+  gl.animations.forEach(a=>{acts[a.name]=mixer.clipAction(a);
+    if(a.name==='land'){acts[a.name].setLoop(THREE.LoopRepeat);}});
+  acts.idle&&acts.idle.play();
+  gl.scene.traverse(o=>{if(o.isSkinnedMesh&&!skel){skel=new THREE.SkeletonHelper(o.skeleton.bones[0].parent||o);
+    skel.visible=false;scene.add(skel);}});
+  document.getElementById('load').hidden=true;
+  document.getElementById('stats').textContent=
+    Object.keys(acts).length+' clips: '+Object.keys(acts).join(', ');
+  resize();
+},undefined,e=>{document.getElementById('load').textContent='could not load the model';});
+
+// orbit
+let drag=false,px=0,py=0;
+cv.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;
+  yaw-=(e.clientX-px)*0.008; pitch=Math.max(-0.6,Math.min(0.8,pitch+(e.clientY-py)*0.005));
+  px=e.clientX;py=e.clientY;});
+cv.addEventListener('pointerup',()=>drag=false);
+cv.addEventListener('pointercancel',()=>drag=false);
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(1.6,Math.min(11,dist+e.deltaY*0.004));},{passive:false});
+
+document.querySelectorAll('[data-clip]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-clip]').forEach(o=>o.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  const n=b.dataset.clip;
+  if(acts[cur]&&acts[n]&&cur!==n){acts[n].reset().play(); acts[cur].crossFadeTo(acts[n],0.28,false);}
+  else if(acts[n]){acts[n].reset().play();}
+  grid.visible = (n!=='fly');
+  dist=VIEW[n].d; tgt.y=VIEW[n].y;
+  cur=n;
+}));
+const sp=document.getElementById('spin');
+sp.addEventListener('click',()=>{spin=!spin;sp.setAttribute('aria-pressed',spin?'true':'false');});
+const bb=document.getElementById('bones');
+bb.addEventListener('click',()=>{if(!skel)return;skel.visible=!skel.visible;
+  bb.setAttribute('aria-pressed',skel.visible?'true':'false');});
+document.getElementById('reset').addEventListener('click',()=>{yaw=0.35;pitch=0.06;dist=VIEW[cur].d;tgt.y=VIEW[cur].y;});
+
+const clock=new THREE.Clock();
+function frame(){
+  requestAnimationFrame(frame);
+  const dt=clock.getDelta();
+  if(mixer)mixer.update(dt);
+  if(spin&&!drag)yaw+=dt*0.25;
+  cam.position.set(tgt.x+Math.sin(yaw)*Math.cos(pitch)*dist,
+                   tgt.y+Math.sin(pitch)*dist+0.25,
+                   tgt.z+Math.cos(yaw)*Math.cos(pitch)*dist);
+  cam.lookAt(tgt);
+  document.getElementById('hud').textContent=cur+' · drag to orbit · scroll to zoom';
+  rend.render(scene,cam);
+}
+resize(); frame();
+</script>
+
+</body>
+</html>
