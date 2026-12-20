@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Humanoit — deployed editor and what it can do here</title>
+<meta name="description" content="A deployed build of the Humanoit character editor, with a verified account of which parts work from a public URL and which are locked to localhost by design.">
+<link rel="icon" href="app/humanoit-favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#faf8f5; --panel:#ffffff; --sunk:#f1ede7; --fg:#1b1814; --fg2:#59514a; --fg3:#8c8278;
+  --line:#e2dbd2; --line2:#cdc4b8; --accent:#d0501e; --ok:#2f7d55; --warn:#9a6508; --no:#a33a26;
+  --f-disp:"Archivo",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--f-disp);margin:0;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.3rem);font-weight:800;font-stretch:88%}
+h2{font-size:1.2rem;font-weight:700;margin-bottom:.5rem}
+p{margin:0 0 .8rem}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--sunk);padding:.08em .35em;border-radius:3px}
+pre{font-family:var(--f-mono);font-size:.8rem;background:var(--sunk);border:1px solid var(--line);
+  border-radius:6px;padding:.8rem .9rem;overflow-x:auto;line-height:1.55}
+.eyebrow{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
+.lede{font-size:1.05rem;color:var(--fg2)}
+header{padding-top:2.6rem;padding-bottom:1.6rem}
+section{padding-block:1.7rem;border-top:1px solid var(--line)}
+.cta{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.1rem 0 .3rem}
+.btn{display:inline-block;font-size:.9rem;font-weight:600;text-decoration:none;padding:.6rem 1.1rem;
+  border-radius:6px;border:1px solid var(--line2);background:var(--panel);color:var(--fg)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{border-color:var(--accent)}
+.note{border-left:3px solid var(--warn);background:var(--panel);padding:.75rem .95rem;border-radius:0 6px 6px 0;
+  font-size:.92rem;color:var(--fg2);margin:0 0 1rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);font-weight:500}
+.y{color:var(--ok);font-weight:600}.n{color:var(--no);font-weight:600}
+ul{margin:0 0 .8rem;padding-left:1.15rem}
+li{margin-bottom:.35rem;color:var(--fg2)}
+footer{border-top:1px solid var(--line);padding-block:1.4rem 2.6rem;font-size:.82rem;color:var(--fg3)}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#14120f; --panel:#1c1917; --sunk:#232020; --fg:#f2eee8; --fg2:#b4aaa0; --fg3:#857b72;
+        --line:#2e2a26; --line2:#433d37;}
+  :root{--accent:#ef7a44; --ok:#5fbf8a; --warn:#d8a33c; --no:#e2735a}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <span class="eyebrow">Third-party tool · MIT code · cloned and built here</span>
+  <h1>Humanoit</h1>
+  <p class="lede">An open-source browser editor for shaping, dressing and animating 3D characters, by
+  <a href="https://github.com/azakhary">Avetis Zakharyan</a>. This is a real build of it, served from this site.
+  Read the next paragraph before you click through.</p>
+  <div class="cta">
+    <a class="btn pri" href="app/">Open the editor shell</a>
+    <a class="btn" href="https://humanoit.dev/">Upstream, fully working</a>
+    <a class="btn" href="https://github.com/azakhary/humanoit">Source</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <p class="note"><strong>The editor loads here but cannot open a character.</strong> Click <em>New Project</em> and
+  you get <em>“Could not load the character files.”</em> That is not a broken deployment — it is the upstream design,
+  and it cannot be fixed by hosting more files. The reason is below, and it is worth reading.</p>
+  <h2>What actually happens when you click New Project</h2>
+  <p>The editor requests <code>/character/manifest.json</code>. On this static host that returns 404. The manifest and
+  the roughly 83&nbsp;MB of character data behind it are produced by a local setup step that downloads from
+  <code>cdn.unrealengine.com</code>.</p>
+  <p>Humanoit's own catalogue is explicit about what that data is:</p>
+  <pre>// services/character-catalog.mjs
+sourceHost = 'https://cdn.unrealengine.com/dependencies'
+publisher  : 'Epic Games'
+license    : 'Unreal Engine EULA · 5.9'</pre>
+  <p>The five packages are <code>body</code>, <code>head</code>, <code>rig</code>, <code>dna</code> and
+  <code>maps</code> — the body mesh included. All five are Epic Games data under the Unreal Engine EULA.</p>
+</section>
+
+<section>
+  <h2>Why hosting the data would not work either</h2>
+  <p>Two independent reasons, both verified in the source rather than inferred.</p>
+  <p><strong>Licensing.</strong> <code>LICENSES.md</code> grants MIT to the code and to three texture maps, then states:
+  <em>“the grant excludes models, data, artwork and media.”</em> Character models and rig data fall under the Unreal
+  Engine publisher terms. The docs add: <em>“Keep private preview files out of release artifacts… Preview files and
+  paths must stay private.”</em></p>
+  <p><strong>A code-level lock.</strong> Even with the files in hand, the server that serves them refuses any
+  non-local request:</p>
+  <pre>// scripts/character-runtime/isolated.mjs
+if (!['GET','HEAD'].includes(req.method) ||
+    !['::1','127.0.0.1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress) ||
+    !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host) || ...)
+  { res.writeHead(403); return res.end() }</pre>
+  <p>It checks both the socket's remote address and the <code>Host</code> header, and sets
+  <code>Cross-Origin-Resource-Policy: same-origin</code> and <code>Cache-Control: private, no-store</code>. The author
+  built this so private character data can only ever reach a browser on the same machine. A public deployment is
+  outside what the project permits, by construction.</p>
+</section>
+
+<section>
+  <h2>What is and is not usable at this URL</h2>
+  <table>
+    <thead><tr><th>Part</th><th>Here</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Editor UI, project browser, templates, licence pages</td><td class="y">Works</td><td>MIT code, static build, no console errors</td></tr>
+      <tr><td>Opening or creating a character</td><td class="n">Blocked</td><td>Needs Epic-licensed character data; localhost-only server</td></tr>
+      <tr><td>Face sculpting, hair grooming, cloth simulation</td><td class="n">Blocked</td><td>All operate on a loaded character</td></tr>
+      <tr><td>Cloth baking, photo-hair, speech</td><td class="n">Blocked</td><td>Need the native Companion app on your own machine</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Running the real thing on your own machine</h2>
+  <p>This is the supported path, and the EULA decision is yours to make rather than one anybody can make on your
+  behalf. Needs Node.js 22.12 or newer, and desktop Chrome or Edge.</p>
+  <pre>git clone https://github.com/azakhary/humanoit.git
+cd humanoit
+npm ci
+npm run dev            # http://localhost:5848</pre>
+  <p>Choose <strong>New Project</strong> and the setup step will ask you to accept the Unreal Engine EULA before it
+  downloads the character packages from Epic's CDN. Both the download and the acceptance happen on your machine.</p>
+  <p>The browser preview also wants a private asset directory outside the checkout, set as
+  <code>HUMANOIT_PREVIEW_HOME</code> in <code>.env.local</code>, containing <code>PrivateAssets/CharacterRuntime</code>,
+  <code>PrivateAssets/Materials</code> and <code>PrivateAssets/Library</code>.</p>
+</section>
+
+<section>
+  <h2>The openly licensed part</h2>
+  <p>One component of Humanoit is not Epic's: the <strong>Momentum Human Rig</strong> (MHR v1.2.2, Meta,
+  Apache&#8209;2.0) — a parametric human body with 117 identity shape vectors, 321 named parameters and a 127-joint
+  skeleton. That is the piece this project could build on freely, and
+  <a href="../hero/">Kinetic</a> is built from it: no Epic, Unreal or MetaHuman data at any stage.</p>
+</section>
+
+<section>
+  <h2>Credits and licences</h2>
+  <ul>
+    <li>Humanoit code: MIT, © Avetis Zakharyan. Unmodified build; <a href="app/LICENSE.txt">LICENSE</a> and
+      <a href="app/LICENSES.md">LICENSES.md</a> are included as the licence requires.</li>
+    <li>Full third-party notices as shipped: <a href="app/licenses/">editor credits</a>.</li>
+    <li>No Epic Games, Unreal Engine or MetaHuman asset is included in this deployment.</li>
+  </ul>
+</section>
+
+</div>
+
+<footer class="wrap">Built from <code>azakhary/humanoit</code> @ <code>7657ab3</code>, cloned 20 December 2026 ·
+<a href="../">All projects</a></footer>
+
+</body>
+</html>

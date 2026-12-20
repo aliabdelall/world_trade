@@ -1,0 +1,1 @@
+function n({engine:e,wardrobe:u,attachments:s,look:t}){return t.stockings>0?!0:e==="momentum"?!1:u?.items.some(r=>r.visible!==!1)||t.skirt&&(!t.bottom||t.bottom==="none")||t.outer==="warmup"||t.bottom==="trousers"||t.bottom==="longskirt"||t.head==="scarf"?!0:["outer","bottom","head"].some(r=>t[r]==="custom"&&s?.[r])}export{n as h};

@@ -1,0 +1,1 @@
+import{i as r}from"./package-catalog-ClqJhgML.js";import{f as o,g as c,o as m}from"./content-catalog-s3xzUK4L.js";const f=Object.freeze(Object.fromEntries(["face","pose","anatomy"].map(e=>{const t=r[e],{bytes:a,sha256:s}=t.key?o[t.key]:t;return[e,Object.freeze({bytes:a,sha256:s,title:t.title})]})));new Map([...c,...Object.values(f).map(e=>[m(e),e])]);export{f};

@@ -1,0 +1,1 @@
+import{b as t}from"./body-presets-wFsb1zwU.js";const n=Object.freeze(Object.fromEntries(t.map(({id:e,name:s})=>[e,s]))),r=Object.freeze(Object.keys(n)),a=e=>t.find(s=>s.id===e),o=e=>e==="epic"?r:[],m=e=>o(e).filter(s=>!a(s).base),i=e=>o(e)[0],b={epic:"MetaHuman",momentum:"Momentum"};export{i as a,a as b,m as d,b as e,n,o as p};

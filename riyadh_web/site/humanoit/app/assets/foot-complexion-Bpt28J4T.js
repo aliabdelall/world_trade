@@ -1,0 +1,1 @@
+let t;function e(o,n=1024){if(!(o instanceof ArrayBuffer)||![1024,2048].includes(n)||o.byteLength!==4*n**2)throw Error("Invalid fitted complexion. Reopen the foot study to retry.");t=new Uint8Array(o)}function i(o){return o?.left?.studySkin>0||o?.right?.studySkin>0?t:void 0}export{i as f,e as i};

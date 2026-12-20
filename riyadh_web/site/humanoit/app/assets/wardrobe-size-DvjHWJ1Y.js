@@ -1,0 +1,1 @@
+import{strToU8 as o}from"./browser-9lD4cyjW.js";import{p as a}from"./wardrobe-Dkwh4Dhu.js";const s=32e6;function d(t){const r=a(t),e=o(JSON.stringify(r));if(e.length>s)throw Error("Reduce garment textures or layers to keep the wardrobe under 32 MB.");return{data:r,bytes:e}}export{d as c,s as w};

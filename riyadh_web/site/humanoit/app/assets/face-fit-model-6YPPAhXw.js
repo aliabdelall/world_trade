@@ -1,0 +1,1 @@
+import{a as n}from"./package-catalog-18b7GaxY.js";import"./compatibility-DAbvDXZV.js";async function o(){return n("fitting")}let t;function i(){return t??=o().catch(e=>{throw t=void 0,e})}export{i as readFaceFitModel};

@@ -1,0 +1,1 @@
+import"./library-cache-sN5OTfO2.js";import"./content-catalog-s3xzUK4L.js";import{h as a}from"./package-catalog-ClqJhgML.js";const i=[];function d(e=[],o=i){const r=e.some(t=>t.id!=="maps");return{total:a(e)+o.reduce((t,s)=>t+s.bytes,0),needsPython:r}}export{d as e};

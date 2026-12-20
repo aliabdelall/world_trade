@@ -1,0 +1,1 @@
+import{r as o}from"./library-cache-sN5OTfO2.js";import{f as e}from"./feature-objects-CZzaT6Q5.js";async function i(r,a){if(!Object.hasOwn(e,r))throw Error("Unknown browser feature.");const t=e[r],n=await o(t,t.title,a);return new Uint8Array(n)}export{i as f};

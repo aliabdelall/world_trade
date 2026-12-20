@@ -1,0 +1,1 @@
+import{h as s,s as o}from"./ui-DPX4SxCv.js";const n="1.2.0",r={version:n},e="v"+r.version.replace(/^(\d+\.\d+)\.0$/,"$1"),a=()=>s("small","pg-brand-version",e),i=()=>s("strong","pg-brand-name","Humanoit",o(""," Editor"),a());export{i as e,r as p,a as v};
