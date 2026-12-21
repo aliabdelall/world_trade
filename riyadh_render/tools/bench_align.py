@@ -167,11 +167,52 @@ cam_true = T["camera"]
 cam_got = None
 for cid, (model, w, h, par) in cams.items():
     cam_got = {"model": model, "width": w, "height": h, "params": par}
-    if model in ("PINHOLE", "SIMPLE_PINHOLE", "SIMPLE_RADIAL", "RADIAL", "OPENCV"):
-        cam_got["fx"] = par[0]
+    # Which parameter slot holds fy depends on the model. SIMPLE_* share one focal for both axes;
+    # PINHOLE and OPENCV carry fx, fy separately, so a solver free to make pixels non-square can
+    # absorb reconstruction error into the aspect ratio instead of into the geometry. Reporting
+    # only fx hides that, so report both.
+    if model in ("SIMPLE_PINHOLE", "SIMPLE_RADIAL", "RADIAL"):
+        fx_got = fy_got = par[0]
+    elif model in ("PINHOLE", "OPENCV", "FULL_OPENCV", "OPENCV_FISHEYE"):
+        fx_got, fy_got = par[0], par[1]
+    else:
+        fx_got = fy_got = None
+    if fx_got is not None:
+        cam_got["fx"], cam_got["fy"] = fx_got, fy_got
         cam_got["fx_true"] = cam_true["fx"]
-        cam_got["fx_err_pct"] = 100.0 * (par[0] - cam_true["fx"]) / cam_true["fx"]
+        cam_got["fy_true"] = cam_true.get("fy", cam_true["fx"])
+        cam_got["fx_err_pct"] = 100.0 * (fx_got - cam_got["fx_true"]) / cam_got["fx_true"]
+        cam_got["fy_err_pct"] = 100.0 * (fy_got - cam_got["fy_true"]) / cam_got["fy_true"]
+        cam_got["aspect_got"] = fy_got / fx_got
+        cam_got["aspect_true"] = cam_got["fy_true"] / cam_got["fx_true"]
     break
+
+# Where does the surviving error point? A residual that is mostly radial about the orbit centre
+# means the recovered orbit has the wrong radius; mostly vertical means the altitude profile is
+# wrong; mostly tangential means cameras slid along the path. Random noise spreads over all three.
+# This is the difference between a systematic modelling error and measurement scatter, so split it.
+resid = Ca - Ct
+centre = np.array(T["orbit"]["centre"], dtype=float) if T.get("orbit") else Ct.mean(0)
+decomp = None
+if len(Ct) >= 3:
+    rad = Ct - centre
+    rad[:, 2] = 0.0
+    n = np.linalg.norm(rad, axis=1, keepdims=True)
+    ok = (n[:, 0] > 1e-6)
+    if ok.sum() >= 3:
+        u_r = np.zeros_like(rad)
+        u_r[ok] = rad[ok] / n[ok]
+        u_t = np.stack([-u_r[:, 1], u_r[:, 0], np.zeros(len(u_r))], axis=1)
+        r_rad = (resid * u_r).sum(1)[ok]
+        r_tan = (resid * u_t).sum(1)[ok]
+        r_ver = resid[ok, 2]
+        rms = lambda a: float(np.sqrt((a ** 2).mean()))
+        decomp = {"radial_rms_m": rms(r_rad), "tangential_rms_m": rms(r_tan),
+                  "vertical_rms_m": rms(r_ver),
+                  "radial_mean_m": float(r_rad.mean()),
+                  "vertical_mean_m": float(r_ver.mean()),
+                  "note": "residual after similarity alignment, resolved about the orbit centre; "
+                          "a non-zero mean is a systematic bias, the rms is the spread"}
 
 pct = lambda a, q: float(np.percentile(a, q))
 res = {
@@ -193,6 +234,7 @@ res = {
     "rotation_deg": {"median": float(np.median(rot_err)), "mean": float(rot_err.mean()),
                      "p90": pct(rot_err, 90), "max": float(rot_err.max())},
     "camera": cam_got,
+    "residual_axes": decomp,
     "frames": [{"name": names[i],
                 "pos_err_m": float(pos_err[i]), "rot_err_deg": float(rot_err[i]),
                 "true": Ct[i].tolist(), "est": Ca[i].tolist()} for i in range(len(names))],
@@ -205,7 +247,14 @@ print(f"  position  median {np.median(pos_err)*100:.1f} cm   p90 {pct(pos_err,90
 print(f"  rotation  median {np.median(rot_err):.4f} deg   p90 {pct(rot_err,90):.4f}   "
       f"max {rot_err.max():.4f}")
 if cam_got and "fx_err_pct" in cam_got:
-    print(f"  focal     {cam_got['fx']:.1f} px vs {cam_got['fx_true']:.1f} true "
-          f"({cam_got['fx_err_pct']:+.2f}%)")
+    print(f"  focal     fx {cam_got['fx']:.1f} vs {cam_got['fx_true']:.1f} "
+          f"({cam_got['fx_err_pct']:+.2f}%)   "
+          f"fy {cam_got['fy']:.1f} vs {cam_got['fy_true']:.1f} "
+          f"({cam_got['fy_err_pct']:+.2f}%)")
+if decomp:
+    print(f"  residual  radial {decomp['radial_rms_m']:.2f} m rms "
+          f"(mean {decomp['radial_mean_m']:+.2f})   "
+          f"tangential {decomp['tangential_rms_m']:.2f}   "
+          f"vertical {decomp['vertical_rms_m']:.2f} (mean {decomp['vertical_mean_m']:+.2f})")
 if missing:
     print(f"  not registered: {len(missing)} -> {missing[:6]}")

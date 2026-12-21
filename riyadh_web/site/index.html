@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Projects</title>
-<meta name="description" content="Interactive projects: a 3D Riyadh explorer with flight, street-level walking and falcon time trials; a WebGPU streamed city; a synthetic-cell molecular explorer; a bioelectricity simulator; a rigged superhero built from an open human rig; and a world trade globe.">
+<meta name="description" content="Interactive projects: a 3D Riyadh explorer with flight, street-level walking and falcon time trials; a WebGPU streamed city; a synthetic-cell molecular explorer; a bioelectricity simulator; a rigged superhero built from an open human rig; a Gaussian splat renderer; and a world trade globe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -145,6 +145,17 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       </div>
     </a>
 
+    <a class="feat" href="splat/">
+      <img class="shot" src="gallery/cards/splat.jpg" alt="A district of Riyadh rendered as soft overlapping Gaussian blobs" width="800" height="500" loading="lazy">
+      <div class="body">
+        <div class="top"><h3>Gaussian splat viewer</h3><span class="go">Open &rarr;</span></div>
+        <p class="small">A 3D Gaussian splatting renderer written from the EWA formulation up: each splat&rsquo;s 3D covariance
+        projected through the perspective Jacobian, eigen-decomposed into a screen-space ellipse, depth-sorted every frame
+        by a worker. 190,146 Gaussians of the Olaya district. Loads any <code>.splat</code> or 3DGS <code>.ply</code> you drop on it.</p>
+        <div class="tags"><span class="tag">EWA projection</span><span class="tag">190k Gaussians</span><span class="tag">Drop your own</span></div>
+      </div>
+    </a>
+
     <a class="feat" href="synthetic-cell/">
       <img class="shot" src="gallery/cards/synthetic-cell.jpg" alt="Three-dimensional rendering of a synthetic cell interior with ribosomes and RNA" width="800" height="500" loading="lazy">
       <div class="body">
@@ -208,6 +219,10 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     <a class="row" href="humanoit/">
       <span class="nm">Humanoit editor</span><span class="kind">Third-party</span>
       <span class="ds">A built copy of the open-source Humanoit character editor (MIT), with a verified account of which parts work from a public URL and which are locked to localhost by design. The UI runs; characters need Epic-licensed data and cannot be served here.</span>
+    </a>
+    <a class="row" href="aertak/">
+      <span class="nm">Riyadh alignment benchmark</span><span class="kind">Measurement</span>
+      <span class="ds">How accurately a photogrammetry solver recovers camera positions, scored against ground truth: a synthetic aerial survey of the rendered city with known camera matrices, solved by Aertak Reality Studio and compared by Umeyama alignment. Includes what does and does not run on a CPU-only Linux box.</span>
     </a>
     <a class="row" href="gallery/renders/contact_sheet.jpg">
       <span class="nm">Blender renders</span><span class="kind">Images</span>

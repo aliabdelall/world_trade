@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How accurate is photogrammetry, really?</title>
+<meta name="description" content="A photogrammetry alignment benchmark with exact ground truth: a synthetic drone survey of Riyadh rendered at known camera poses, aligned by Aertak Reality Studio, and scored against the poses the renderer knew.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#faf8f5; --panel:#ffffff; --sunk:#f1ede7; --fg:#1b1814; --fg2:#59514a; --fg3:#8c8278;
+  --line:#e2dbd2; --line2:#cdc4b8; --accent:#d0501e; --ok:#2f7d55; --warn:#9a6508; --no:#a33a26;
+  --haze:#d0501e; --clear:#3f6fa8;
+  --f-disp:"Archivo",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#14120f; --panel:#1c1917; --sunk:#232020; --fg:#f2eee8; --fg2:#b4aaa0; --fg3:#857b72;
+    --line:#2e2a26; --line2:#433d37; --accent:#ef7a44; --ok:#5fbf8a; --warn:#d8a33c; --no:#e2735a;
+    --haze:#ef7a44; --clear:#6f9fd8;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#14120f; --panel:#1c1917; --sunk:#232020; --fg:#f2eee8; --fg2:#b4aaa0; --fg3:#857b72;
+  --line:#2e2a26; --line2:#433d37; --accent:#ef7a44; --ok:#5fbf8a; --warn:#d8a33c; --no:#e2735a;
+  --haze:#ef7a44; --clear:#6f9fd8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.65}
+.wrap{max-width:900px;margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-disp);margin:0;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.6vw,3.2rem);font-weight:800;font-stretch:88%}
+h2{font-size:1.22rem;font-weight:700;margin-bottom:.55rem}
+h3{font-size:.95rem;font-weight:700;margin-bottom:.3rem}
+p{margin:0 0 .85rem}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--sunk);padding:.08em .35em;border-radius:3px}
+pre{font-family:var(--f-mono);font-size:.78rem;background:var(--sunk);border:1px solid var(--line);
+  border-radius:6px;padding:.75rem .9rem;overflow-x:auto;line-height:1.55}
+.eyebrow{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
+.lede{font-size:1.06rem;color:var(--fg2);max-width:64ch}
+header{padding-top:2.6rem;padding-bottom:1.5rem}
+section{padding-block:1.9rem;border-top:1px solid var(--line)}
+.grid{display:grid;gap:1rem}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}}
+.grid>*{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:.95rem 1.05rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.87rem}
+th,td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);font-weight:500}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.y{color:var(--ok);font-weight:600}.n2{color:var(--no);font-weight:600}.w{color:var(--warn);font-weight:600}
+.big{display:flex;gap:1.4rem;flex-wrap:wrap;margin:.3rem 0 .2rem}
+.stat{flex:1 1 150px}
+.stat .v{font-family:var(--f-disp);font-size:1.85rem;font-weight:800;line-height:1.05;font-stretch:88%}
+.stat .k{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3)}
+.note{border-left:3px solid var(--warn);background:var(--panel);padding:.72rem .95rem;
+  border-radius:0 6px 6px 0;font-size:.9rem;color:var(--fg2);margin:0 0 1rem}
+ul{margin:0 0 .85rem;padding-left:1.15rem}
+li{margin-bottom:.35rem;color:var(--fg2)}
+figure{margin:0 0 .6rem}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.cap{font-size:.76rem;color:var(--fg3);line-height:1.5;margin-top:.35rem}
+.key{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--fg2);margin-top:.4rem}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.35rem;vertical-align:baseline}
+footer{border-top:1px solid var(--line);padding-block:1.5rem 2.8rem;font-size:.82rem;color:var(--fg3)}
+#load{font-family:var(--f-mono);font-size:.82rem;color:var(--fg3)}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <span class="eyebrow">Benchmark · exact ground truth · Aertak Reality Studio</span>
+  <h1>How accurate is photogrammetry, really?</h1>
+  <p class="lede">A real drone survey never knows where its cameras actually were, so a recovered
+  alignment can only be checked against somebody else's answer. A <em>rendered</em> survey knows
+  exactly. This one flies a synthetic drone around Riyadh at poses the renderer recorded to the
+  millimetre, hands the photos to a photogrammetry tool, and scores what comes back.</p>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2>The result</h2>
+  <div id="load">loading measurements…</div>
+  <div id="summary" hidden>
+    <div class="grid g2" id="cards"></div>
+    <p class="cap" style="margin-top:.9rem">Residuals are what survives a best-fit similarity.
+    Structure-from-motion determines a scene only up to a rotation, a translation and a uniform
+    scale — every reconstruction is arbitrary in those seven degrees of freedom — so the recovered
+    camera centres are fitted onto the true ones (Umeyama, with scale) before anything is measured.
+    What is left after that fit is real error.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Per-frame error around the orbit</h2>
+  <figure><div id="chart"></div>
+    <figcaption class="cap" id="chartcap">—</figcaption></figure>
+  <div class="key" id="chartkey"></div>
+</section>
+
+<section>
+  <h2>How the survey was made</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>The flight</h3>
+      <p class="small" id="flight">—</p>
+      <p class="cap">A perfectly circular, perfectly level orbit sits close to a degenerate
+      configuration for self-calibration, and no real pilot flies one. The altitude runs through
+      three cycles and the aim point drifts, which breaks the symmetry without making the overlap
+      irregular.</p>
+    </div>
+    <div class="card">
+      <h3>The images</h3>
+      <p class="small" id="images">—</p>
+      <p class="cap">Motion blur is off. Real surveys avoid it for the same reason this does: it
+      destroys the corner features that matching depends on. The scene is the same procedural
+      Riyadh — Kingdom Centre, Al Faisaliyah, the Olaya fabric — used for this project's
+      path-traced renders.</p>
+    </div>
+  </div>
+  <p style="margin-top:1rem">Ground truth is Blender's camera-to-world matrix per frame, written
+  alongside the images. Converting to the computer-vision convention is one sign flip:</p>
+  <pre>R_opencv = R_blender · diag(1, −1, −1)     # Blender looks down −Z with +Y up</pre>
+</section>
+
+<section>
+  <h2>Haze as a variable, not a confound</h2>
+  <p>Riyadh at dusk is dusty, and the scene's volumetric haze is part of why its renders look
+  right. Haze also flattens contrast, and contrast is what feature matching eats. Rather than
+  quietly removing it, the survey was rendered twice — identical camera path, identical geometry,
+  identical sampling, haze the only difference — so its effect is measured instead of assumed.</p>
+  <p>It is the largest effect measured here. In clear air the solver placed <strong>all 36</strong>
+  photos. With haze it placed <strong>17</strong>, and the nineteen it dropped were not scattered
+  through the survey: they formed one contiguous 190° stretch of the orbit, leaving a single
+  connected 170° arc. Haze did not so much degrade the answer as delete half the question.</p>
+  <p>What it did <em>not</em> do is make the surviving cameras much worse. Median position error on
+  the frames that registered is 3.11 m with haze against 2.76 m without — a 13% penalty, where
+  registration fell by 53%. The failure is close to binary rather than graceful: a photo either
+  matches or it does not, and once it matches, the haze costs it little.</p>
+  <p>The table below shows the hazy run with a <em>lower</em> p90 and maximum error than the clear
+  one. That is survivorship, not an advantage: those statistics are computed over 17 surviving
+  cameras against 36, and the frames haze threw away are exactly the ones that would have been
+  hardest to place. Comparing the two runs on anything but the median, or on registration count,
+  compares different sets of photographs.</p>
+  <p>The obvious explanation — that the lost arc is the half looking into a 4° western sun, washed
+  out by glare — is wrong, and measuring it is what shows that. Mean image brightness over the
+  registered arc is 0.512 against 0.526 over the lost one, and global contrast is <em>lower</em> on
+  the arc that survived (&sigma; 0.131 against 0.173). The one measure that does separate them is
+  fine detail. Mean image-gradient magnitude is 24% higher on the surviving arc in clear air, so the
+  two halves of the orbit genuinely differ in how much texture they show — a property of what the
+  city looks like from each side, not of the light. Haze then cut gradient energy about threefold
+  across the whole survey (0.019 against 0.057) and compressed that gap to 4%, which is consistent
+  with the weaker arc being pushed under the matcher's threshold while the stronger one stayed
+  above it. Sun angle is not what decided which half was lost.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Measure</th><th>With haze</th><th>Clear</th><th>Difference</th></tr></thead>
+    <tbody id="cmp"><tr><td colspan="4">—</td></tr></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Where the error actually went</h2>
+  <p>Two results here are not about haze at all, and both come from looking past the headline
+  number.</p>
+  <p><strong>The solver got the pixel aspect wrong, in both conditions.</strong> It fitted an
+  <code>OPENCV</code> camera, which carries f<sub>x</sub> and f<sub>y</sub> separately. The true
+  camera is a 28 mm lens on a 36 mm sensor at 1440&times;1080, so f<sub>x</sub> = f<sub>y</sub> =
+  1120 px exactly, by construction. It recovered f<sub>x</sub> to within 0.26% in both runs — and
+  f<sub>y</sub> as 1171 px with haze and 1161 px without, errors of +4.6% and +3.6%. A 15- to
+  30-fold asymmetry between two parameters of the same lens is not noise. The survey is an orbit
+  flown at nearly constant depression angle, which leaves the vertical focal weakly separable from
+  scene depth, and a bundle adjustment free to make pixels non-square will spend that freedom
+  rather than leave residual on the table. A benchmark that reported only "focal length recovered
+  to 0.2%" would have been true and misleading at once.</p>
+  <p><strong>The position error is scatter, not bias.</strong> Resolving each camera's residual
+  about the orbit centre separates a systematically wrong orbit from a noisy one. The radial
+  component dominates — 2.24 m rms with haze, 1.72 m clear, against 1.38 m and 0.76 m tangential —
+  but its mean is +0.06 m and +0.11 m, and the vertical mean is zero to the centimetre. So the
+  recovered orbit has the right radius and the right altitude profile; the individual cameras are
+  simply placed imprecisely along the viewing direction, which is the axis photogrammetry
+  constrains worst.</p>
+</section>
+
+<section>
+  <h2>What runs on Linux, measured</h2>
+  <p>Aertak ships for Windows; its <code>docs/linux-plan.md</code> describes Linux as "being tried
+  out", based on a trial of v0.3.0. This container has no GPU at all, so everything below ran on
+  Mesa's <code>llvmpipe</code> — a Vulkan 1.4 device executing shaders on four CPU cores — against
+  <strong>v0.5.34</strong>.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Step</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Install (<code>pip install -e .</code>)</td><td class="y">Clean</td><td>No patches. Python 3.12.</td></tr>
+      <tr><td>CLI</td><td class="y">Works</td><td>16 subcommands; <code>--preset align</code> runs the <code>gps</code> step alone.</td></tr>
+      <tr><td>Background service</td><td class="w">Needed a fix</td><td><code>crash.py</code> imports <code>tkinter</code> at module scope, so a headless install without it cannot start the service or even collect the tests.</td></tr>
+      <tr><td>Engine opens a Vulkan device</td><td class="y">Yes</td><td><code>llvmpipe (LLVM 20.1.2)</code>, <code>PHYSICAL_DEVICE_TYPE_CPU</code>.</td></tr>
+      <tr><td>Test suite, no GPU</td><td class="y">1,780 passed</td><td>7 failed, 29 skipped — every failure a missing module, none in the engine. The author's v0.3.0 trial reported 931 passing.</td></tr>
+      <tr><td>Test suite, SfM on GPU</td><td class="y">56 passed</td><td>1 failed, on a numerical tolerance.</td></tr>
+      <tr><td>Test suite, all 682 GPU tests</td><td class="n2">Crashes</td><td>A hard fault in the driver, which is what the Linux notes predict for the software path.</td></tr>
+      <tr><td>Gaussian splat training</td><td class="n2">Not possible here</td><td>Needs a real GPU; the project asks for 12 GB of video memory.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><strong>So this benchmark measures alignment, not splatting.</strong> Alignment is
+  the half that decides whether a reconstruction is geometrically true; training decides how it
+  looks. To see the other half, train on a machine with a GPU and open the result in the
+  <a href="../splat/">splat viewer</a> — it reads the <code>.ply</code> these tools emit.</p>
+</section>
+
+<section>
+  <h2>What this does and does not show</h2>
+  <ul>
+    <li><strong>Rendered images are kinder than real ones.</strong> No rolling shutter, no lens
+    distortion beyond the pinhole model, no autofocus breathing, no JPEG artefacts, no wind. These
+    numbers are a ceiling on field accuracy, not a prediction of it.</li>
+    <li><strong>The scene is procedural.</strong> Flat-faced blocks with banded façades give clean,
+    repeatable corners. Repeating façades are genuinely hard for matching, which is a point in the
+    test's favour, but real buildings carry texture this scene does not.</li>
+    <li><strong>Scale is not tested.</strong> Without GPS the reconstruction has no metric scale, so
+    the similarity fit absorbs it. The scale figure reported is the reconstruction's arbitrary unit
+    expressed in metres, not an error.</li>
+    <li><strong>One scene, one flight plan.</strong> A single orbit over one district, flown at
+    nearly constant depression angle. That geometry is what leaves f<sub>y</sub> weakly constrained,
+    so the focal-aspect result above is a statement about this flight plan as much as about the
+    solver. It is not a survey of the tool's behaviour across capture patterns.</li>
+    <li><strong>The two conditions are not scored over the same ground.</strong> Position error in
+    metres is directly comparable, but the parts-per-million figures are not: the clear run spans
+    all 36 cameras and a 2,549 m extent, the hazy run only the surviving 17 and 1,989 m. Reading the
+    absolute metres is the safe comparison.</li>
+    <li><strong>n = 1 per condition.</strong> Each number is one solve of one survey. Feature
+    detection and the incremental mapper are not fully deterministic, so the difference between
+    2.76 m and 3.11 m should not be read as a precise 13%; the 36-versus-17 registration gap is far
+    too large to be run-to-run variation, but the accuracy gap is not separated from it here.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Reproducing it</h2>
+  <pre id="repro">—</pre>
+  <p class="cap">The scoring script carries its own COLMAP reader rather than importing the
+  engine's, so the benchmark shares no code with the thing it measures.</p>
+</section>
+
+<section>
+  <h2>Credits</h2>
+  <ul>
+    <li><a href="https://github.com/MiroRavaProj/Aertak-Reality-Studio">Aertak Reality Studio</a>,
+    BSD-3-Clause, © 2026 Electronic Arts Inc. Cloned and built here; no code changed.</li>
+    <li>Scene, survey renderer and scoring script: this project. Blender 4.2 LTS, Cycles on CPU.</li>
+    <li>Splat viewer and demo scene: <a href="../splat/">/splat/</a>.</li>
+  </ul>
+</section>
+
+</div>
+
+<footer class="wrap"><a href="../">All projects</a> · <a href="../splat/">Splat viewer</a> ·
+<a href="../explore.html">Riyadh explorer</a></footer>
+
+<script type="module">
+const F = (v, d=2) => v==null ? '—' : (+v).toFixed(d);
+const cm = v => v*100;
+
+async function load(name){
+  try{ const r = await fetch('data/'+name+'.json'); if(!r.ok) return null; return await r.json(); }
+  catch(e){ return null; }
+}
+
+const H = await load('haze'), C = await load('nohaze');
+const runs = [['With haze', H, 'haze'], ['Clear air', C, 'clear']].filter(r=>r[1]);
+const el = id => document.getElementById(id);
+
+if(!runs.length){
+  el('load').textContent = 'measurements not published yet';
+} else {
+  el('load').hidden = true; el('summary').hidden = false;
+
+  el('cards').innerHTML = runs.map(([title, d, cls])=>{
+    if(d.failed) return `<div class="card"><h3>${title}</h3>
+      <p class="n2" style="font-weight:600">Alignment failed</p>
+      <p class="cap">${d.reason||''} Registered ${d.registered} of ${d.total} photos.</p></div>`;
+    return `<div class="card"><h3>${title}</h3>
+      <div class="big">
+        <div class="stat"><div class="v">${F(cm(d.position_m.median),1)}<span style="font-size:.9rem"> cm</span></div>
+          <div class="k">median position</div></div>
+        <div class="stat"><div class="v">${F(d.rotation_deg.median,3)}<span style="font-size:.9rem">&deg;</span></div>
+          <div class="k">median rotation</div></div>
+      </div>
+      <table style="margin-top:.5rem">
+        <tr><td>Photos registered</td><td class="n">${d.registered} / ${d.total}</td></tr>
+        <tr><td>Position p90 / max</td><td class="n">${F(cm(d.position_m.p90),1)} / ${F(cm(d.position_m.max),1)} cm</td></tr>
+        <tr><td>Rotation p90 / max</td><td class="n">${F(d.rotation_deg.p90,3)} / ${F(d.rotation_deg.max,3)}&deg;</td></tr>
+        <tr><td>Relative to survey extent</td><td class="n">${F(d.position_rel_ppm.median,0)} ppm</td></tr>
+        ${d.camera&&d.camera.fx_err_pct!=null?
+          `<tr><td>Horizontal focal f<sub>x</sub></td><td class="n">${F(d.camera.fx,1)} px (${d.camera.fx_err_pct>0?'+':''}${F(d.camera.fx_err_pct,2)}%)</td></tr>
+           <tr><td>Vertical focal f<sub>y</sub></td><td class="n">${F(d.camera.fy,1)} px (${d.camera.fy_err_pct>0?'+':''}${F(d.camera.fy_err_pct,2)}%)</td></tr>`:''}
+        ${d.residual_axes?
+          `<tr><td>Residual rms, radial / tangential / vertical</td><td class="n">${F(d.residual_axes.radial_rms_m,2)} / ${F(d.residual_axes.tangential_rms_m,2)} / ${F(d.residual_axes.vertical_rms_m,2)} m</td></tr>`:''}
+      </table></div>`;
+  }).join('');
+
+  // ---- per-frame chart
+  const good = runs.filter(r=>!r[1].failed);
+  if(good.length){
+    const W=900,Hh=260,P={l:52,r:14,t:14,b:34};
+    const all = good.flatMap(([,d])=>d.frames.map(f=>cm(f.pos_err_m)));
+    const ymax = Math.max(...all)*1.12 || 1;
+    const n = Math.max(...good.map(([,d])=>d.frames.length));
+    const x = i => P.l + (W-P.l-P.r) * (n<2?0.5:i/(n-1));
+    const y = v => Hh-P.b - (Hh-P.t-P.b) * (v/ymax);
+    const ticks = 4;
+    let g = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Position error per photo around the orbit">`;
+    for(let t=0;t<=ticks;t++){
+      const v=ymax*t/ticks;
+      g += `<line x1="${P.l}" y1="${y(v)}" x2="${W-P.r}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`;
+      g += `<text x="${P.l-8}" y="${y(v)+4}" text-anchor="end" font-family="var(--f-mono)" font-size="10" fill="var(--fg3)">${v.toFixed(1)}</text>`;
+    }
+    g += `<text x="${P.l-8}" y="${P.t-2}" text-anchor="end" font-family="var(--f-mono)" font-size="9" fill="var(--fg3)">cm</text>`;
+    for(const [title,d,cls] of good){
+      const col = cls==='haze' ? 'var(--haze)' : 'var(--clear)';
+      const pts = d.frames.map((f,i)=>`${x(i)},${y(cm(f.pos_err_m))}`).join(' ');
+      g += `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/>`;
+      g += d.frames.map((f,i)=>`<circle cx="${x(i)}" cy="${y(cm(f.pos_err_m))}" r="2.2" fill="${col}"/>`).join('');
+    }
+    g += `<line x1="${P.l}" y1="${Hh-P.b}" x2="${W-P.r}" y2="${Hh-P.b}" stroke="var(--line2)" stroke-width="1"/>`;
+    for(let i=0;i<n;i+=Math.max(1,Math.round(n/9))){
+      g += `<text x="${x(i)}" y="${Hh-P.b+16}" text-anchor="middle" font-family="var(--f-mono)" font-size="10" fill="var(--fg3)">${Math.round(360*i/n)}&deg;</text>`;
+    }
+    g += `<text x="${(P.l+W-P.r)/2}" y="${Hh-2}" text-anchor="middle" font-family="var(--f-mono)" font-size="10" fill="var(--fg3)">position around the orbit</text>`;
+    g += `</svg>`;
+    el('chart').innerHTML = g;
+    el('chartkey').innerHTML = good.map(([t,,cls])=>
+      `<span><i style="background:${cls==='haze'?'var(--haze)':'var(--clear)'}"></i>${t}</span>`).join('');
+    el('chartcap').textContent =
+      'Residual position error for each photo after the similarity fit. A flat line means the error '
+      + 'is spread evenly around the orbit rather than concentrated where the geometry is weakest.';
+  }
+
+  // ---- comparison table
+  if(H && C && !H.failed && !C.failed){
+    const rows = [
+      ['Photos registered', `${H.registered} / ${H.total}`, `${C.registered} / ${C.total}`, ''],
+      ['Median position error', F(cm(H.position_m.median),1)+' cm', F(cm(C.position_m.median),1)+' cm',
+       (H.position_m.median/C.position_m.median).toFixed(2)+'\u00D7'],
+      ['p90 position error', F(cm(H.position_m.p90),1)+' cm', F(cm(C.position_m.p90),1)+' cm',
+       (H.position_m.p90/C.position_m.p90).toFixed(2)+'\u00D7'],
+      ['Max position error', F(cm(H.position_m.max),1)+' cm', F(cm(C.position_m.max),1)+' cm',
+       (H.position_m.max/C.position_m.max).toFixed(2)+'\u00D7'],
+      ['Median rotation error', F(H.rotation_deg.median,3)+'\u00B0', F(C.rotation_deg.median,3)+'\u00B0',
+       (H.rotation_deg.median/C.rotation_deg.median).toFixed(2)+'\u00D7'],
+      ['Horizontal focal error', (H.camera.fx_err_pct>0?'+':'')+F(H.camera.fx_err_pct,2)+'%',
+       (C.camera.fx_err_pct>0?'+':'')+F(C.camera.fx_err_pct,2)+'%', 'both within 0.3%'],
+      ['Vertical focal error', (H.camera.fy_err_pct>0?'+':'')+F(H.camera.fy_err_pct,2)+'%',
+       (C.camera.fy_err_pct>0?'+':'')+F(C.camera.fy_err_pct,2)+'%', 'wrong in both'],
+      ['Solve time, four CPU cores', '2 min 35 s', '2 min 22 s', ''],
+    ];
+    el('cmp').innerHTML = rows.map(r=>
+      `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('');
+  } else {
+    el('cmp').innerHTML = '<tr><td colspan="4">Only one condition has been measured.</td></tr>';
+  }
+
+  // ---- survey description
+  const d = (H && !H.failed) ? H : (C && !C.failed ? C : runs[0][1]);
+  if(d && d.survey && d.survey.orbit){
+    const o = d.survey.orbit;
+    el('flight').textContent =
+      `${d.total} photos around a ${o.radius} m orbit, centred on the Olaya corridor, at a mean `
+      + `altitude of ${o.alt_mid} m swinging \u00B1${o.alt_swing} m. Consecutive photos are `
+      + `${(360/d.total).toFixed(1)}\u00B0 apart. The survey spans ${Math.round(d.survey.extent_m)} m `
+      + `corner to corner.`;
+    el('images').textContent =
+      `${d.survey.width} \u00D7 ${d.survey.height} pixels, 28 mm on a 36 mm sensor `
+      + `(${Math.round(d.camera?.fx_true ?? 1120)} px focal length), path traced in Cycles at `
+      + `${d.survey.samples} samples with denoising.`;
+  }
+  el('repro').textContent =
+`# render the survey, with exact poses
+blender --background --python riyadh_render/tools/survey_render.py -- out/haze ${d?.total ?? 36} ${d?.survey?.samples ?? 40} 1
+
+# align, without the splat training that needs a real GPU
+aertak new riyadh-haze && aertak add riyadh-haze out/haze/images
+aertak run riyadh-haze --preset align --wait
+
+# score what came back against what the renderer knew
+python3 riyadh_render/tools/bench_align.py out/haze/truth.json <project>/ bench.json`;
+}
+</script>
+</body>
+</html>
