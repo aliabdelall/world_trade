@@ -194,9 +194,14 @@ for k, b in mids.items(): obj_from_bm(f"midrise{k}", b, MID[k])
 # ------------------------------------------------- light, sky, haze
 SUN_EL, SUN_AZ = 4.0, 252.0  # low western sun -> warm rim light, long shadows
 w = bpy.data.worlds.new("sky"); sc.world = w; w.use_nodes = True
-sky = w.node_tree.nodes.new("ShaderNodeTexSky"); sky.sky_type = "MULTIPLE_SCATTERING"
+sky = w.node_tree.nodes.new("ShaderNodeTexSky")
+# Blender 4.5 renamed Nishita's multiple-scattering sky; keep both so the scene builds on 4.2 LTS too.
+_sky_types = sky.bl_rna.properties["sky_type"].enum_items.keys()
+sky.sky_type = "MULTIPLE_SCATTERING" if "MULTIPLE_SCATTERING" in _sky_types else "NISHITA"
 sky.sun_elevation = math.radians(SUN_EL); sky.sun_rotation = math.radians(SUN_AZ)
-sky.aerosol_density = 3.5; sky.sun_disc = True; sky.altitude = 600
+# 4.5 renamed Nishita's dust_density to aerosol_density; set whichever this build has.
+setattr(sky, "aerosol_density" if hasattr(sky, "aerosol_density") else "dust_density", 3.5)
+sky.sun_disc = True; sky.altitude = 600
 bg = w.node_tree.nodes["Background"]; bg.inputs["Strength"].default_value = 0.35
 w.node_tree.links.new(sky.outputs[0], bg.inputs[0])
 sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 5.0; sun.color = (1.0, 0.70, 0.45); sun.angle = math.radians(0.6)

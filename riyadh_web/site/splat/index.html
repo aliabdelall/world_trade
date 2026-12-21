@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Splat viewer</title>
+<meta name="description" content="A Gaussian splat viewer in the browser: open a .ply or .splat file from a photogrammetry run and fly through it. Includes a splat scene of the Olaya district.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#0c0e13; --panel:rgba(18,21,28,.92); --line:#2b313d; --line2:#3d4552;
+  --fg:#eef1f6; --fg2:#a7afbe; --fg3:#6f7889; --accent:#e8873f;
+  --f-disp:"Archivo",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#stage{position:fixed;inset:0}
+
+.panel{position:fixed;top:max(12px,env(safe-area-inset-top,0px));
+  left:max(12px,env(safe-area-inset-left,0px));width:min(310px,calc(100vw - 24px));
+  background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  backdrop-filter:blur(10px);padding:.85rem .95rem;max-height:calc(100vh - 24px);overflow:auto}
+h1{font-family:var(--f-disp);font-size:1.25rem;font-weight:800;margin:0 0 .15rem;letter-spacing:-.01em}
+.sub{font-size:.78rem;color:var(--fg2);margin:0 0 .75rem;line-height:1.45}
+.row{display:flex;align-items:center;gap:.5rem;margin:.45rem 0}
+label{font-size:.76rem;color:var(--fg2);flex:0 0 74px}
+input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+.val{font-family:var(--f-mono);font-size:.72rem;color:var(--fg3);flex:0 0 42px;text-align:right}
+button{font-family:var(--f-body);font-size:.78rem;padding:.4rem .7rem;border-radius:5px;
+  border:1px solid var(--line2);background:#1b1f28;color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#17120d}
+.btns{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
+.stats{font-family:var(--f-mono);font-size:.7rem;color:var(--fg3);line-height:1.6;
+  border-top:1px solid var(--line);margin-top:.75rem;padding-top:.6rem}
+.stats b{color:var(--fg2);font-weight:500}
+.drop{border:1px dashed var(--line2);border-radius:6px;padding:.55rem;text-align:center;
+  font-size:.74rem;color:var(--fg3);margin-top:.6rem;cursor:pointer}
+.drop:hover,.drop.hot{border-color:var(--accent);color:var(--accent)}
+.note{font-size:.72rem;color:var(--fg3);line-height:1.5;margin-top:.6rem;
+  border-left:2px solid var(--line2);padding-left:.55rem}
+a{color:var(--accent)}
+#msg{position:fixed;inset:0;display:grid;place-items:center;font-family:var(--f-mono);
+  font-size:.82rem;color:var(--fg2);pointer-events:none;text-align:center;padding:1rem}
+.hint{position:fixed;bottom:max(12px,env(safe-area-inset-bottom,0px));left:50%;
+  transform:translateX(-50%);font-family:var(--f-mono);font-size:.68rem;color:var(--fg3);
+  pointer-events:none;white-space:nowrap}
+@media(max-width:560px){.panel{width:calc(100vw - 24px)}.hint{display:none}}
+</style>
+</head>
+<body>
+
+<div id="stage"><canvas id="cv"></canvas></div>
+<div id="msg">loading splat scene…</div>
+<div class="hint">drag to orbit · scroll to zoom · right-drag or two fingers to pan</div>
+
+<div class="panel">
+  <h1>Splat viewer</h1>
+  <p class="sub">A 3D Gaussian splat renderer. Open a <code>.ply</code> or <code>.splat</code> from a
+  photogrammetry run — <a href="../aertak/">Aertak</a>, Nerfstudio, Postshot, Brush — and fly through it.
+  Everything stays on your device; nothing is uploaded.</p>
+
+  <div class="row"><label for="sAlpha">Opacity</label>
+    <input type="range" id="sAlpha" min="0.2" max="2" step="0.05" value="1"><span class="val" id="vAlpha">1.00</span></div>
+  <div class="row"><label for="sSize">Splat size</label>
+    <input type="range" id="sSize" min="0.4" max="2.5" step="0.05" value="1"><span class="val" id="vSize">1.00</span></div>
+  <div class="row"><label for="sFov">Field of view</label>
+    <input type="range" id="sFov" min="25" max="95" step="1" value="55"><span class="val" id="vFov">55&deg;</span></div>
+
+  <div class="btns">
+    <button id="bSpin" aria-pressed="true">Orbit</button>
+    <button id="bReset">Reset view</button>
+    <button id="bDemo">Reload demo</button>
+  </div>
+
+  <div class="drop" id="drop">Drop a .ply or .splat here, or click to choose
+    <input type="file" id="file" accept=".ply,.splat" hidden></div>
+
+  <div class="stats" id="stats">—</div>
+
+  <p class="note">The demo scene is <b>generated from building footprints</b>, not trained from
+  photographs: no GPU here can train one. It is a real, standards-compliant splat file, so it
+  exercises the renderer honestly — but a trained splat of the same district would carry
+  photographic detail this one cannot.</p>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+            "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {SplatMesh, parseSplat, parsePly} from './splat.js';
+
+const cv = document.getElementById('cv');
+const msg = document.getElementById('msg');
+const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:false, alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+renderer.setClearColor(0x0c0e13, 1);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 20000);
+camera.position.set(430, 290, 430);
+
+const controls = new OrbitControls(camera, cv);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.target.set(0, 40, 0);
+controls.maxDistance = 6000;
+
+let splat = null, spin = true, sizeScale = 1;
+const HOME = {pos: camera.position.clone(), tgt: controls.target.clone()};
+
+function fit(data){
+  // Frame whatever was loaded: median-centred, sized by a robust radius so a few far outliers
+  // (common in trained splats) do not push the camera to the next county.
+  const n = data.n, step = Math.max(1, Math.floor(n / 20000));
+  const xs=[],ys=[],zs=[];
+  for(let i=0;i<n;i+=step){xs.push(data.pos[i*3]);ys.push(data.pos[i*3+1]);zs.push(data.pos[i*3+2]);}
+  const med = a => {a.sort((p,q)=>p-q); return a[Math.floor(a.length/2)];};
+  const cx=med(xs.slice()),cy=med(ys.slice()),cz=med(zs.slice());
+  const rs=[];
+  for(let i=0;i<n;i+=step) rs.push(Math.hypot(data.pos[i*3]-cx,data.pos[i*3+1]-cy,data.pos[i*3+2]-cz));
+  rs.sort((p,q)=>p-q);
+  const r = Math.max(rs[Math.floor(rs.length*0.92)] || 1, 1);
+  controls.target.set(cx, cy, cz);
+  camera.position.set(cx + r*0.95, cy + r*0.62, cz + r*0.95);
+  camera.far = Math.max(r*40, 2000); camera.updateProjectionMatrix();
+  controls.maxDistance = r*12;
+  HOME.pos.copy(camera.position); HOME.tgt.copy(controls.target);
+}
+
+function install(data, label){
+  if (splat){ scene.remove(splat); splat.dispose(); }
+  splat = new SplatMesh(data, renderer);
+  scene.add(splat);
+  fit(data);
+  splat.update(camera, cv.clientWidth, cv.clientHeight, true);
+  document.getElementById('stats').innerHTML =
+    `<b>source</b> ${label}<br><b>gaussians</b> ${data.n.toLocaleString()}<br>` +
+    `<b>fps</b> <span id="fps">—</span> &nbsp; <b>sorts</b> <span id="nsort">0</span>`;
+  msg.style.display = 'none';
+  applySize();
+}
+
+let alphaScale = 1;
+function applySize(){
+  if(!splat) return;
+  splat.setAlphaScale(alphaScale);
+  splat.setSizeScale(sizeScale);
+}
+
+document.getElementById('sAlpha').addEventListener('input', e=>{
+  alphaScale = +e.target.value;
+  document.getElementById('vAlpha').textContent = alphaScale.toFixed(2);
+  applySize();
+});
+document.getElementById('sSize').addEventListener('input', e=>{
+  sizeScale = +e.target.value;
+  document.getElementById('vSize').textContent = sizeScale.toFixed(2);
+  if(splat) splat.setSizeScale(sizeScale);
+});
+document.getElementById('sFov').addEventListener('input', e=>{
+  camera.fov = +e.target.value; camera.updateProjectionMatrix();
+  document.getElementById('vFov').textContent = e.target.value + '\u00B0';
+});
+const bSpin = document.getElementById('bSpin');
+bSpin.addEventListener('click', ()=>{spin=!spin; bSpin.setAttribute('aria-pressed', spin?'true':'false');});
+document.getElementById('bReset').addEventListener('click', ()=>{
+  camera.position.copy(HOME.pos); controls.target.copy(HOME.tgt);
+});
+document.getElementById('bDemo').addEventListener('click', ()=>loadURL('data/olaya.splat','olaya.splat (demo)'));
+
+async function loadURL(url, label){
+  msg.style.display='grid'; msg.textContent = 'loading ' + label + '…';
+  try{
+    const r = await fetch(url);
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const buf = await r.arrayBuffer();
+    install(url.endsWith('.ply') ? parsePly(buf) : parseSplat(buf), label);
+  }catch(err){ msg.textContent = 'could not load: ' + err.message; }
+}
+
+function loadFile(f){
+  msg.style.display='grid'; msg.textContent = 'reading ' + f.name + '…';
+  const rd = new FileReader();
+  rd.onload = () => {
+    try{
+      const buf = rd.result;
+      install(/\.ply$/i.test(f.name) ? parsePly(buf) : parseSplat(buf), f.name);
+    }catch(err){ msg.textContent = f.name + ': ' + err.message; }
+  };
+  rd.onerror = () => { msg.textContent = 'could not read ' + f.name; };
+  rd.readAsArrayBuffer(f);
+}
+
+const drop = document.getElementById('drop'), fileIn = document.getElementById('file');
+drop.addEventListener('click', ()=>fileIn.click());
+fileIn.addEventListener('change', e=>{ if(e.target.files[0]) loadFile(e.target.files[0]); });
+for(const ev of ['dragenter','dragover']) addEventListener(ev, e=>{e.preventDefault(); drop.classList.add('hot');});
+for(const ev of ['dragleave','drop']) addEventListener(ev, e=>{e.preventDefault(); drop.classList.remove('hot');});
+addEventListener('drop', e=>{ const f=e.dataTransfer?.files?.[0]; if(f) loadFile(f); });
+
+function resize(){
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if(!w||!h) return;
+  renderer.setSize(w,h,false);
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+let last = performance.now(), frames = 0, fpsAcc = 0;
+function tick(){
+  requestAnimationFrame(tick);
+  const now = performance.now(), dt = (now-last)/1000; last = now;
+  if(spin){
+    const t = controls.target;
+    const v = camera.position.clone().sub(t);
+    const a = dt*0.09;
+    const nx = v.x*Math.cos(a) - v.z*Math.sin(a), nz = v.x*Math.sin(a) + v.z*Math.cos(a);
+    camera.position.set(t.x+nx, camera.position.y, t.z+nz);
+  }
+  controls.update();
+  if(splat) splat.update(camera, cv.clientWidth, cv.clientHeight);
+  renderer.render(scene, camera);
+  frames++; fpsAcc += dt;
+  if(fpsAcc > 0.5){
+    const el = document.getElementById('fps');
+    if(el) el.textContent = (frames/fpsAcc).toFixed(0);
+    const ns = document.getElementById('nsort');
+    if(ns && splat) ns.textContent = splat.sorts || 0;
+    frames = 0; fpsAcc = 0;
+  }
+}
+resize(); tick();
+loadURL('data/olaya.splat', 'olaya.splat (demo)');
+window.__splat = () => splat;
+</script>
+</body>
+</html>
