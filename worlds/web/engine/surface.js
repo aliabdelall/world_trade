@@ -33,7 +33,7 @@ export function sections(gltf, park = {}) {     // {name: [{geometry, material}]
 // a rig in Blender axes under one three group. glow: {glow1: colour}
 export function rig(sec, glow, opt) {
   const group = new THREE.Group(), base = new THREE.Group(); base.rotation.x = -Math.PI/2; group.add(base); const node = {}, inst = {}, lit = {};
-  const prep = m => { if (!m.name.startsWith('glow')) return finish(m, opt); const k = m.name.split('.')[0]; if (!m.userData.g) { m.userData.g = 1; m.emissive.set(glow[k] || 0xffffff); m.map = m.normalMap = m.roughnessMap = m.metalnessMap = null; m.color.set(0x111111); m.metalness = 0; m.roughness = .4; (lit[k] ||= []).push(m); } return m; };
+  const prep = m => { if (!m.name.startsWith('glow')) return finish(m, opt); const k = m.name.slice(0, 5); if (!m.userData.g) { m.userData.g = 1; m.emissive.set(glow[k] || 0xffffff); m.map = m.normalMap = m.roughnessMap = m.metalnessMap = null; m.color.set(0x111111); m.metalness = 0; m.roughness = .4; (lit[k] ||= []).push(m); } return m; };
   return { group, base, node, inst, lit, light(k, v) { for (const m of lit[k] || []) m.emissiveIntensity = v; },
     solid(n, name = n, mirror = false) { const g = node[name] = new THREE.Group(); for (const q of sec[n]) { const m = new THREE.Mesh(q.geometry, prep(q.material)); m.castShadow = m.receiveShadow = true; g.add(m); } if (mirror) g.scale.y = -1; base.add(g); return g; },
     many(n, c, name = n) { const g = node[name] = new THREE.Group(); inst[name] = sec[n].map(q => { const m = new THREE.InstancedMesh(q.geometry, prep(q.material), c); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; g.add(m); return m; }); base.add(g); return g; },

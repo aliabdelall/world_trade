@@ -2,7 +2,7 @@ page('halcyon', 'bike', '#e0a83a', '#06080b', 'It has to arrive before anyone fi
   [('nose', 'Nose', 'l', 'All nose, no brakes.', 'A black glass spear with a light at the tip. The screen sits on a bare lattice, because anything thicker would be in the way.'),
    ('cell', 'Power cell', 'r', 'Eight drums, still glowing.', 'The cell sits in the open, right under the knees. If it goes dark, the bike is a sledge.'),
    ('rider', 'Courier', 'l', 'The number is all they give you.', 'White shell over a black suit, a pack across the back, and a visor that shows nobody anything.'),
-   ('ring', 'Hover rings', 'r', 'A hand’s width off the floor.', 'Two rings push down hard enough to dry the concrete. That is why the hall is painted with warnings.'),
+   ('ring', 'Hover rings', 'r', 'One foot off the floor.', 'Two rings push the air down and the bike up. That is why the floor is painted with warnings.'),
    ('apart', 'Teardown', 't', 'Light enough to lose.', 'Shell, screen, frame, cell, rings, thrusters and the person holding on.'),
    ('run', 'The run', 'l low', 'They noticed.', 'Two lights came on at the far end of the hall, and neither of them was slowing down.')],
   'Eleven minutes left.', NOTE.format('bike'), 'Live 3D view of a white and gold hover bike and its rider in a dark wet hall', 'Opening the hall')
