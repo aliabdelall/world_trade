@@ -1,0 +1,134 @@
+{
+ "what": "contract between model and page",
+ "model": {
+  "file": "gulper.glb",
+  "root": "GULPER",
+  "sections": {
+   "face": {
+    "collection": "10_face",
+    "triangles": 400000,
+    "atlas_px": 2048
+   },
+   "collar": {
+    "collection": "20_collar",
+    "triangles": 400000,
+    "atlas_px": 2048
+   },
+   "hull": {
+    "collection": "30_hull",
+    "triangles": 400000,
+    "atlas_px": 2048
+   },
+   "frame": {
+    "collection": "40_frame",
+    "triangles": 400000,
+    "atlas_px": 2048
+   },
+   "systems": {
+    "collection": "50_systems",
+    "triangles": 400000,
+    "atlas_px": 2048
+   },
+   "petal": {
+    "collection": "60_petal",
+    "triangles": 400000,
+    "atlas_px": 2048
+   },
+   "link": {
+    "collection": "61_link",
+    "triangles": 400000,
+    "atlas_px": 1024
+   },
+   "joint": {
+    "collection": "62_joint",
+    "triangles": 400000,
+    "atlas_px": 1024
+   },
+   "lamp": {
+    "collection": "63_lamp",
+    "triangles": 400000,
+    "atlas_px": 1024
+   },
+   "nozzle": {
+    "collection": "64_nozzle",
+    "triangles": 400000,
+    "atlas_px": 1024
+   },
+   "prop": {
+    "collection": "65_prop",
+    "triangles": 400000,
+    "atlas_px": 1024
+   },
+   "claw": {
+    "collection": "66_claw",
+    "triangles": 400000,
+    "atlas_px": 512
+   },
+   "blade": {
+    "collection": "67_blade",
+    "triangles": 400000,
+    "atlas_px": 256
+   }
+  },
+  "split_bake": {
+   "face_eye": {
+    "section": "face",
+    "objects": [
+     "eye_",
+     "seg_",
+     "gap_",
+     "gapc_"
+    ],
+    "atlas_px": 2048
+   }
+  },
+  "emissive": {
+   "glow_led": {
+    "materials": [
+     "led"
+    ],
+    "color": [
+     0.8,
+     0.9,
+     1
+    ]
+   },
+   "glow_cob": {
+    "materials": [
+     "cob"
+    ],
+    "color": [
+     1,
+     0.95,
+     0.85
+    ]
+   },
+   "glow_amber": {
+    "materials": [
+     "amber"
+    ],
+    "color": [
+     1,
+     0.3,
+     0.02
+    ]
+   }
+  },
+  "loose_max": 0.0015,
+  "cull": "section",
+  "ao_distance": 0.3,
+  "normals": true
+ },
+ "page": {
+  "sections": [
+   "hero",
+   "lure",
+   "jaws",
+   "eye",
+   "cage",
+   "drive",
+   "apart",
+   "wreck"
+  ]
+ }
+}

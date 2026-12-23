@@ -1,0 +1,37 @@
+{
+ "model": {
+  "file": "wreck.glb",
+  "root": "WRECK",
+  "sections": {
+   "shell": {
+    "collection": "w10_shell",
+    "triangles": 230000,
+    "atlas_px": 2048
+   },
+   "bones": {
+    "collection": "w20_bones",
+    "triangles": 230000,
+    "atlas_px": 1024
+   },
+   "rock0": {
+    "collection": "r00_rock",
+    "triangles": 230000,
+    "atlas_px": 512
+   },
+   "rock1": {
+    "collection": "r10_rock",
+    "triangles": 230000,
+    "atlas_px": 512
+   },
+   "rock2": {
+    "collection": "r20_rock",
+    "triangles": 230000,
+    "atlas_px": 512
+   }
+  },
+  "loose_max": 0.0015,
+  "cull": "none",
+  "ao_distance": 1.2,
+  "normals": true
+ }
+}

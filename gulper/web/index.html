@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gulper</title><meta name="description" content="A fictional deep-sea salvage machine, modelled and baked in Blender and lit live in three.js. Scroll to travel through it.">
+<meta name="theme-color" content="#020508"><meta property="og:title" content="Gulper"><meta property="og:image" content="poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23020508'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e2a21a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23bfe8f5'/%3E%3C/svg%3E">
+<link rel="preload" href="./fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/style.css"></head>
+<body class="loading">
+<canvas id="c" aria-label="Live 3D view of the Gulper, a yellow and black deep-sea machine"></canvas>
+<div id="poster" aria-hidden="true"></div><div class="bars" aria-hidden="true"></div>
+<header><a class="brand" href="#top">Gulper</a><nav aria-label="Sections"><a href="#lure">Lure</a><a href="#jaws">Jaws</a><a href="#eye">Eye</a><a href="#cage">Cage</a><a href="#drive">Drive</a><a href="#apart">Teardown</a><a href="#wreck">Wreck</a></nav></header>
+<div id="load" role="status"><i></i><span>Descending</span></div>
+<div id="labels" aria-hidden="true"></div>
+<main id="top">
+<section data-t="0" id="hero"><div class="copy l"><h1>Meet the Gulper.</h1><p>Built to work where sunlight never has.</p><button id="film" type="button">Watch the film</button></div></section>
+<section data-t="1" id="lure"><div class="copy l low"><h2>It brings its own daylight.</h2><p>One lamp on five powered joints. It can look over the machine’s shoulder, round a corner, or straight back at you.</p></div></section>
+<section data-t="2" id="jaws"><div class="copy r"><h2>Twelve plates that close like a fist.</h2><p>Each jaw rides its own ram. They fold over the instruments for the fall, then open when there is something to see.</p></div></section>
+<section data-t="3" id="eye"><div class="copy l"><h2>An eye for almost nothing.</h2><p>Three coated elements behind a nine-leaf iris. Down here it stays wide open.</p></div></section>
+<section data-t="4" id="cage"><div class="copy r"><h2>The cage takes the knocks.</h2><p>Four ring frames and eight longerons carry every load, so the pressure hull inside never touches the seabed.</p></div></section>
+<section data-t="5" id="drive"><div class="copy l"><h2>Seven blades, three times over.</h2><p>Two ducts to steer and one to push. The guards keep out what the wreck lets go of.</p></div></section>
+<section data-t="6" id="apart"><div class="copy t"><h2>Nothing hidden.</h2><p>893 parts, pulled apart along one axis.</p><button id="parts" type="button" aria-pressed="false">Colour every part</button></div></section>
+<section data-t="7" id="wreck"><div class="copy l low"><h2>Something sank here first.</h2></div></section>
+<section data-t="8" id="end"><div class="copy e"><h2>Six thousand metres down, still yellow.</h2>
+<dl id="spec"></dl><p class="note">The Gulper is fictional. The model is not: it was built part by part in Blender, baked to textures, and everything you just scrolled through was drawn live in your browser.</p><button id="again" type="button">Return to the surface</button></div></section>
+</main>
+<button id="snd" type="button" aria-pressed="false">Sound off</button>
+<noscript>This page draws a 3D scene and needs JavaScript.</noscript>
+<script type="module" src="/src/main.js"></script></body></html>

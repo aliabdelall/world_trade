@@ -1,0 +1,1 @@
+{ "name": "gulper", "private": true, "type": "module", "scripts": { "build": "vite build" }, "dependencies": { "three": "0.180.0" }, "devDependencies": { "vite": "^8.0.0" } }

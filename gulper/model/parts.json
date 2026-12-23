@@ -1,0 +1,16 @@
+{
+ "name": "GULPER, an original fictional deep-sea salvage machine",
+ "units": "metres", "axis": "X", "root": "GULPER",
+ "conventions": {"forward": "-X", "up": "+Z", "angles": "degrees about X, 0 = +Y, 90 = +Z"},
+ "stations": {"eye_front": -1.12, "plate": -0.97, "collar_front": -0.97, "collar_rear": -0.66,
+              "ring_1": 0.05, "ring_2": 0.85, "ring_3": 1.65, "hull_rear": 2.05},
+ "face": {"r": 1.0, "bore_r": 0.27, "instrument_r": 0.79, "instruments": 12, "rim_bolts": 36},
+ "collar": {"r": [1.02, 1.18], "slots": 24, "bolts": 48, "clevises": 12},
+ "petal": {"count": 12, "hinge_r": 1.2, "hinge_x": -0.93, "length": 0.62, "base_w": 0.5, "tip_w": 0.25, "kink_deg": 16, "rivets": 18},
+ "hull": {"r": 0.66, "pods": 4, "pod_centre": 0.5, "pod_size": 0.44},
+ "frame": {"r": [1.03, 1.17], "longerons": 8},
+ "thruster": {"duct_r": 0.42, "blades": 7, "vanes": 5, "side_at": [1.2, 1.68, 0.0], "rear_at": [2.62, 0.0, 0.0], "rear_scale": 1.35},
+ "arm": {"base": [-0.42, 0.0, 1.42], "link_len": 0.5, "scales": [1.15, 1.05, 0.95, 0.85, 0.75]},
+ "lamp": {"r": 0.15, "length": 0.46, "fins": 14},
+ "park": {"60_petal": 20, "61_link": 24, "62_joint": 28, "63_lamp": 32, "64_nozzle": 36, "65_prop": 40, "66_claw": 44, "67_blade": 48}
+}
