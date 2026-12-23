@@ -7,7 +7,7 @@ const shots = [
   [2, { p: [3, 14, 6], t: [18, 27, 3], fov: 42, sx: -.14, aper: .3 }], [2.45, { p: [6, 12, 3], t: [18, 27, 2.6], fov: 42, sx: -.14, aper: .3 }],
   [3, { p: [-27, -14, -51], t: [-13, 12, -58], fov: 46, sx: .13, train: 0 }], [3.45, { p: [-25, -20, -50], t: [-13, 12, -59], fov: 46, sx: .13, train: 46 }],
   [4, { p: [-9, -15, -92], t: [2, -35, -95], fov: 42, sx: -.14, aper: .3 }], [4.45, { p: [-5, -13, -97], t: [2, -35, -97], fov: 42, sx: -.14, aper: .3 }],
-  [5, { p: [-70, -10, KZ+8], t: [0, 0, KZ+4], fov: 42, explode: 1, haze: 0, drift: .2, sy: -.02 }], [5.45, { p: [-68, 16, KZ+8], t: [0, 0, KZ+4], fov: 42, explode: 1, haze: 0, drift: .2, sy: -.02 }],
+  [5, { p: [-70, -10, KZ+8], t: [0, 0, KZ+4], fov: 45, sx: -.08, explode: 1, haze: 0, drift: .2, sy: -.02 }], [5.45, { p: [-68, 16, KZ+8], t: [0, 0, KZ+4], fov: 45, sx: -.08, explode: 1, haze: 0, drift: .2, sy: -.02 }],
   [6, { p: [13, -17, FL+9], t: [19.5, 14, FL+3.5], fov: 44, sx: .10, door: 1 }], [6.45, { p: [12.5, -1, FL+2.2], t: [20, 16, FL+2.4], fov: 44, sx: .10, door: 1 }],
   [7, { p: [10.5, 6.5, FL+1.4], t: [1, 2, FL+60], fov: 66, sy: 0, door: 1, haze: .42 }], [7.45, { p: [11, 7, FL+1.4], t: [0, 0, FL+70], fov: 66, sy: 0, door: 1, haze: .42 }],
 ];
@@ -29,7 +29,7 @@ const glsl = `uniform sampler2D tD; uniform highp sampler3D tN; uniform mat4 iP,
     if (z >= 1.) { S += Tr*mix(vec3(.03,.05,.055), vec3(.24,.42,.44), smoothstep(-.3, .7, d.y))*max(haze, .10); Tr = 0.; } gl_FragColor = vec4(S, Tr); }`;
 const PK = { flata: 0, flatb: 60, block: 120, turbine: 180, rotor: 240, cable: 300, train: 360, track: 420, car: 480, rail: 540 };
 world({ near: .3, far: 420, base, shots, film, score: { root: 43.65, bpm: 84, scale: [0, 5, 3, 7], bright: 800, wash: 260 },
-  labels: [['Flat, type A', [0, -21, KZ-1]], ['Flat, type B', [0, -7, KZ-1]], ['Plant block', [0, 6, KZ-1]], ['Turbine', [0, 15.5, KZ-1]], ['Cable', [0, 21.5, KZ-1]], ['Train and track', [-9, -8, KZ-9]], ['Car', [-9, 12, KZ-9]]],
+  labels: [['Flat, type A', [0, -21, KZ-1]], ['Flat, type B', [0, -7, KZ-1]], ['Plant block', [0, 6, KZ-1]], ['Turbine', [0, 15.5, KZ-1]], ['Cable', [0, 21.5, KZ-1]], ['Train and track', [-9, -8, KZ-11]], ['Car', [-9, 12, KZ-9]]],
   volume: Q => ({ glsl, defines: { STEPS: [9, 12, 16][Q.tier] }, uniforms: { tN: { value: bake3D(40, 3) }, haze: { value: 1 }, dP: { value: V(20.5, 16.4, FL+2) }, dK: { value: 0 } } }),
   async setup(X) {
     const { scene, renderer, pipe, Q } = X, vu = pipe.vol.uniforms, R = rng(17); pipe.fin.uniforms.shade.value.set(.86, 1.02, 1.05); scene.environment = studio(renderer, [[.10, .06, .055], [.07, .115, .125], [.34, .55, .58]], [[14, 14, [3, 13, 2], 0xcfeef0, 2.2], [9, 2, [-12, 2, 6], 0xffc79a, .9]]);
@@ -60,7 +60,7 @@ world({ near: .3, far: 420, base, shots, film, score: { root: 43.65, bpm: 84, sc
     for (let i = 0; i < 15; i++) { const w = towers[(i*3)%8], z = [12, -8, -30, -52, -84, -76][i%6]; r.set('cable', i, mul(T(w[0], w[1], 0), Rz(w[2]), T(-2.6-R()*2, (R()-.5)*w[3]*10, z+14), Rz(R()*50))); }
     r.set('rail', 0, mul(T(-20.9, -15.7, 9.8), Rz(-45))); r.set('rail', 1, mul(T(-20.9, -15.7, 9.8), Rz(-45), T(0, 6, 0))); r.set('rail', 2, mul(T(-20.9, -15.7, 9.8), Rz(-45), T(0, 12, 0)));
     // the parts on show
-    const kit = new THREE.Group(); r.base.add(kit); const show = (n, x, y, z, a = 0) => { const g = new THREE.Group(); for (const q of sec[n]) g.add(new THREE.Mesh(q.geometry, q.material)); g.position.set(x, y, KZ+z); g.rotation.z = a*D; kit.add(g); return g; }; show('flata', 0, -21, 0); show('flatb', 0, -7, 0); show('block', 0, 6, 0); show('turbine', 0, 15.5, 4.5); const kr = show('rotor', 0, 15.5, 4.5); show('cable', 0, 21.5, 14).scale.z = .6; show('train', -9, -8, -7); show('track', -9, -8, -7); show('car', -9, 12, -6);
+    const kit = new THREE.Group(); r.base.add(kit); const show = (n, x, y, z, a = 0) => { const g = new THREE.Group(); for (const q of sec[n]) g.add(new THREE.Mesh(q.geometry, q.material)); g.position.set(x, y, KZ+z); g.rotation.z = a*D; kit.add(g); return g; }; show('flata', 0, -21, 0); show('flatb', 0, -7, 0); show('block', 0, 6, 0); show('turbine', 0, 15.5, 4.5); const kr = show('rotor', 0, 15.5, 4.5); show('cable', 0, 21.5, 14).scale.z = .6; show('train', -9, -8, -9); show('track', -9, -8, -9); show('car', -9, 12, -6);
     const lanes = Array.from({ length: 11 }, (_, i) => ({ r: 15+R()*9, z: [-3, -7, -13, -36, -40, -70, -112, -150, -190, -215, -10][i], v: (R() < .5 ? 1 : -1)*(7+R()*7), o: R()*360 })); const rain = motes(X.phone ? 1200 : 2600, 26, { size: .02, fall: 9, color: [.6, .85, .9], amb: .22 }); scene.add(rain); floor.hide(rain);
     const cp = new THREE.Vector3(), cd = new THREE.Vector3(), tv = new THREE.Vector3(), zero = S(0), hidden = new Set(); let lastKey = '';
     return { resize: floor.resize, pre(a, b, c, o) { if (c.position.y < FL+60) floor.pre(a, b, c, o); }, update(s, dt, t, { hpx }) {

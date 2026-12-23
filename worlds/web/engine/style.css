@@ -3,7 +3,7 @@
 *{box-sizing:border-box}html{background:var(--bg);scrollbar-width:none}html::-webkit-scrollbar{display:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 clamp(17px,1.25vw,20px)/1.5 Newsreader,"Iowan Old Style",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 canvas{position:fixed;inset:0;width:100vw;height:100lvh;display:block}
-#poster{position:fixed;inset:0;height:100lvh;background:var(--bg) center/cover no-repeat;transition:opacity 1.6s;pointer-events:none}body:not(.loading):not(.flat) #poster{opacity:0}
+#poster{position:fixed;inset:0;height:100lvh;background-color:var(--bg);background-position:center;background-size:cover;background-repeat:no-repeat;transition:opacity 1.6s;pointer-events:none}body:not(.loading):not(.flat) #poster{opacity:0}
 header{position:fixed;z-index:5;inset:0 0 auto;padding:max(18px,env(safe-area-inset-top)) var(--x) 14px;display:flex;justify-content:space-between;align-items:baseline;transition:opacity .6s}
 header a{color:var(--ink);text-decoration:none;opacity:.72;transition:opacity .2s;padding:8px 0}header a:hover,header a.on{opacity:1}.brand{font-size:1.15em;opacity:1}nav{display:flex;gap:clamp(16px,2.3vw,34px);font-size:.86em}
 main{position:relative;z-index:2;pointer-events:none}section{height:190vh;position:relative}#hero{height:165vh}#end{height:190vh;height:190lvh}
@@ -34,8 +34,11 @@ body:not([data-mode=free]):not(.flat){overflow:hidden}body:not([data-mode=free])
 #skip{position:fixed;z-index:5;right:18px;bottom:max(8px,env(safe-area-inset-bottom));display:none;border:0;background:none;font-size:.86em;opacity:.75}[data-mode=film] #skip{display:block}
 .chap{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em 1.6em;margin-top:2em;font-size:.9em}.chap a{color:var(--ink);opacity:.8;text-decoration-color:var(--line);text-underline-offset:.25em;padding:8px 0}.chap a:hover{opacity:1}.chap a[aria-current]{opacity:1;text-decoration:none}#end .chap{pointer-events:auto}
 .still .screen{display:none!important}
-.copy.e::before{inset:30% 0 -30vh;background:radial-gradient(75% 60% at 50% 62%,rgba(4,4,5,.74),rgba(4,4,5,.45) 55%,transparent)}.copy.e dt{color:#d3d0ca}.copy.e .note{color:#dedbd5}#end .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:1.8em}#end .acts button{margin:0}#end a{pointer-events:auto;color:var(--ink)}#end .btn.main{color:#0b0b0b}
+.copy.e::before{inset:30% 0 -30vh;background:radial-gradient(75% 60% at 50% 62%,rgba(4,4,5,.86),rgba(4,4,5,.6) 55%,transparent)}.copy.e dt{color:#d3d0ca}.copy.e .note{color:#dedbd5}#end .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:1.8em}#end .acts button{margin:0}#end a{pointer-events:auto;color:var(--ink)}#end .btn.main{color:#0b0b0b}
 [data-mode=gate] #c,[data-mode=card] #c{filter:none}@media(max-height:560px){.screen .big{font-size:clamp(44px,20vh,110px)}.screen{padding:56px 22px 20px}.chap{margin-top:.8em}.screen .acts{margin-top:1.4em}}
 .screen{justify-content:flex-end;padding-bottom:max(46px,6vh);background:linear-gradient(transparent 32%,rgba(4,4,5,.72) 66%,rgba(4,4,5,.86))}.screen .big{font-size:clamp(56px,10vw,158px)}.screen p:not(.big){margin-top:.7em;color:#e6e4df;font-size:1.12em}.screen .acts{margin-top:1.6em}.chap{margin-top:1.3em}
 @media(max-width:760px){#end dl{display:grid;grid-template-columns:repeat(3,auto);gap:.4em 1.1em;margin-top:1.2em}#end dl div{min-width:0}#end dd{font-size:21px}#end dt{font-size:.7em}#end .copy{padding-bottom:58px}#end .chap,.screen .chap{gap:0 1.1em;font-size:.82em;margin-top:.9em}#end .note{margin-top:1em;font-size:.8em}#end .acts{margin-top:1.1em}.screen{padding-bottom:62px}.screen .btn,.screen button{padding-inline:1.1em}}
 @media(min-width:761px) and (min-aspect-ratio:1/1){#hero .copy::before{inset:35% -30% 0 0;background:radial-gradient(85% 90% at 12% 85%,rgba(4,4,5,.72),rgba(4,4,5,.38) 50%,transparent 78%)}}
+html,body{overflow-x:clip}
+@media(max-height:560px){.screen{padding-bottom:22px}.screen .big{font-size:clamp(40px,15vh,80px)}.screen p:not(.big){margin-top:.35em}.screen .acts{margin-top:.9em}.screen .chap{margin-top:.5em}}
+.flat #gate,.flat #card,.flat #end [data-do],.flat main button{display:none!important}.flat #poster{opacity:.55}

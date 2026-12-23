@@ -5,8 +5,8 @@ const shots = [
   [1, { p: [-.98, -.58, 2.13], t: [-.02, .01, 2.13], fov: 30, sx: -.15, aper: .8, yaw: -14 }], [1.45, { p: [-1.02, -.18, 2.16], t: [-.02, .01, 2.14], fov: 30, sx: -.15, aper: .8, yaw: -4 }],
   [2, { p: [-1.18, .52, 1.58], t: [-.12, .02, 1.68], fov: 32, sx: .15, aper: .8, heart: 1.8, lights: .75 }], [2.45, { p: [-1.12, .16, 1.62], t: [-.12, .02, 1.68], fov: 32, sx: .15, aper: .8, heart: 2, lights: .75 }],
   [3, { p: [-1.05, -1.0, 1.02], t: [.0, -.08, 1.13], fov: 32, sx: -.15, aper: .8 }], [3.45, { p: [-1.25, -.55, 1.0], t: [.0, -.05, 1.13], fov: 32, sx: -.15, aper: .8 }],
-  [4, { p: [-.92, -1.35, 1.12], t: [-.08, -.52, 1.05], fov: 34, sx: .15, aper: .8, arm: 26 }], [4.45, { p: [-1.15, -1.1, 1.18], t: [-.12, -.50, 1.10], fov: 34, sx: .15, aper: .8, arm: 40 }],
-  [5, { p: [-4.6, -2.4, 1.75], t: [0, 0, 1.18], fov: 41, sy: -.075, explode: 1, aper: .1 }], [5.45, { p: [-4.9, -1.3, 1.75], t: [0, 0, 1.18], fov: 41, sy: -.075, explode: 1, aper: .1 }],
+  [4, { p: [-1.05, -1.30, 1.22], t: [-.37, -.55, 1.04], fov: 36, sx: .17, aper: .5, arm: 26 }], [4.45, { p: [-1.32, -1.12, 1.30], t: [-.53, -.55, 1.14], fov: 36, sx: .17, aper: .5, arm: 40 }],
+  [5, { p: [-4.6, -2.4, 1.75], t: [0, 0, 1.18], fov: 42, sx: -.15, sy: -.075, explode: 1, aper: .1 }], [5.45, { p: [-4.9, -1.3, 1.75], t: [0, 0, 1.18], fov: 42, sx: -.15, sy: -.075, explode: 1, aper: .1 }],
   [6, { p: [-3.4, 1.9, .55], t: [.6, .3, 1.45], fov: 40, sx: .12, door: .6, yaw: 18, aper: .25, lights: .8 }], [6.45, { p: [-3.7, 1.3, .7], t: [.8, .1, 1.45], fov: 40, sx: .12, door: 1, yaw: 34, aper: .25, lights: .7 }],
   [7, { p: [-4.6, .2, 1.0], t: [1.0, 0, 1.75], fov: 42, sy: .20, door: 1, yaw: 60, aper: .15, lights: .45 }], [7.45, { p: [-5.2, 0, 1.1], t: [1.0, 0, 1.85], fov: 42, sy: .20, door: 1, yaw: 70, aper: .15, lights: .4 }],
 ];
@@ -23,7 +23,7 @@ const film = [
   { d: 4.6, line: 'Who left mine open?', out: .9, riser: 1, hit: 1, a: { p: [-1.9, 0, 1.55], t: [0, 0, 1.72], fov: 36, lights: .5, eyes: 1.6, heart: 1.8, aper: .4, door: 0 }, b: { p: [-3.9, 0, 1.0], t: [0, 0, 1.6], lights: 1.25, door: 1, arm: 14, shake: .8 }, ease: 'smooth' },
 ];
 world({ near: .04, far: 60, base, shots, film, score: { root: 36.7, bpm: 66, scale: [0, 3, 6, 10], bright: 560, wash: 130 },
-  labels: [['Head', [0, .34, 2.60]], ['Breastplate and spine', [0, 0, .82]], ['Right arm', [0, 1.28, .75]], ['Left arm', [0, -1.28, .75]], ['Legs', [0, 0, -.28]]],
+  labels: [['Head', [0, .34, 2.60]], ['Breastplate and spine', [0, .30, 1.02]], ['Right arm', [0, 1.28, .75]], ['Left arm', [0, -1.28, .75]], ['Legs', [0, .32, .30]]],
   async setup(X) {
     const { scene, renderer, pipe, Q } = X; pipe.vol.uniforms.water.value.set(.008, .010, .008); pipe.vol.uniforms.waterTop.value.set(.018, .023, .018); pipe.vol.uniforms.absorb.value.set(.05, .05, .05); pipe.fin.uniforms.shade.value.set(.94, 1.03, 1.0);
     scene.environment = studio(renderer, [[.012, .016, .012], [.05, .06, .052], [.07, .085, .08]], [[8, 1.6, [-5, 11, 5], 0xf6ffe9, 12], [8, 1.4, [-4, 11, -6], 0xe9fff2, 10], [1.4, 12, [-9, 3, 11], 0xe8fff0, 4.2], [1.6, 11, [-8, 3, -12], 0xd8ecff, 3.4], [3, 8, [13, 4, 3], 0xffd9a6, 4], [7, 1, [-13, -1, 0], 0xcfe8d8, .8]]);
