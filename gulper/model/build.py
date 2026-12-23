@@ -230,15 +230,15 @@ for o in bpy.data.collections['60_petal'].objects:      # the kink that makes it
 shift('60_petal')
 
 park('61_link')
-o_ = [(math.cos(rad(t))*.078, math.sin(rad(t))*.078) for t in range(90, 271, 15)]+[(.5+math.cos(rad(t))*.066, math.sin(rad(t))*.066) for t in range(-90, 91, 15)]
-hs = [stadium((.20, 0), .13, .062)[::-1], stadium((.345, 0), .1, .052)[::-1], circle_pts(.045, 24)[::-1], circle_pts(.038, 24, (.5, 0))[::-1]]
+o_ = [(math.cos(rad(t))*.104, math.sin(rad(t))*.104) for t in range(90, 271, 15)]+[(.5+math.cos(rad(t))*.09, math.sin(rad(t))*.09) for t in range(-90, 91, 15)]
+hs = [stadium((.185, 0), .085, .062)[::-1], stadium((.32, 0), .085, .056)[::-1], circle_pts(.045, 24)[::-1], circle_pts(.038, 24, (.5, 0))[::-1]]
 flat = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
-for y in (-.084, .084): plate(f'lk{y}', o_, hs, .02, 'yellow', T(0, y, 0) @ flat, .005)
+for y in (-.084, .084): plate(f'lk{y}', o_, hs, .024, 'yellow', T(0, y, 0) @ flat, .005)
 for x in (.115, .275, .41): cyl(f'lks{x}', (x, -.08, .0), (x, .08, 0), .017, 'steel', 20, .003); bolts(f'lkb{x}', [((x, s*.094, 0), (0, s, 0)) for s in (-1, 1)], .013)
-for z in (.058, -.058): box(f'lkw{z}', (.24, .152, .010), T(.25, 0, z), 'yellow', .003)
+for z in (.082, -.082): box(f'lkw{z}', (.27, .150, .012), T(.25, 0, z), 'yellow', .004)
 cyl('lkc', (.09, 0, .0), (.30, 0, 0), .034, 'gunmetal', 28, .004); cyl('lkr', (.30, 0, 0), (.42, 0, 0), .014, 'steel', 16, .001)
-for z, y in ((.082, -.03), (.082, .0), (.082, .03)): hose(f'lkh{y}', [(-.05, y, z+.03), (.08, y, z), (.25, y, z-.008), (.42, y, z-.004), (.55, y, z+.022)], .0095, 'rubber', 8, 5)
-for x in (.14, .36): box(f'lkk{x}', (.024, .1, .03), T(x, 0, .074), 'satin', .005)
+for z, y in ((.112, -.03), (.112, .0), (.112, .03)): hose(f'lkh{y}', [(-.05, y, z+.03), (.08, y, z), (.25, y, z-.008), (.42, y, z-.004), (.55, y, z+.022)], .0095, 'rubber', 8, 5)
+for x in (.14, .36): box(f'lkk{x}', (.024, .1, .03), T(x, 0, .102), 'satin', .005)
 bolts('lkf', [(((.5 if e else 0)+(.058-.008*e)*math.cos(rad(t)), s*.094, (.058-.008*e)*math.sin(rad(t))), (0, s, 0)) for e in (0, 1) for t in range(20, 360, 40) for s in (-1, 1)], .0065, 'steel', 'cap')
 shift('61_link')
 

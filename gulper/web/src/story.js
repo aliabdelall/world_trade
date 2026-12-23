@@ -1,8 +1,8 @@
 // Every shot as numbers. Camera in Blender metres (forward -X, up +Z). Values between keys follow a smooth curve through them.
 const base = { fov: 36, sx: 0, sy: 0, aper: .25, foc: null, jaw: 24, ripple: 5, iris: 5, retina: .8, a0: 0, a1: 0, a2: 0, a3: 0, a4: 0, yaw: 0, ly: 0, lp: 0, lamp: 1, key: 1, rim: 1, led: 2.4, belly: .5, explode: 0, thrust: .05, grip: 0, floor: -13, sigma: .035, silt: 0, part: 0, water: 1, expo: 1, roll: 0, wreck: 0 };
 export const SHOTS = [
-  [0.00, { p: [-6.2, -5.1, .8], t: [-.6, 0, .60], fov: 37, sx: .15, aper: .12, a0: 2, a1: 13, a2: 20, a3: 17, a4: 3, lp: -4, ly: 4 }],
-  [0.45, { p: [-5.8, -5.0, 1.05], t: [-.6, 0, .64], fov: 37, sx: .15, aper: .12, a0: 2, a1: 11, a2: 17, a3: 14, a4: 2, lp: -4, ly: 4 }],
+  [0.00, { p: [-5.7, -4.75, .85], t: [-.6, 0, .62], fov: 37, sx: .19, key: 1.5, rim: 1.35, jaw: 40, lamp: .7, aper: .12, a0: 2, a1: 13, a2: 20, a3: 17, a4: 3, lp: -4, ly: 4 }],
+  [0.45, { p: [-5.3, -4.7, 1.1], t: [-.6, 0, .66], fov: 37, sx: .19, key: 1.5, rim: 1.35, jaw: 32, lamp: .7, aper: .12, a0: 2, a1: 11, a2: 17, a3: 14, a4: 2, lp: -4, ly: 4 }],
   [1.00, { p: [-3.72, -1.75, 2.18], t: [-2.12, 0, 2.5], fov: 33, sx: .13, aper: .8, foc: [-2.2, 0, 2.5], ly: 8, lp: 20, lamp: .20 }],
   [1.42, { p: [-3.55, -1.15, 2.42], t: [-2.15, 0, 2.5], fov: 33, sx: .13, aper: .8, foc: [-2.3, 0, 2.55], ly: 12, lp: 26, a4: -4, lamp: .20 }],
   [2.00, { p: [-5.9, -1.5, .15], t: [-1, 0, .02], fov: 38, sx: -.2, aper: .3, jaw: 138, ripple: 2, iris: 10, retina: .25, lp: 14, lamp: .6 }],

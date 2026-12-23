@@ -1,0 +1,92 @@
+{
+ "what": "contract between model and page",
+ "model": {
+  "file": "fix.glb",
+  "root": "GULPER",
+  "sections": {
+   "link": {
+    "collection": "61_link",
+    "triangles": 400000,
+    "atlas_px": 1024
+   },
+   "lamp": {
+    "collection": "63_lamp",
+    "triangles": 400000,
+    "atlas_px": 1024
+   },
+   "petal": {
+    "collection": "60_petal",
+    "triangles": 400000,
+    "atlas_px": 2048
+   },
+   "nozzle": {
+    "collection": "64_nozzle",
+    "triangles": 400000,
+    "atlas_px": 1024
+   },
+   "claw": {
+    "collection": "66_claw",
+    "triangles": 400000,
+    "atlas_px": 512
+   },
+   "collar": {
+    "collection": "20_collar",
+    "triangles": 400000,
+    "atlas_px": 2048
+   },
+   "frame": {
+    "collection": "40_frame",
+    "triangles": 400000,
+    "atlas_px": 2048
+   }
+  },
+  "emissive": {
+   "glow_led": {
+    "materials": [
+     "led"
+    ],
+    "color": [
+     0.8,
+     0.9,
+     1
+    ]
+   },
+   "glow_cob": {
+    "materials": [
+     "cob"
+    ],
+    "color": [
+     1,
+     0.95,
+     0.85
+    ]
+   },
+   "glow_amber": {
+    "materials": [
+     "amber"
+    ],
+    "color": [
+     1,
+     0.3,
+     0.02
+    ]
+   }
+  },
+  "loose_max": 0.0015,
+  "cull": "section",
+  "ao_distance": 0.3,
+  "normals": true
+ },
+ "page": {
+  "sections": [
+   "hero",
+   "lure",
+   "jaws",
+   "eye",
+   "cage",
+   "drive",
+   "apart",
+   "wreck"
+  ]
+ }
+}

@@ -74,6 +74,6 @@ export class Machine {
     [[sx, sy, 1, 1], [sx, -sy, 1, -1], [rr[0], 0, rs, 1]].forEach(([x, yy, sc, d], i) => { const m = mul(T(x+(i === 2 ? 4.7 : .15)*E, yy*(1+E*.45), 0), S(sc)); this.set('nozzle', i, m); this.set('prop', i, mul(m, Rx(this.spin*d*57.3))); });
     for (let k = 0; k < 9; k++) this.leaf.setMatrixAt(k, mul(Rx(40*k), T(-.93-k*.0028, .231, 0), Rx(s.iris))); this.leaf.instanceMatrix.needsUpdate = true;
     this.retina.material.uniforms.k.value = s.retina;
-    for (const m of this.glow.led || []) m.emissiveIntensity = s.led; for (const m of this.glow.cob || []) m.emissiveIntensity = s.cob; const b = Math.pow(Math.max(0, Math.sin(time*2.1)), 14); this.beacon = b; for (const m of this.glow.amber || []) m.emissiveIntensity = .25+b*9;
+    for (const m of this.glow.led || []) m.emissiveIntensity = s.led; for (const m of this.glow.cob || []) m.emissiveIntensity = s.cob; const b = Math.pow(Math.max(0, Math.sin(time*2.1)), 14); this.beacon = b; for (const m of this.glow.amber || []) m.emissiveIntensity = 1.6+b*9;
   }
 }

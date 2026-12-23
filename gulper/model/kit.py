@@ -18,6 +18,7 @@ def aim(d):        # local +Z to direction d
 
 def put(name, me, mat, bevel=0, seg=2, M=None, angle=35):
     if M is not None: me.transform(M)
+    if M is not None and M.determinant() < 0: me.flip_normals()     # a mirrored part would be inside out
     o = bpy.data.objects.new(name, me); _col[0].objects.link(o)
     me.materials.clear(); me.materials.append(bpy.data.materials[mat])
     if bevel:

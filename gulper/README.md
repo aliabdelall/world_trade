@@ -34,3 +34,9 @@ cd ../web && npm install && npx vite build      # then copy dist/ to riyadh_web/
 ## Credits
 
 Sand textures: `aerial_beach_01`, Poly Haven (CC0). Typeface: Newsreader (SIL OFL 1.1). three.js (MIT).
+
+## Changing one part
+
+Copy `web.json`, keep only the sections you changed, bake with that file, then
+`node swap_section.mjs web_work/heavy_raw.glb web_work/<tag>_raw.glb web_work/final_raw.glb`.
+`web_fix.json` is such a copy.
