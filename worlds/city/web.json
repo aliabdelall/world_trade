@@ -1,0 +1,104 @@
+{
+ "model": {
+  "file": "city.glb",
+  "root": "CITY",
+  "sections": {
+   "flata": {
+    "collection": "10_flata",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "flatb": {
+    "collection": "11_flatb",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "block": {
+    "collection": "12_block",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "turbine": {
+    "collection": "13_turbine",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "rotor": {
+    "collection": "14_rotor",
+    "triangles": 600000,
+    "atlas_px": 512
+   },
+   "cable": {
+    "collection": "15_cable",
+    "triangles": 600000,
+    "atlas_px": 512
+   },
+   "train": {
+    "collection": "16_train",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "track": {
+    "collection": "17_track",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "car": {
+    "collection": "18_car",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "rail": {
+    "collection": "19_rail",
+    "triangles": 600000,
+    "atlas_px": 1024
+   }
+  },
+  "emissive": {
+   "glow1": {
+    "materials": [
+     "glow1"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow2": {
+    "materials": [
+     "glow2"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow3": {
+    "materials": [
+     "glow3"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow4": {
+    "materials": [
+     "glow4"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "loose_max": 0.0008,
+  "cull": "section",
+  "ao_distance": 1.6,
+  "normals": true
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "model": {
+  "file": "jet.glb",
+  "root": "JET",
+  "sections": {
+   "body": {
+    "collection": "10_body",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "cockpit": {
+    "collection": "20_cockpit",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "glass": {
+    "collection": "21_glass",
+    "triangles": 600000,
+    "atlas_px": 256
+   },
+   "tail": {
+    "collection": "30_tail",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "wing": {
+    "collection": "40_wing",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "engine": {
+    "collection": "50_engine",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "fan": {
+    "collection": "51_fan",
+    "triangles": 600000,
+    "atlas_px": 512
+   },
+   "pod": {
+    "collection": "52_pod",
+    "triangles": 600000,
+    "atlas_px": 1024
+   }
+  },
+  "emissive": {
+   "glow1": {
+    "materials": [
+     "glow1"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow2": {
+    "materials": [
+     "glow2"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow3": {
+    "materials": [
+     "glow3"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "loose_max": 0.0008,
+  "cull": "section",
+  "ao_distance": 0.3,
+  "normals": true
+ }
+}

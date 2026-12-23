@@ -1,0 +1,104 @@
+{
+ "model": {
+  "file": "mech.glb",
+  "root": "MECH",
+  "sections": {
+   "torso": {
+    "collection": "10_torso",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "head": {
+    "collection": "20_head",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "arm": {
+    "collection": "30_arm",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "leg": {
+    "collection": "40_leg",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "col": {
+    "collection": "60_col",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "lamp": {
+    "collection": "61_lamp",
+    "triangles": 600000,
+    "atlas_px": 512
+   },
+   "bench": {
+    "collection": "62_bench",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "door": {
+    "collection": "63_door",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "truss": {
+    "collection": "64_truss",
+    "triangles": 600000,
+    "atlas_px": 512
+   },
+   "cradle": {
+    "collection": "65_cradle",
+    "triangles": 600000,
+    "atlas_px": 1024
+   }
+  },
+  "emissive": {
+   "glow1": {
+    "materials": [
+     "glow1"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow2": {
+    "materials": [
+     "glow2"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow3": {
+    "materials": [
+     "glow3"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow4": {
+    "materials": [
+     "glow4"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "loose_max": 0.0008,
+  "cull": "section",
+  "ao_distance": 0.14,
+  "normals": true
+ }
+}

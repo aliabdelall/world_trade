@@ -1,0 +1,84 @@
+{
+ "model": {
+  "file": "bike.glb",
+  "root": "BIKE",
+  "sections": {
+   "shell": {
+    "collection": "20_shell",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "glass": {
+    "collection": "21_glass",
+    "triangles": 600000,
+    "atlas_px": 256
+   },
+   "frame": {
+    "collection": "10_frame",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "drive": {
+    "collection": "30_drive",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "ring": {
+    "collection": "31_ring",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "rider": {
+    "collection": "40_rider",
+    "triangles": 600000,
+    "atlas_px": 2048
+   }
+  },
+  "emissive": {
+   "glow1": {
+    "materials": [
+     "glow1"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow2": {
+    "materials": [
+     "glow2"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow3": {
+    "materials": [
+     "glow3"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow4": {
+    "materials": [
+     "glow4"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "loose_max": 0.0008,
+  "cull": "section",
+  "ao_distance": 0.16,
+  "normals": true
+ }
+}
