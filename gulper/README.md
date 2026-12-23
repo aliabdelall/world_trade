@@ -25,6 +25,7 @@ BAKE_SAMPLES=8 blender -b out/gulper.blend --factory-startup -P build_web_glb.py
 BAKE_SAMPLES=8 blender -b out/wreck.blend --factory-startup -P build_web_glb.py -- web_wreck.json --tag wreck
 node assets.mjs web_work/heavy_raw.glb ../web/public/assets3d/gulper 0.45   # needs @gltf-transform/*, meshoptimizer, sharp
 node assets.mjs web_work/wreck_raw.glb ../web/public/assets3d/wreck 0.45
+cp ../web/tex/*.jpg ../web/public/assets3d/
 cd ../web && npm install && npx vite build      # then copy dist/ to riyadh_web/site/gulper/
 ```
 
