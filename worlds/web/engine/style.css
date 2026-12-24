@@ -25,7 +25,7 @@ dl{display:flex;flex-wrap:wrap;justify-content:center;gap:1.1em clamp(24px,4vw,6
 
 .bars::before,.bars::after{content:"";position:fixed;z-index:3;left:0;right:0;height:0;background:#000;transition:height .9s cubic-bezier(.2,.7,.1,1);pointer-events:none}.bars::before{top:0}.bars::after{bottom:0}
 [data-mode=film] .bars::before,[data-mode=film] .bars::after{height:10vh}
-body:not([data-mode=free]):not(.flat){overflow:hidden}body:not([data-mode=free]):not(.flat) main{visibility:hidden}[data-mode=film] header,[data-mode=film] #snd{opacity:0;pointer-events:none}body:not([data-mode=free]) nav{visibility:hidden}
+body:not([data-mode=free]):not(.flat){overflow:hidden}body:not([data-mode=free]):not(.flat) main{visibility:hidden}[data-mode=film] header,[data-mode=film] #snd{opacity:0;pointer-events:none}body:not([data-mode=free]) header nav{visibility:hidden}
 .screen{position:fixed;inset:0;height:100svh;z-index:4;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 22px}
 [data-mode=gate]:not(.loading) #gate,[data-mode=card] #card{display:flex;animation:rise 1.6s both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .screen .big{font-weight:250;font-size:clamp(58px,13vw,210px);line-height:.92;letter-spacing:-.045em;margin:0}.screen p{margin:1.1em 0 0;max-width:30em;color:#d6d6d2;text-wrap:balance}.screen .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:2.4em}.screen a{color:var(--ink)}
