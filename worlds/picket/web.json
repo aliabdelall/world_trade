@@ -1,0 +1,79 @@
+{
+ "model": {
+  "file": "picket.glb",
+  "root": "PICKET",
+  "sections": {
+   "torso": {
+    "collection": "10_torso",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "head": {
+    "collection": "20_head",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "uarm": {
+    "collection": "30_uarm",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "farm": {
+    "collection": "31_farm",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "thigh": {
+    "collection": "40_thigh",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "shin": {
+    "collection": "41_shin",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "rifle": {
+    "collection": "60_rifle",
+    "triangles": 600000,
+    "atlas_px": 1024
+   }
+  },
+  "emissive": {
+   "glow1": {
+    "materials": [
+     "glow1"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow2": {
+    "materials": [
+     "glow2"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow3": {
+    "materials": [
+     "glow3"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "loose_max": 0.0008,
+  "cull": "none",
+  "ao_distance": 0.1,
+  "normals": true
+ }
+}

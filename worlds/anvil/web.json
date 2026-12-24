@@ -1,0 +1,79 @@
+{
+ "model": {
+  "file": "anvil.glb",
+  "root": "ANVIL",
+  "sections": {
+   "hull": {
+    "collection": "10_hull",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "turret": {
+    "collection": "20_turret",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "gun": {
+    "collection": "30_gun",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "chin": {
+    "collection": "35_chin",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "legu": {
+    "collection": "40_legu",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "legl": {
+    "collection": "41_legl",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "glass": {
+    "collection": "90_glass",
+    "triangles": 600000,
+    "atlas_px": 256
+   }
+  },
+  "emissive": {
+   "glow1": {
+    "materials": [
+     "glow1"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow2": {
+    "materials": [
+     "glow2"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow3": {
+    "materials": [
+     "glow3"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "loose_max": 0.0008,
+  "cull": "none",
+  "ao_distance": 0.4,
+  "normals": true
+ }
+}

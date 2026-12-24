@@ -1,0 +1,69 @@
+{
+ "model": {
+  "file": "kestrel.glb",
+  "root": "KESTREL",
+  "sections": {
+   "hull": {
+    "collection": "10_hull",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "wing": {
+    "collection": "20_wing",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "nacelle": {
+    "collection": "30_nacelle",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "gun": {
+    "collection": "40_gun",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "glass": {
+    "collection": "90_glass",
+    "triangles": 600000,
+    "atlas_px": 256
+   }
+  },
+  "emissive": {
+   "glow1": {
+    "materials": [
+     "glow1"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow2": {
+    "materials": [
+     "glow2"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow3": {
+    "materials": [
+     "glow3"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "loose_max": 0.0008,
+  "cull": "none",
+  "ao_distance": 0.5,
+  "normals": true
+ }
+}

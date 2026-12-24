@@ -1,0 +1,59 @@
+{
+ "model": {
+  "file": "corsair.glb",
+  "root": "CORSAIR",
+  "sections": {
+   "hull": {
+    "collection": "10_hull",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "wing": {
+    "collection": "20_wing",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "turret": {
+    "collection": "30_turret",
+    "triangles": 600000,
+    "atlas_px": 1024
+   }
+  },
+  "emissive": {
+   "glow1": {
+    "materials": [
+     "glow1"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow2": {
+    "materials": [
+     "glow2"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow3": {
+    "materials": [
+     "glow3"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "loose_max": 0.0008,
+  "cull": "none",
+  "ao_distance": 0.6,
+  "normals": true
+ }
+}

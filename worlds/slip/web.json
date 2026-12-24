@@ -1,0 +1,89 @@
+{
+ "model": {
+  "file": "slip.glb",
+  "root": "SLIP",
+  "sections": {
+   "bay": {
+    "collection": "10_bay",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "pier": {
+    "collection": "11_pier",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "wall": {
+    "collection": "12_wall",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "deck": {
+    "collection": "13_deck",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "hatch": {
+    "collection": "14_hatch",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "rib": {
+    "collection": "15_rib",
+    "triangles": 600000,
+    "atlas_px": 512
+   },
+   "roof": {
+    "collection": "16_roof",
+    "triangles": 600000,
+    "atlas_px": 512
+   },
+   "crate": {
+    "collection": "20_crate",
+    "triangles": 600000,
+    "atlas_px": 512
+   },
+   "barrier": {
+    "collection": "21_barrier",
+    "triangles": 600000,
+    "atlas_px": 512
+   }
+  },
+  "emissive": {
+   "glow1": {
+    "materials": [
+     "glow1"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow2": {
+    "materials": [
+     "glow2"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow3": {
+    "materials": [
+     "glow3"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "loose_max": 0.0008,
+  "cull": "section",
+  "ao_distance": 0.5,
+  "normals": true
+ }
+}
