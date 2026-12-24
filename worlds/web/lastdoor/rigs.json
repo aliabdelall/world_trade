@@ -179,7 +179,7 @@
 }
 },
 "vesper": {
-"height": 2.7,
+"height": 2.74,
 "joints": {
 "neck": [
 0.02,
@@ -270,9 +270,9 @@
 ]
 },
 "made": {
-"parts": 1465,
-"fasteners": 983,
-"tris": 379541
+"parts": 1450,
+"fasteners": 971,
+"tris": 378291
 }
 },
 "bulwark": {
@@ -362,9 +362,9 @@
 ]
 },
 "made": {
-"parts": 1273,
-"fasteners": 1214,
-"tris": 349115
+"parts": 1283,
+"fasteners": 1238,
+"tris": 351285
 }
 },
 "anvil": {
@@ -774,9 +774,9 @@ true
 ]
 },
 "made": {
-"parts": 4197,
-"fasteners": 1581,
-"tris": 563585
+"parts": 4296,
+"fasteners": 1577,
+"tris": 584614
 }
 },
 "slip": {
