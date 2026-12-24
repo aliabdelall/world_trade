@@ -77,6 +77,9 @@ export class Pipeline {
       { t: U(null), tB: U(null), time: U(0), expo: U(1), bloom: U(.2), fade: U(0), asp: U(1), vig: U(.62), sat: U(1.08), flash: U(0), shade: U(new THREE.Vector3(.9, 1, 1.08)), gain: U(new THREE.Vector3(1, 1, 1)) });
   }
   size(w, h) {
+    if (this.q.fxaa) { this.F?.dispose(); this.F = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false }); this.fx ||= new THREE.ShaderMaterial({ vertexShader: VS, depthTest: false, depthWrite: false, toneMapped: false, uniforms: { t: { value: null }, px: { value: new THREE.Vector2() } }, fragmentShader: `precision highp float; varying vec2 v; uniform sampler2D t; uniform vec2 px; float L(vec2 o){ return dot(texture2D(t, v+o*px).rgb, vec3(.299,.587,.114)); }
+      void main(){ vec3 c = texture2D(t, v).rgb; float m = dot(c, vec3(.299,.587,.114)), a = L(vec2(-1.,-1.)), b = L(vec2(1.,-1.)), d = L(vec2(-1.,1.)), e = L(vec2(1.,1.)), lo = min(m, min(min(a,b),min(d,e))), hi = max(m, max(max(a,b),max(d,e))); if (hi-lo < max(.05, hi*.11)) { gl_FragColor = vec4(c, 1.); return; }
+        vec2 g = vec2(-((a+b)-(d+e)), (a+d)-(b+e)); float r = 1./(min(abs(g.x), abs(g.y))+max((a+b+d+e)*.03125, .0078)); g = clamp(g*r, -8., 8.)*px; vec3 A = .5*(texture2D(t, v+g*(1./3.-.5)).rgb+texture2D(t, v+g*(2./3.-.5)).rgb), B = A*.5+.25*(texture2D(t, v-g*.5).rgb+texture2D(t, v+g*.5).rgb); float l = dot(B, vec3(.299,.587,.114)); gl_FragColor = vec4(l < lo || l > hi ? A : B, 1.); }` }); }
     for (const k of ['A', 'V', 'V2', 'C', 'D']) this[k]?.dispose(); this.mips?.forEach(m => { m.d.dispose(); m.u.dispose(); });
     const o = { type: THREE.HalfFloatType, depthBuffer: false }, f = (a, b) => new THREE.WebGLRenderTarget(Math.max(2, a | 0), Math.max(2, b | 0), o);
     this.A = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: this.q.msaa }); this.A.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
@@ -93,6 +96,6 @@ export class Pipeline {
     this.pass(this.comp, this.C); let src = this.C; if (s.aper > .02) { this.dof.uniforms.t.value = this.C.texture; px(this.dof, this.C); this.dof.uniforms.maxC.value = mc; this.pass(this.dof, this.D); src = this.D; }
     let t = src; this.mips.forEach((m, i) => { this.down.uniforms.t.value = t.texture; px(this.down, t); this.down.uniforms.first.value = i ? 0 : 1; this.pass(this.down, m.d); t = m.d; });
     for (let i = this.mips.length-2; i >= 0; i--) { this.up.uniforms.t.value = t.texture; this.up.uniforms.b.value = this.mips[i].d.texture; px(this.up, t); this.pass(this.up, this.mips[i].u); t = this.mips[i].u; }
-    const f = this.fin.uniforms; f.t.value = src.texture; f.tB.value = t.texture; f.time.value = s.time; f.expo.value = s.expo; f.bloom.value = s.bloom; f.fade.value = s.fade; f.flash.value = s.flash || 0; f.asp.value = this.w/this.h; this.pass(this.fin, null);
+    const f = this.fin.uniforms; f.t.value = src.texture; f.tB.value = t.texture; f.time.value = s.time; f.expo.value = s.expo; f.bloom.value = s.bloom; f.fade.value = s.fade; f.flash.value = s.flash || 0; f.asp.value = this.w/this.h; this.pass(this.fin, this.F || null); if (this.F) { this.fx.uniforms.t.value = this.F.texture; this.fx.uniforms.px.value.set(1/this.w, 1/this.h); this.pass(this.fx, null); }
   }
 }
