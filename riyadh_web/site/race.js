@@ -159,9 +159,14 @@ export function initRace({ map, fly, hero, hand, $, esc }) {
     const zoom = Math.log2((H / 2) / Math.tan(0.6435 / 2) * Math.cos(pitch * Math.PI / 180) / camAgl * 40075016.686 * Math.cos(lat * Math.PI / 180) / 512);
     return { center: [lng, lat], zoom: Math.min(19, zoom), pitch, bearing: Math.atan2(d[0], d[1]) * 180 / Math.PI };
   }
+  let early = 0;
   function start(courseId, ghost) {
     const course = COURSES.find(c => c.id === courseId); if (!course) return;
     abort(true); panel.hidden = true; result.hidden = true;
+    clearTimeout(early);
+    if (!hero.scene) {   // pressed before the map has started: wait for the 3D layer
+      cd.hidden = false; cd.classList.add("wait"); cd.textContent = "Loading"; early = setTimeout(start, 200, courseId, ghost); return;
+    }
     const G = courseGeom(course);
     if (!fly.on) fly.start();
     map.stop(); map.jumpTo(startPose(course, G));
@@ -170,14 +175,23 @@ export function initRace({ map, fly, hero, hand, $, esc }) {
     if (ghost?.g?.length) R.ghostObj = makeGhost();
     hud.hidden = false; $("rh-ghost").hidden = !ghost;
     $("rh-course").textContent = course.name + (ghost ? ` · vs ${ghost.mine ? "your best" : (ghost.n || "challenger")}` : "");
-    let n = 3; cd.hidden = false; cd.textContent = n; beep(520);
+    let n = 3; cd.hidden = false;
     const tick = () => {
       if (!R || R.course !== course) return;
       n--; if (n > 0) { cd.textContent = n; beep(520); R.cdTimer = setTimeout(tick, 800); return; }
       cd.textContent = "GO"; beep(1040, 0.2); R.t0 = fly.simMs; R.running = true; fly.freeze = false;
       R.cdTimer = setTimeout(() => cd.hidden = true, 600);
     };
-    R.cdTimer = setTimeout(tick, 800);
+    // hold the countdown until the start area is there: imagery, buildings and terrain (ground height is 0 until it loads; Riyadh is ~600 m up)
+    const mine = R, w0 = performance.now();
+    const ready = () => { try { return map.areTilesLoaded() && map.isSourceLoaded("buildings") && (!map.getTerrain() || (map.isSourceLoaded("dem") && map.transform.elevation > 100)); } catch (e) { return true; } };
+    const hold = () => {
+      if (R !== mine) return;
+      if (!ready() && performance.now() - w0 < 12000) { cd.textContent = "Loading"; cd.classList.add("wait"); map.triggerRepaint(); R.cdTimer = setTimeout(hold, 150); return; }
+      cd.classList.remove("wait"); map.jumpTo(startPose(course, G));   // again, now that the ground height is known
+      cd.textContent = n; beep(520); R.cdTimer = setTimeout(tick, 800);
+    };
+    R.cdTimer = setTimeout(hold, 60);
     R.unhook = hero.addHook(onFrame);
   }
   function abort(silent) {

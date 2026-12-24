@@ -26,14 +26,15 @@ export function initWalk({ map, hero, fly, $ }) {
   // ---------------------------------------------------------------- model
   let loading = null;
   function load() {
-    return loading ??= new Promise((res, rej) => new GLTFLoader().load("data/walker.glb", g => {
+    const scene = new Promise(r => { const f = () => hero.scene ? r() : setTimeout(f, 200); f(); });   // the 3D layer starts with the map
+    return loading ??= scene.then(() => new Promise((res, rej) => new GLTFLoader().load("data/walker.glb", g => {
       st.gltf = g; st.obj = g.scene;
       st.obj.traverse(o => { if (o.isMesh) { o.frustumCulled = false; } });   // skinned bounds lag the animation
       st.mixer = new THREE.AnimationMixer(st.obj);
       for (const c of g.animations) st.act[c.name] = st.mixer.clipAction(c);
       st.obj.visible = false; hero.scene.add(st.obj);
       play("idle", 0); res();
-    }, undefined, rej));
+    }, undefined, rej))).catch(e => { loading = null; throw e; });   // a failure is not remembered, so the button can be pressed again
   }
   function play(name, fade = 0.25) {
     const a = st.act[name]; if (!a || st.cur === a) return;

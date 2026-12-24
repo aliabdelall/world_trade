@@ -102,7 +102,7 @@ try { maplibregl.setRTLTextPlugin("https://cdn.jsdelivr.net/npm/@mapbox/mapbox-g
 
 // ------------------------------------------------------------------ trees: points -> small octagonal canopies (3D on terrain)
 async function loadTrees() {
-  const fc = await (await fetch("data/trees.geojson")).json();
+  const fc = await getJSON("data/trees.geojson");
   const k = 1 / (111320 * Math.cos(24.73 * Math.PI / 180)), kl = 1 / 110574;
   let seed = 7, feats_i = 0; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const feats = fc.features.map(f => {
@@ -118,6 +118,11 @@ async function loadTrees() {
 }
 
 // ------------------------------------------------------------------ landmark towers (three.js custom layer)
+// a dropped download is tried three times; after that the map says what is missing instead of failing silently
+const missing = new Set();
+function lost(what) { missing.add(what); let n = $("lost"); if (!n) { n = Object.assign(document.createElement("p"), { id: "lost", className: "lost" }); n.setAttribute("role", "status"); document.body.append(n); } n.textContent = `Could not load: ${[...missing].join(", ")}. Reload the page to try again.`; }
+async function getJSON(url, n = 3) { for (let i = 1; ; i++) { try { const r = await fetch(url); if (!r.ok) throw new Error(`HTTP ${r.status}`); return await r.json(); } catch (e) { if (i >= n) throw e; await new Promise(s => setTimeout(s, 700 * i)); } } }
+function loadModel(url, ok, what, i = 1) { new GLTFLoader().load(url, ok, undefined, () => i < 3 ? setTimeout(loadModel, 700 * i, url, ok, what, i + 1) : lost(what)); }
 const heroLayer = (() => {
   let renderer, scene, camera, groups = {}, m_;
   // Saqr, the guide falcon (data/saqr.glb: skinned, clips flap / glide / look, faces -Z, ~0.62 m long)
@@ -138,12 +143,12 @@ const heroLayer = (() => {
       renderer = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: true });
       renderer.autoClear = false;
       const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-      new GLTFLoader().load("data/landmarks.glb", g => {
+      loadModel("data/landmarks.glb", g => {
         for (const k of Object.keys(SITES)) { groups[k] = new THREE.Group(); scene.add(groups[k]); }
         [...g.scene.children].forEach(o => groups[siteOf(o.name.toLowerCase())].add(o));
         this.updateElevation(); m.triggerRepaint();
-      });
-      new GLTFLoader().load("data/saqr.glb", g => {
+      }, "landmark towers");
+      loadModel("data/saqr.glb", g => {
         bird.gltf = g; bird.obj = g.scene; bird.obj.visible = false; bird.obj.rotation.order = "YXZ"; scene.add(bird.obj);
         bird.obj.traverse(o => { if (o.isMesh) o.frustumCulled = false; });   // skinned bounds lag the animation
         bird.mixer = new THREE.AnimationMixer(bird.obj);
@@ -151,7 +156,7 @@ const heroLayer = (() => {
         bird.act.look.setLoop(THREE.LoopOnce, 1); bird.act.look.clampWhenFinished = false;
         bird.mixer.addEventListener("finished", () => this.play("glide", 0.6));
         this.play("glide", 0);
-      });
+      }, "the falcon");
     },
     updateElevation() {
       for (const [k, ll] of Object.entries(SITES)) if (groups[k]) groups[k].position.y = (map.getTerrain() ? map.queryTerrainElevation(ll) : 0) || 0;
@@ -339,10 +344,13 @@ map.on("load", async () => {
   map.setTerrain({ source: "dem", exaggeration: 1 });
   map.addLayer(heroLayer, "pois");
   map.on("terrain", () => heroLayer.updateElevation());
+  // MapLibre 4.7.1 locks the ground height when easeTo starts and only flyTo and dragging unlock it again. If the terrain had not
+  // loaded by then, the height stayed 0 (Riyadh is ~600 m up) and the camera flew below the city. Unlock after every move.
+  map.on("moveend", () => { if (map._elevationFreeze && !map.isEasing() && !map.handlers?._terrainMovement) { map._elevationFreeze = false; map.triggerRepaint(); } });
   map.once("idle", () => { heroLayer.updateElevation(); map.triggerRepaint(); });
-  loadTrees();
+  loadTrees().catch(() => lost("trees"));
   try {
-    META = await (await fetch("data/meta.json")).json();
+    META = await getJSON("data/meta.json");
     const c = META.height_source_counts, n = META.buildings, pct = v => (100 * v / n).toFixed(v / n < 0.01 ? 2 : 1) + "%";
     $("pct-measured").textContent = pct(c.osm);
     $("legend").innerHTML = [["#2f9e44", "Measured (OSM tag)", c.osm], ["#e8a33d", "Estimated, OSM footprint", c.rule], ["#d9693b", "Estimated, Microsoft footprint", c.ms_rule], ["#7c4dff", "Estimated, KAFD tower rule", c.kafd_rule]]
@@ -351,7 +359,7 @@ map.on("load", async () => {
       ["Places (OpenStreetMap)", META.pois.toLocaleString()], ["3D area", "11.7 × 13.1 km"], ["Sun direction for shading", `${SUN.az}° az, ${SUN.el}° el`]]
       .map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");
   } catch (e) {}
-  try { POIS = (await (await fetch("data/pois.geojson")).json()).features; } catch (e) {}
+  try { POIS = (await getJSON("data/pois.geojson")).features; } catch (e) { lost("places for search"); }
 });
 map.on("sourcedata", e => { if (e.sourceId === "buildings" && e.isSourceLoaded) $("loading").hidden = true; });
 setTimeout(() => $("loading").hidden = true, 20000);

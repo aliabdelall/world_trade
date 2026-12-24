@@ -163,3 +163,5 @@ kbd{display:inline-block;min-width:22px;text-align:center;font:600 12px Inter,sa
 .walk-status{position:absolute;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);margin:0;font:600 14px Inter,sans-serif;background:rgba(20,17,13,.72);padding:6px 12px;border-radius:8px}
 .walk-status:empty{display:none}
 .walkhud .hud-bird[aria-pressed=true]{background:#3b6e5a}
+.lost{position:fixed;left:14px;top:calc(14px + env(safe-area-inset-top));max-width:min(340px,calc(100vw - 130px));margin:0;padding:10px 14px;background:var(--glass);border:1px solid var(--line);border-radius:8px;z-index:7;font-size:14px}
+.countdown.wait{font-size:min(9vw,56px)}

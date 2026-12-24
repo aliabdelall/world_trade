@@ -24,7 +24,7 @@ export function initTrees3D({ map, hero, points }) {
   const group = new THREE.Group(); group.name = "trees3d"; group.visible = false;
   let ready = 0, enabled = true, last = null, absE = new Float32Array(n), shown = [];
   const loader = new GLTFLoader();
-  models.forEach((m, k) => loader.load(m.url, g => {
+  const get = (m, k, i = 1) => loader.load(m.url, g => {
     g.scene.updateMatrixWorld(true);
     m.parts = [];
     g.scene.traverse(o => {
@@ -42,7 +42,8 @@ export function initTrees3D({ map, hero, points }) {
       group.add(im); m.parts.push(im);
     });
     if (++ready === models.length) { last = null; update(); }
-  }));
+  }, undefined, () => { if (i < 3) setTimeout(get, 700 * i, m, k, i + 1); });   // if all three tries fail the simple map trees stay
+  models.forEach((m, k) => get(m, k));
   const tryAttach = () => { if (hero.scene) hero.scene.add(group); else setTimeout(tryAttach, 200); };
   tryAttach();
 

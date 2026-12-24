@@ -236,7 +236,7 @@ let SRC='hero.glb';
 if(self.__HERO_B64){const bin=atob(self.__HERO_B64);const u=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   SRC=URL.createObjectURL(new Blob([u],{type:'model/gltf-binary'}));}
-new GLTFLoader().load(SRC,gl=>{
+let tries=0; const getHero=()=>new GLTFLoader().load(SRC,gl=>{
   scene.add(gl.scene);
   mixer=new THREE.AnimationMixer(gl.scene);
   gl.animations.forEach(a=>{acts[a.name]=mixer.clipAction(a);
@@ -248,7 +248,8 @@ new GLTFLoader().load(SRC,gl=>{
   document.getElementById('stats').textContent=
     Object.keys(acts).length+' clips: '+Object.keys(acts).join(', ');
   resize();
-},undefined,e=>{document.getElementById('load').textContent='could not load the model';});
+},undefined,e=>{if(++tries<3)setTimeout(getHero,700*tries);else document.getElementById('load').textContent='could not load the model';});
+getHero();
 
 // orbit
 let drag=false,px=0,py=0;
