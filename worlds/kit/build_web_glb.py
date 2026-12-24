@@ -289,6 +289,19 @@ def bvh_of(objs):
     return bm_all, owners, BVHTree.FromBMesh(bm_all, epsilon=0.0)
 
 
+def seen(bvh, p, eps, reach):
+    return any(bvh.ray_cast(p + d * eps, d, reach)[0] is None for d in FIB)
+
+
+def edge_seen(bvh, f, c, eps, reach):
+    """A plate over the middle of a large face hides its centre but not its rim, so sample the rim too."""
+    if f.calc_area() < SIZE * SIZE * 2e-6:
+        return False
+    vs = [v.co for v in f.verts]; k = len(vs)
+    return any(seen(bvh, vs[j].lerp(vs[(j + 1) % k], u).lerp(c, w), eps, reach)
+               for w in (.06, .3, .6) for j in range(k) for u in (0, .25, .5, .75))
+
+
 whole = bvh_of([o for objs in copies.values() for o in objs]) if CULL == "model" else None
 for sec, objs in copies.items():
     target = SECTIONS[sec][1]
@@ -307,7 +320,7 @@ for sec, objs in copies.items():
             hid = []
             for fi in range(a, b):
                 c = bm_all.faces[fi].calc_center_median(); tested += 1
-                if not any(bvh.ray_cast(c + d * eps, d, reach)[0] is None for d in FIB):
+                if not seen(bvh, c, eps, reach) and not edge_seen(bvh, bm_all.faces[fi], c, eps, reach):
                     hid.append(fi - a)
             if hid:
                 bmo = bmesh.new(); bmo.from_mesh(o.data); bmo.faces.ensure_lookup_table()
