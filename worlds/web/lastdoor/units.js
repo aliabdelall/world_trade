@@ -11,7 +11,9 @@ const LOOK = {   // light colours, detail scale
 export const LK = LOOK;
 export async function load(name, tier = 'game') {      // tiers: game (very light), light, heavy
   const id = name+'_'+tier; if (cache[id]) return cache[id]; prog[id] = 0; onProg();
-  return cache[id] = (async () => { const g = await gl.loadAsync(`${base}${id}.glb`, e => { prog[id] = Math.min(.97, e.loaded/(e.total || 4e6)); onProg(); }); const park = Object.fromEntries(Object.entries(RIG[name]?.park || {}).map(([k, p]) => [k.replace(/^\d+_/, ''), p])); const s = sections(g, park); if (name === 'mech' && s.arm) { split(s, 'arm', 'uarm', 'farm', 1.405, .10); split(s, 'leg', 'thigh', 'shin', .60, .12); } prog[id] = 1; onProg(); return s; })();
+  const get = () => gl.loadAsync(`${base}${id}.glb`, e => { prog[id] = Math.min(.97, e.loaded/(e.total || 4e6)); onProg(); });
+  return cache[id] = (async () => { let g; try { g = await get(); } catch { await new Promise(r => setTimeout(r, 800)); try { g = await get(); } catch (e) { delete cache[id]; delete prog[id]; throw e; } }   // one retry, and a failure is never remembered
+    const park = Object.fromEntries(Object.entries(RIG[name]?.park || {}).map(([k, p]) => [k.replace(/^\d+_/, ''), p])); const s = sections(g, park); if (name === 'mech' && s.arm) { split(s, 'arm', 'uarm', 'farm', 1.405, .10); split(s, 'leg', 'thigh', 'shin', .60, .12); } prog[id] = 1; onProg(); return s; })();
 }
 // cut one baked limb into two at a joint: whole loose parts go to one side, the long core is cut through
 function split(sec, from, up, low, z, tol) { sec[up] = []; sec[low] = []; for (const { geometry: g, material } of sec[from]) { const p = g.attributes.position, ix = g.index.array, n = p.count, par = new Int32Array(n).map((_, i) => i), find = a => { while (par[a] !== a) a = par[a] = par[par[a]]; return a; }, weld = new Map(); for (let i = 0; i < n; i++) { const k = `${Math.round(p.getX(i)*4e3)},${Math.round(p.getY(i)*4e3)},${Math.round(p.getZ(i)*4e3)}`, w = weld.get(k); if (w === undefined) weld.set(k, i); else par[find(i)] = find(w); }
