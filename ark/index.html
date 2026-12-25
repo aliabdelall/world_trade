@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wooden ark sizing</title>
+<meta name="claude:search" content="A concept design for a wooden ship that carries a male and female of every animal that cannot live in the sea, with four months of food. Turn and take apart a 3D cutaway of the seven decks, change the assumptions and see the ship resize, and read the animal, food, housing and strength figures. Also known as Noah's ark size calculator, ark feasibility study.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Zilla+Slab:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d21);--ink:light-dark(#12272b,#e8f0ef);--soft:light-dark(#4d6468,#a5babb);--line:light-dark(#cbd8d8,#2a4247);--sea:#0d4650;--wood:light-dark(#9a5a22,#dd9a58);--tint:light-dark(#eaf2f1,#12292e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);max-width:20ch}h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}h3{font-size:20px;margin:26px 0 6px}
+p{max-width:68ch;margin:0 0 14px}.sea{background:var(--sea);color:#f2f8f7}.sea p{color:#cfe2e1}.tint{background:var(--tint)}
+.top{padding-bottom:0}.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px 24px;margin:24px 0}
+.nums b{display:block;font:600 30px/1.1 "Zilla Slab",serif}.nums span{font-size:15px;color:#cfe2e1}
+#view{position:relative;margin-inline:calc(-1*max(5vw,16px));height:min(62vh,540px);min-height:340px;touch-action:pan-y}#view canvas{display:block;width:100%;height:100%}
+#msg{position:absolute;inset:auto 16px 16px;text-align:center;color:#cfe2e1}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding:14px 0 6px}label{font-size:16px}
+input[type=range]{width:100%;height:44px;accent-color:#d58f4c}.ctl label{flex:1 1 230px}
+button{min-height:44px;padding:0 14px;font:600 16px "Source Sans 3",sans-serif;border:1px solid #6d9799;background:transparent;color:#f2f8f7;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:#f2f8f7;color:#0d4650}:focus-visible{outline:3px solid #d58f4c;outline-offset:2px}
+.decks{display:flex;flex-wrap:wrap;gap:8px}#deck{min-height:3.2em;margin-top:12px;color:#f2f8f7}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px 56px}
+.bar{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 5.4em;gap:12px;align-items:center;padding:6px 0;font-size:16px}
+.bar i{display:block;height:16px;background:var(--wood);border-radius:0 4px 4px 0;min-width:2px}.bar b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.out{font:600 clamp(28px,4vw,42px)/1.1 "Zilla Slab",serif;margin:8px 0}.note{color:var(--soft);font-size:15px}a{color:inherit}li{margin-bottom:8px;max-width:70ch}ul{padding-left:20px;margin:0}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:#9a5a22}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,8.4em) minmax(0,1fr) 4.6em;gap:8px;font-size:15px}table{font-size:14px}}
+</style></head><body>
+<header class="band sea top"><div class="in">
+<h1>The ark would be 135 metres long, sized by floor space, not weight</h1>
+<p style="margin-top:14px">A male and a female of every named animal that cannot live in the sea weigh about 160 tonnes. Their food for four months weighs about 500. A wooden ship carries that easily. The floor they need sets the size, and about a quarter of the animals' floor goes to insects and other tiny creatures.</p>
+<div class="nums"><div><b>135 × 27 m</b><span>length and width</span></div><div><b>19.2 m</b><span>keel to top deck, 7 decks</span></div><div><b>22,000 m²</b><span>floor needed</span></div><div><b>1.28 million</b><span>species, two of each</span></div><div><b>13,600 m³</b><span>timber</span></div><div><b>230</b><span>crew</span></div></div>
+</div><div id="view"><div id="msg">Loading the 3D model…</div></div></header>
+<section class="band sea" style="padding-top:8px"><div class="in">
+<div class="ctl"><label for="lift">Lift the decks apart<input id="lift" type="range" min="0" max="100" value="0"></label><button id="hull" aria-pressed="true">Hull side</button><button id="spin" aria-pressed="false">Turn slowly</button></div>
+<div class="decks" id="btns" role="group" aria-label="Choose a deck"></div><p id="deck"></p>
+<p style="font-size:15px">Drag to turn. One side of the hull is cut away. Boxes show the space each group takes, not a finished layout. The standing figure and the elephants are to scale.</p></div></section>
+
+<section class="band"><div class="in"><h2>1. The animals</h2>
+<p>The test for a place aboard was yours: can it survive in the sea? Whales, dolphins, sea turtles, sea snakes, marine fish and marine invertebrates stay in the water. Freshwater fish come aboard in tanks. Seals, walruses and seabirds come too, because they need to leave the water.</p>
+<div class="two"><div><h3>Species aboard</h3><div class="scroll"><table><thead><tr><th>Group</th><th class="n">Species</th><th class="n">Pairs weigh</th></tr></thead><tbody id="spec"></tbody></table></div></div>
+<div><h3>A few giants hold most of the weight</h3><p>Land and freshwater vertebrates except fish, by the weight of one animal.</p><div id="size"></div><p class="note" style="margin-top:12px">Tonnes alive, both sexes. The 131 species over 100 kg make up about 70% of this weight.</p></div></div></div></section>
+
+<section class="band tint"><div class="in"><h2>2. Food for four months</h2>
+<p>Each species' daily energy need comes from its body weight, then its recorded diet turns that into stored food. I added 15% for waste and 10% in reserve over 122 days. Drinking water is left out, as you asked.</p>
+<div class="two"><div><h3>Tonnes to load</h3><div id="food"></div></div><div><h3>What that means</h3><ul><li>The food fills about 1,140 m³, only about 4% of the ship's floor. Doubling the voyage to eight months adds about 3 m of length.</li><li>All food is stored dry: pressed hay, grain, dried fruit, dried insects, dried meat and fish.</li><li>A 500 kg cow gets 12.4 kg a day, or 2.5% of its weight. That matches New Zealand's minimum for shipping cattle.</li><li>Two forest elephants need about 15 tonnes between them.</li></ul></div></div></div></section>
+
+<section class="band"><div class="in"><h2>3. Housing and daily running</h2>
+<p>Each animal gets three times the floor it covers when lying flat on its side, and birds get six times. That gives 33 m² for an elephant, close to the 37 m² (400 sq ft) zoo indoor minimum. A horse gets 8.5 m², less than a normal 13 m² stable. Half of every animal deck is aisle.</p>
+<div class="two"><div><h3>Floor by use, m²</h3><div id="floor"></div></div><div><h3>Running the ship</h3><ul>
+<li><b>Crew:</b> 230 people working 9 hours a day. About half of that work is tending 1.2 million small boxes, at an average of 2.4 seconds a box each day. This only works if most insects are kept cool and dormant.</li>
+<li><b>Air:</b> about 240,000 m³ an hour, to carry off 400 kW of body heat with a 5 °C rise.</li>
+<li><b>Tanks:</b> 1,150 tonnes of water for fish, river dolphins, a manatee pair and pond life. That is more than all the food and animals together.</li>
+<li><b>Waste:</b> several tonnes of manure a day, sent overboard down chutes.</li>
+<li><b>Drinking water, not counted:</b> about 1,400 tonnes over the voyage. The 3,600 m² roof would collect that from about 100 mm of rain a month.</li></ul></div></div></div></section>
+
+<section class="band tint"><div class="in"><h2>4. The ship</h2>
+<p>I ran the same strength formula on the Wyoming, the largest wooden ship with a well-recorded life. Its hull was about 100 m long, and it bent in heavy seas until water came through the planks. The ark is longer, so it has to be much deeper and thicker to bend less. Wood thicknesses for both ships are my estimates.</p>
+<div class="two"><div class="scroll"><table><thead><tr><th></th><th class="n">Ark</th><th class="n">Wyoming, 1909</th></tr></thead><tbody>
+<tr><td>Hull length × width</td><td class="n">135 × 27 m</td><td class="n">100 × 15 m</td></tr><tr><td>Hull depth</td><td class="n">19.2 m</td><td class="n">10 m</td></tr><tr><td>Length ÷ depth</td><td class="n">7</td><td class="n">10</td></tr><tr><td>Peak bending stress</td><td class="n">3.1 MPa</td><td class="n">6.8 MPa</td></tr><tr><td>Loaded weight</td><td class="n">17,500 t</td><td class="n">about 9,100 t</td></tr><tr><td>Depth in water</td><td class="n">5.5 m</td><td class="n">9.3 m</td></tr></tbody></table></div>
+<div><ul><li><b>Build it from glued laminated timber.</b> Bottom 60 cm thick, top deck and sides 45 cm, plus two full-length inner walls of 30 cm. Traditional planks slip against each other, which is what defeated the Wyoming.</li>
+<li><b>It floats too high when loaded.</b> Without ballast it would sit only 3.1 m deep and catch the wind. The design takes on about 7,600 tonnes of seawater low in the hull.</li>
+<li><b>It is stable but lively.</b> It rolls about every 7 seconds, quicker than is comfortable for standing animals. Deep side keels and roll tanks would be the next thing to study.</li>
+<li><b>With traditional shipbuilding, use six ships.</b> Six hulls of 75 × 15.5 m with four decks give the same floor, at a length wooden yards really built.</li></ul></div></div></div></section>
+
+<section class="band"><div class="in"><h2>Change the assumptions</h2><div class="two"><div>
+<label for="days">Voyage: <b id="dv"></b><input id="days" type="range" min="1" max="12" value="4"></label>
+<label for="space">Pen and cage space: <b id="sv"></b><input id="space" type="range" min="33" max="200" value="100"></label>
+<label class="chk" for="inv"><input id="inv" type="checkbox" checked>Bring insects and other invertebrates</label>
+<label class="chk" for="unk"><input id="unk" type="checkbox">Include insects not yet named (5.5 million species in all)</label></div>
+<div aria-live="polite"><div class="out" id="res"></div><p id="res2"></p><p class="note">Seven decks and the same proportions throughout. The design above rounds up to 135 × 27 m. Strength is not rechecked here, and longer hulls bend more.</p></div></div></div></section>
+
+<section class="band tint"><div class="in"><h2>How far to trust this</h2><ul>
+<li><b>Solid:</b> weights for most mammals and birds come from species databases. The number of named species comes from the IUCN list for 2025.</li>
+<li><b>Estimated by me:</b> insect weights and box sizes, the counts of land snails, freshwater snails, worms and similar groups, tank sizes, crew minutes and wood thicknesses. Box size matters most.</li>
+<li><b>Partly filled in:</b> only about 2,500 of the 12,400 reptiles have a recorded weight. The rest take their family's average. Species named after the databases were built are given the weights of known small ones.</li>
+<li><b>Not solved:</b> animals that eat only fresh leaves or live prey, such as koalas and many snakes. Many insects also live less than four months as adults and would have to travel as eggs or pupae.</li>
+<li><b>No male and female:</b> some species are all female, and ants, bees and termites need a colony. Colonies have extra room in the total.</li>
+<li><b>One check I could not finish:</b> the original food-energy paper was blocked. Its scaling powers are confirmed by a later source, but I entered its multipliers from memory. The cattle check above supports them.</li>
+<li><b>This is a size study,</b> not a design to build from. A naval architect would need to check strength, joints, fire and flooding.</li></ul>
+<h3>Sources</h3><p class="note"><a href="https://ourworldindata.org/grapher/number-of-described-species">IUCN species counts, via Our World in Data</a> · EltonTraits 1.0 (mammal and bird weights and diets) · Amniote Life-history Database · AmphiBIO · <a href="https://huggingface.co/datasets/cboettig/fishbase">FishBase</a> · <a href="https://calacademy.org/scientists/projects/eschmeyers-catalog-of-fishes">Catalog of Fishes</a> · <a href="https://doi.org/10.1146/annurev.nutr.19.1.247">Nagy and others 1999, energy needs</a> · <a href="https://www.sciencedirect.com/science/article/abs/pii/S0168159108002694">Petherick and Phillips, space for livestock</a> · <a href="https://www.mpi.govt.nz/dmsdocument/911-Livestock-Export-by-Sea-Guidance-for-Cattle-">New Zealand cattle shipping guidance</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8785658/">Beetle weights, 3,161 species</a> · <a href="https://en.wikipedia.org/wiki/Wyoming_(schooner)">Wyoming</a> and <a href="https://en.wikipedia.org/wiki/List_of_longest_wooden_ships">longest wooden ships</a></p></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>{
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('en-US');
+const bars=(id,a)=>{const m=Math.max(...a.map(x=>x[1]));$(id).innerHTML=a.map(([n,v])=>`<div class="bar" title="${n}: ${f(v)}"><span>${n}</span><i style="width:${v/m*100}%"></i><b>${v<1?'<1':f(v)}</b></div>`).join('')};
+$('spec').innerHTML=[['Mammals','6,732','131 t'],['Birds','11,185','6 t'],['Reptiles','12,427','16 t'],['Amphibians','8,918','0.4 t'],['Freshwater fish','18,204','6 t'],['Insects','1,003,469','0.2 t'],['Spiders, snails, worms and others','219,315','0.3 t']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+bars('size',[['Over 1,000 kg',47],['100 to 1,000 kg',62],['10 to 100 kg',25],['1 to 10 kg',13],['100 g to 1 kg',4],['Under 100 g',1]]);
+bars('food',[['Pressed hay',308],['Dried meat and fish',51],['Dried insects',45],['Dried fruit',43],['Grain and pellets',38],['Fish and insect feed',11],['Sugar for nectar',2]]);
+bars('floor',[['Mammals',6106],['Insects and other small life',3672],['Stairs, ducts, drains',2138],['Spare margin',1995],['Birds',1900],['Crew',1840],['Fish, dolphins, manatees',1408],['Food and bedding',975],['Reptiles, amphibians',1001],['Clinic',563],['Machinery',350]].sort((a,b)=>b[1]-a[1]));
+const D=[['1 Tanks and stores','Freshwater fish tanks, pools for the manatees and river dolphins, all the food, and the machinery. The heaviest things sit lowest.'],['2 Giants','Elephants, rhinos, hippos, giraffes, cattle, camels, horses and big cats. Elephants use the height of decks 2 and 3 together.'],['3 Large animals','The upper half of the tall pens, with antelope, deer, bears, seals and pigs around them.'],['4 Small mammals and reptiles','Monkeys, small mammals in stacked cages, reptiles, amphibians and the clinic. Giraffes need an opening up into this deck.'],['5 Birds','11,185 pairs, from hummingbirds to ostriches, plus the first insect racks.'],['6 Insects','Cool, dim rooms of racked boxes, one box for each species.'],['7 Crew','Cabins and kitchens for 230 people, the last insect racks and some spare floor, under a rain-collecting roof.']];
+let pick=-1,apply=()=>{};
+$('btns').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-pressed="false">${d[0]}</button>`).join('');
+const say=()=>{$('deck').textContent=pick<0?'Choose a deck to see what it holds.':D[pick][1];document.querySelectorAll('#btns button').forEach((b,i)=>b.setAttribute('aria-pressed',i===pick));apply()};
+$('btns').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;pick=pick===i?-1:i;say()}};say();
+const calc=()=>{const mo=+$('days').value,s=+$('space').value/100,inv=$('inv').checked,unk=$('unk').checked&&inv;$('unk').disabled=!inv;
+ $('dv').textContent=mo+(mo>1?' months':' month');$('sv').textContent=Math.round(s*100)+'% of my allowance';
+ const iv=inv?3672.2+(unk?12236.8:0):0,an=9007.1*s+1174.1+233.8+iv,food=1144*mo/4,crewN=223.1-(inv?0:113.2)+(unk?416.3:0),crew=Math.ceil(crewN/10)*10;
+ const sub=an+food/1.43+174.8+crew*8+.04*an+350,area=sub*1.12*1.1,L=Math.sqrt(area/6.16*5);
+ $('res').textContent=`${Math.round(L)} × ${Math.round(L/5)} m`;$('res2').textContent=`${f(Math.round(area/100)*100)} m² of floor, ${f(497*mo/4)} tonnes of food and ${crew} crew.`+(L>150?' That is beyond what I would trust in one wooden hull, so split it between ships.':'')};
+for(const i of['days','space','inv','unk'])$(i).addEventListener('input',calc);calc();
+try{
+ const el=$('view'),T=THREE,R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));el.append(R.domElement);
+ const S=new T.Scene(),C=new T.PerspectiveCamera(32,1,1,1200),O=new T.OrbitControls(C,R.domElement);O.enableZoom=false;O.enablePan=false;O.maxPolarAngle=1.5;O.target.set(0,8,0);R.domElement.style.touchAction='pan-y';
+ S.add(new T.HemisphereLight(0xe8f6f5,0x4a3a2a,.85));const sun=new T.DirectionalLight(0xfff0d8,.8);sun.position.set(60,120,110);S.add(sun);
+ const wood=new T.MeshLambertMaterial({color:0xb27a45,side:2}),dark=new T.MeshLambertMaterial({color:0x7c4f2a,side:2}),floorM=new T.MeshLambertMaterial({color:0xd2a673,side:2});
+ // plan outline: half width at x, blunt ends
+ const hw=(x,y)=>{const t=Math.abs(x)/67.5,e=x>0?.6:.74,q=Math.max(0,(t-e)/(1-e)),k=x>0?1-q**2.1:Math.sqrt(Math.max(0,1-q**2.6));return 13.5*Math.max(k,.02)*(1-.22*Math.max(0,1-y/5)**2)};
+ const N=72,xs=[...Array(N+1)].map((_,i)=>-67.5*Math.cos(Math.PI*i/N));
+ const side=sg=>{const ys=[0,.6,1.5,3,5,9,14,19.2],p=[],ix=[];ys.forEach(y=>xs.forEach(x=>p.push(x,y,sg*hw(x,y))));for(let j=0;j<ys.length-1;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;ix.push(a,b,a+1,a+1,b,b+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return new T.Mesh(g,wood)};
+ const plate=(y,m,th)=>{const s=new T.Shape();xs.forEach((x,i)=>s[i?'lineTo':'moveTo'](x,hw(x,y)));[...xs].reverse().forEach(x=>s.lineTo(x,-hw(x,y)));const g=new T.ExtrudeGeometry(s,{depth:th,bevelEnabled:false});g.rotateX(Math.PI/2);return new T.Mesh(g,m)};
+ const near=side(1),far=side(-1);far.material=dark;S.add(far);const wales=new T.Group();[6,11,16].forEach(y=>{const c=new T.CatmullRomCurve3(xs.filter((_,i)=>i%2==0).map(x=>new T.Vector3(x,y,hw(x,y)+.15)));wales.add(new T.Mesh(new T.TubeGeometry(c,90,.35,5),dark))});near.add(wales);S.add(near);const keel=plate(.2,dark,.8);S.add(keel);
+ const col=[0x5fb3c4,0x9c8d7d,0xb8a07e,0x8fae6b,0xe0b04c,0xc9785a,0xe9e4d8],decks=[];let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const box=(g,m,x,y,z,w,h,d)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y+h/2,z);g.add(b)};
+ const inst=(g,m,list)=>{const I=new T.InstancedMesh(new T.BoxGeometry(1,1,1),m,list.length),M=new T.Matrix4();list.forEach((a,i)=>{M.makeScale(a[3],a[4],a[5]);M.setPosition(a[0],a[1]+a[4]/2,a[2]);I.setMatrixAt(i,M)});g.add(I)};
+ const ele=(g,x,z,s,r)=>{const e=new T.Group(),m=new T.MeshLambertMaterial({color:0x6d6a68});const ball=(a,b,c,p,q,w)=>{const o=new T.Mesh(new T.SphereGeometry(1,14,10),m);o.scale.set(p,q,w);o.position.set(a,b,c);e.add(o)};ball(0,2.1,0,1.75,1.05,.95);ball(1.9,2.5,0,.75,.75,.65);ball(1.55,2.5,.75,.12,.7,.5);ball(1.55,2.5,-.75,.12,.7,.5);[[1,.5],[1,-.5],[-1,.5],[-1,-.5]].forEach(([a,b])=>{const l=new T.Mesh(new T.CylinderGeometry(.28,.3,1.5,8),m);l.position.set(a,.75,b);e.add(l)});const t=new T.Mesh(new T.CylinderGeometry(.24,.1,2,8),m);t.position.set(2.6,1.4,0);t.rotation.z=.15;e.add(t);e.scale.setScalar(s);e.position.set(x,.05,z);e.rotation.y=r;g.add(e)};
+ for(let i=0;i<7;i++){const y=1+i*2.6,g=new T.Group();g.userData.y=y;const m=new T.MeshLambertMaterial({color:col[i],transparent:true}),fl=floorM.clone();fl.transparent=true;const p=plate(y,fl,.16);g.add(p);const L=[],h=[1.7,1.1,1.2,1.7,1.9,2,2.1][i],w=[5,8,6,2.6,2.2,3.4,4][i];
+  if(i!==2)for(const z of i==1?[-6.8,6.8]:i==0||i==6?[-8.5,-2.9,2.9,8.5]:[-10,-6,-2,2,6,10])for(let x=-60;x<61;x+=w+.7){const d=i==1?9:i==0||i==6?4.4:2.6;if(hw(x+w/2,y)<Math.abs(z)+d/2+.4||hw(x-w/2,y)<Math.abs(z)+d/2+.4)continue;if(i==1){for(const q of[-d/2,d/2])L.push([x,0,z+q,w,h,.12]);L.push([x-w/2,0,z,.12,h,d])}else L.push([x,0,z,w,h*(.86+.14*rnd()),d])}
+  else for(const z of[-11.5,11.5])for(let x=-44;x<44;x+=6.7)L.push([x,0,z,6,h,2.6]);
+  const M=L.map(a=>[a[0],a[1],a[2],a[3],a[4],a[5]]);inst(g,m,M);if(i==1){ele(g,8.7,7,1.25,.5);ele(g,17.4,6.4,1.1,2.6);ele(g,-8.7,7,1.1,.2);ele(g,-17.4,6.6,.95,2.8)}
+  if(i==2)g.children[0].geometry=(()=>{const s=new T.Shape();xs.forEach((x,k)=>s[k?'lineTo':'moveTo'](x,hw(x,y)));[...xs].reverse().forEach(x=>s.lineTo(x,-hw(x,y)));const H=new T.Path();H.moveTo(-40,-9.5);H.lineTo(40,-9.5);H.lineTo(40,9.5);H.lineTo(-40,9.5);s.holes.push(H);const q=new T.ExtrudeGeometry(s,{depth:.16,bevelEnabled:false});q.rotateX(Math.PI/2);return q})();
+  S.add(g);decks.push(g)}
+ const roof=new T.Group();roof.userData.y=19.2;roof.add(plate(19.2,wood,.45));const rs=new T.Shape();rs.moveTo(-10.5,0);rs.lineTo(0,2.6);rs.lineTo(10.5,0);const re=new T.ExtrudeGeometry(rs,{depth:96,bevelEnabled:false});re.translate(0,0,-48);re.rotateY(Math.PI/2);roof.add(new T.Mesh(re,dark));
+ const man=new T.Mesh(new T.CylinderGeometry(.28,.28,1.75,8),new T.MeshLambertMaterial({color:0xffffff}));man.position.set(55,.9,0);roof.add(man);S.add(roof);
+ const sea=new T.Mesh(new T.CircleGeometry(92,72),new T.MeshLambertMaterial({color:0x2a7f8b,transparent:true,opacity:.45,depthWrite:false}));sea.rotation.x=-Math.PI/2;sea.position.y=5.5;S.add(sea);
+ let show=true,lift=0,spin=false;near.scale.z=1;
+ const fit=()=>{const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const d=Math.max(158,235/Math.max(C.aspect,.62))*(1+lift*.42),v=C.position.clone().sub(O.target);if(!v.length()||v.length()>1e4)v.set(.5,.42,1);C.position.copy(O.target).add(v.setLength(d))};
+ const place=()=>{decks.forEach((g,i)=>{g.position.y=g.userData.y+lift*i*8;const on=pick<0||pick===i;g.children.forEach(c=>{if(c.material&&c.material.transparent)c.material.opacity=on?1:.16});g.children.forEach(c=>{if(c.isGroup)c.visible=on})});roof.position.y=19.2+lift*60;roof.visible=pick<0;near.visible=show&&lift<.02&&pick<0;far.visible=keel.visible=lift<.6;sea.visible=lift<.05;O.target.y=8+lift*30;fit()};
+ C.position.set(70,70,150);apply=place;
+ $('lift').oninput=e=>{lift=e.target.value/100;place()};$('hull').onclick=e=>{show=!show;e.target.setAttribute('aria-pressed',show);place()};$('spin').onclick=e=>{spin=!spin;e.target.setAttribute('aria-pressed',spin)};
+ show=false;$('hull').setAttribute('aria-pressed',false);place();const ro=new ResizeObserver(fit);ro.observe(el);$('msg').remove();
+ const loop=()=>{O.autoRotate=spin;O.autoRotateSpeed=.8;O.update();R.render(S,C);requestAnimationFrame(loop)};loop();
+}catch(e){const m=$('msg')||$('view');m.textContent='The 3D model could not start on this device. Every figure below still works.'}
+}</script></body></html>
