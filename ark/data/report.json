@@ -1,0 +1,6027 @@
+{
+ "imo": {
+  "T": 5.500000002887101,
+  "GM": 9.326633669077653,
+  "Cb": 0.850051743891897,
+  "period": 7.88286027470164,
+  "deg": [
+   0.0,
+   5.0,
+   10.0,
+   15.0,
+   20.0,
+   25.0,
+   30.0,
+   35.0,
+   40.0,
+   45.0,
+   50.0,
+   55.0,
+   60.0,
+   65.0,
+   70.0
+  ],
+  "gz": [
+   -3.4958160051022935e-17,
+   0.8148137312194554,
+   1.6238054050351964,
+   2.4108267942480004,
+   3.1670227557593438,
+   3.8916514395572013,
+   4.532324614577785,
+   5.0244797271366695,
+   5.413696664959091,
+   5.735877297097217,
+   6.02249369878613,
+   6.220698021790367,
+   6.261821324852184,
+   6.174404091129184,
+   5.982086639262112
+  ],
+  "a30": 1.2389170875089843,
+  "a40": 2.11174727780889,
+  "a3040": 0.8767853896645839,
+  "gz30": 4.532324614577785,
+  "maxat": 60.0,
+  "edge": 44.400000000000006,
+  "wind_heel": 0.35000000000000003,
+  "roll_ang": 17.89633366263965,
+  "area_a": 0.4593189419500119,
+  "area_b": 2.4724648318508295,
+  "ok": {
+   "a30": true,
+   "a40": true,
+   "a3040": true,
+   "gz": true,
+   "max": true,
+   "GM": true,
+   "steady": true,
+   "storm": true
+  },
+  "W": 18785.293498127943,
+  "KG": 5.2547317765480726,
+  "ballast": 6723.515802849433,
+  "light": 12061.77769527851
+ },
+ "box": {
+  "box": 0.8815348807832641,
+  "exact": 0.8815348807631103
+ },
+ "motion": {
+  "beam, keels only": [
+   {
+    "Hs": 1,
+    "Tp": 6,
+    "rms": 1.2896391438302608,
+    "max": 3.541981591707893,
+    "lat2": 0.024775840262270893,
+    "lat7": 0.0054783130466031175
+   },
+   {
+    "Hs": 2,
+    "Tp": 7,
+    "rms": 3.831175142867263,
+    "max": 11.191797424770545,
+    "lat2": 0.07276846138890018,
+    "lat7": 0.01623246889641028
+   },
+   {
+    "Hs": 4,
+    "Tp": 9,
+    "rms": 8.845013226660708,
+    "max": 28.222756457518454,
+    "lat2": 0.16490863668589165,
+    "lat7": 0.04390502179976627
+   },
+   {
+    "Hs": 6,
+    "Tp": 11,
+    "rms": 11.564898021255976,
+    "max": 37.57605879797126,
+    "lat2": 0.21275281428291168,
+    "lat7": 0.06457775350131895
+   },
+   {
+    "Hs": 9,
+    "Tp": 13,
+    "rms": 14.262169524673222,
+    "max": 47.12450677019448,
+    "lat2": 0.25862661523333635,
+    "lat7": 0.08676338648014777
+   }
+  ],
+  "beam, keels and roll tanks": [
+   {
+    "Hs": 1,
+    "Tp": 6,
+    "rms": 0.763330221841434,
+    "max": 2.1084108665868455,
+    "lat2": 0.014842068190607526,
+    "lat7": 0.004019498207205228
+   },
+   {
+    "Hs": 2,
+    "Tp": 7,
+    "rms": 2.0588188528566866,
+    "max": 6.3511283463961785,
+    "lat2": 0.03946378917716795,
+    "lat7": 0.009751106269110965
+   },
+   {
+    "Hs": 4,
+    "Tp": 9,
+    "rms": 4.703251425025156,
+    "max": 14.77314635335636,
+    "lat2": 0.08862014400610922,
+    "lat7": 0.026822409813296238
+   },
+   {
+    "Hs": 6,
+    "Tp": 11,
+    "rms": 6.348090339849012,
+    "max": 19.41231224547907,
+    "lat2": 0.11836863026574455,
+    "lat7": 0.042702920036987745
+   },
+   {
+    "Hs": 9,
+    "Tp": 13,
+    "rms": 8.027124962838244,
+    "max": 23.812316011922046,
+    "lat2": 0.14835459236744464,
+    "lat7": 0.06034974875637884
+   }
+  ],
+  "bow to the waves, keels and roll tanks": [
+   {
+    "Hs": 0.35,
+    "Tp": 6,
+    "rms": 0.2671655776445018,
+    "max": 0.7379438033053956,
+    "lat2": 0.005195041605363518,
+    "lat7": 0.001406744659425082
+   },
+   {
+    "Hs": 0.7,
+    "Tp": 7,
+    "rms": 0.7205889436957603,
+    "max": 2.22270212578997,
+    "lat2": 0.013819243410259932,
+    "lat7": 0.003415153691376244
+   },
+   {
+    "Hs": 1.4,
+    "Tp": 9,
+    "rms": 1.6447445662935638,
+    "max": 5.164026241658667,
+    "lat2": 0.03107959980003727,
+    "lat7": 0.009422462133646854
+   },
+   {
+    "Hs": 2.0999999999999996,
+    "Tp": 11,
+    "rms": 2.214461910034304,
+    "max": 6.768859863550528,
+    "lat2": 0.041502751487401304,
+    "lat7": 0.014996291026720694
+   },
+   {
+    "Hs": 3.15,
+    "Tp": 13,
+    "rms": 2.787773400867584,
+    "max": 8.25242058099441,
+    "lat2": 0.05194988241650134,
+    "lat7": 0.021153202890787235
+   }
+  ]
+ },
+ "seas": [
+  [
+   1,
+   6
+  ],
+  [
+   2,
+   7
+  ],
+  [
+   4,
+   9
+  ],
+  [
+   6,
+   11
+  ],
+  [
+   9,
+   13
+  ]
+ ],
+ "damage": [
+  {
+   "c": 1,
+   "max_draught": 12.248232878920437,
+   "freeboard": 6.951767121079563,
+   "trim": -10.012193212442769,
+   "GM": 7.854295326166639
+  },
+  {
+   "c": 2,
+   "max_draught": 10.680908681738632,
+   "freeboard": 8.519091318261367,
+   "trim": -6.939912787008978,
+   "GM": 7.361944852839579
+  },
+  {
+   "c": 3,
+   "max_draught": 8.525934514639788,
+   "freeboard": 10.674065485360211,
+   "trim": -3.1961649942534787,
+   "GM": 7.360824658204269
+  },
+  {
+   "c": 4,
+   "max_draught": 7.21905386654166,
+   "freeboard": 11.980946133458339,
+   "trim": -0.7264643198070468,
+   "GM": 7.360824658204271
+  },
+  {
+   "c": 5,
+   "max_draught": 7.678016536875463,
+   "freeboard": 11.521983463124537,
+   "trim": 1.5115096719220658,
+   "GM": 7.360824658204274
+  },
+  {
+   "c": 6,
+   "max_draught": 9.284199375194854,
+   "freeboard": 9.915800624805145,
+   "trim": 4.253651588118212,
+   "GM": 7.360824658204274
+  },
+  {
+   "c": 7,
+   "max_draught": 11.800258140745687,
+   "freeboard": 7.399741859254313,
+   "trim": 8.36680560990769,
+   "GM": 7.5307715642467885
+  },
+  {
+   "c": 8,
+   "max_draught": 10.642349999624305,
+   "freeboard": 8.557650000375695,
+   "trim": 7.331476998109315,
+   "GM": 8.435126400261966
+  }
+ ],
+ "sigma": 3.17328870985582,
+ "moment": 1058.5817268558712,
+ "still": 242.04584398774122,
+ "wy_sigma": 6.770209639876393,
+ "wyoming": {
+  "floor": 4915.584000000001,
+  "ships_floor": 4.8174340357629495,
+  "ships_vol": 5.828218888191466,
+  "payload": 3238.4502552785075,
+  "cap": 6100,
+  "mammal_floor": 6828.580210783224
+ },
+ "timber": 15308.065164121614,
+ "usable": 24147.2,
+ "weights": [
+  [
+   "Hull timber",
+   4763.774400000001
+  ],
+  [
+   "Frames",
+   1429.1323200000004
+  ],
+  [
+   "Decks",
+   1513.5120000000002
+  ],
+  [
+   "Pens and racks",
+   454.2971202668852
+  ],
+  [
+   "Roof",
+   258.72
+  ],
+  [
+   "Fastenings",
+   238.18872000000007
+  ],
+  [
+   "Machinery, ducts",
+   330
+  ],
+  [
+   "Fuel",
+   290
+  ],
+  [
+   "Tank water",
+   1719.1221577168253
+  ],
+  [
+   "Drinking water buffer",
+   200
+  ],
+  [
+   "Food",
+   534.7675073692382
+  ],
+  [
+   "Animals",
+   170.26346992555895
+  ],
+  [
+   "Crew and stores",
+   160.0
+  ]
+ ],
+ "sizing": {
+  "species": {
+   "pairs": 1282625,
+   "live_t": 170.26346992555895,
+   "food": {
+    "insect": 44.5824462455442,
+    "fruit": 43.50811278081365,
+    "nectar": 1.5813096088717953,
+    "meat": 54.60810234167966,
+    "hay": 342.94599325678223,
+    "grain": 36.52442403108362,
+    "fishfeed": 11.017119104463024
+   },
+   "food_t": 534.7675073692382,
+   "food_m3": 1237.4250875655327,
+   "zones": {
+    "Giants, over 1 tonne": 1810.8278745078564,
+    "Large mammals, 100 kg to 1 t": 3036.761564588696,
+    "Medium mammals, 10 to 100 kg": 1504.502845653342,
+    "Small mammals": 476.48792603332987,
+    "Birds": 1750.6718630610997,
+    "Reptiles and amphibians": 1074.4664672267515,
+    "Fish tanks": 1115.3813614552782,
+    "River dolphins and manatee": 623.3766233766233,
+    "Insects and small life": 3750.760816326531
+   },
+   "services": {
+    "Food": 865.332229066806,
+    "Bedding": 236.8873532383578,
+    "Crew": 1920.0,
+    "Clinic": 605.7294936891803,
+    "Machinery": 450.0,
+    "Stairs, ducts, drains": 2306.542370186862,
+    "Margin": 2152.772878841072
+   },
+   "floor": 23680.501667251785,
+   "water_t": 1719.1221577168253,
+   "crew": 240,
+   "heat_kW": 388.96367452460305,
+   "invL": 1378404.6,
+   "inv_n": 1224781,
+   "one_ship_L": 138.64049342895404
+  },
+  "subspecies": {
+   "pairs": 1384782,
+   "live_t": 403.8610958576486,
+   "food": {
+    "insect": 86.82427661247853,
+    "fruit": 100.86300366430461,
+    "nectar": 2.970852819892142,
+    "meat": 114.095103279407,
+    "hay": 960.7119272427776,
+    "grain": 81.48780570306971,
+    "fishfeed": 11.464606523111915
+   },
+   "food_t": 1358.4175758450415,
+   "food_m3": 3181.400336698119,
+   "zones": {
+    "Giants, over 1 tonne": 4511.6185757125295,
+    "Large mammals, 100 kg to 1 t": 7808.9928551117055,
+    "Medium mammals, 10 to 100 kg": 4458.758188158233,
+    "Small mammals": 978.8264135444706,
+    "Birds": 3324.4541724795745,
+    "Reptiles and amphibians": 1533.2840533724852,
+    "Fish tanks": 1115.3813614552782,
+    "River dolphins and manatee": 623.3766233766233,
+    "Insects and small life": 3997.1915846759716
+   },
+   "services": {
+    "Food": 2224.7554802084746,
+    "Bedding": 603.1129961667086,
+    "Crew": 2640.0,
+    "Clinic": 1134.0753531154749,
+    "Machinery": 450.0,
+    "Stairs, ducts, drains": 4248.459318885303,
+    "Margin": 3965.228697626284
+   },
+   "floor": 43617.51567388912,
+   "water_t": 1722.8298205504257,
+   "crew": 330,
+   "heat_kW": 961.4636465318307,
+   "invL": 1468967.9073684195,
+   "inv_n": 1305251,
+   "one_ship_L": 188.1590488320387
+  },
+  "breeds": {
+   "pairs": 1393671,
+   "live_t": 3256.461695857649,
+   "food": {
+    "insect": 86.82427661247854,
+    "fruit": 100.86300366430461,
+    "nectar": 2.970852819892142,
+    "meat": 164.34029143137082,
+    "hay": 9669.007947083248,
+    "grain": 725.9966270887833,
+    "fishfeed": 11.464606523111915
+   },
+   "food_t": 10761.46760522319,
+   "food_m3": 26044.182795504323,
+   "zones": {
+    "Giants, over 1 tonne": 4511.6185757125295,
+    "Large mammals, 100 kg to 1 t": 100600.68239026006,
+    "Medium mammals, 10 to 100 kg": 23730.03423370072,
+    "Small mammals": 1092.0454393750563,
+    "Birds": 7075.591934252846,
+    "Reptiles and amphibians": 1533.2840533724852,
+    "Fish tanks": 1115.3813614552782,
+    "River dolphins and manatee": 623.3766233766233,
+    "Insects and small life": 3997.1915846759716
+   },
+   "services": {
+    "Food": 18212.71524161141,
+    "Bedding": 4893.081414993477,
+    "Crew": 4240.0,
+    "Clinic": 5771.168247847263,
+    "Machinery": 450.0,
+    "Stairs, ducts, drains": 21341.540532076044,
+    "Margin": 19918.77116327098
+   },
+   "floor": 219106.48279598076,
+   "water_t": 1722.8298205504257,
+   "crew": 530,
+   "heat_kW": 6527.844715980501,
+   "invL": 1468967.9073684195,
+   "inv_n": 1305251,
+   "one_ship_L": 421.71811806067063
+  }
+ },
+ "breeds": [
+  [
+   "Cattle",
+   1265,
+   500,
+   "mam",
+   "plant"
+  ],
+  [
+   "Sheep",
+   1401,
+   55,
+   "mam",
+   "plant"
+  ],
+  [
+   "Goat",
+   754,
+   45,
+   "mam",
+   "plant"
+  ],
+  [
+   "Pig",
+   635,
+   150,
+   "mam",
+   "seed"
+  ],
+  [
+   "Horse",
+   839,
+   450,
+   "mam",
+   "plant"
+  ],
+  [
+   "Donkey",
+   186,
+   200,
+   "mam",
+   "plant"
+  ],
+  [
+   "Buffalo",
+   142,
+   450,
+   "mam",
+   "plant"
+  ],
+  [
+   "Dromedary",
+   106,
+   500,
+   "mam",
+   "plant"
+  ],
+  [
+   "Bactrian camel",
+   16,
+   650,
+   "mam",
+   "plant"
+  ],
+  [
+   "Yak",
+   40,
+   300,
+   "mam",
+   "plant"
+  ],
+  [
+   "Rabbit",
+   346,
+   3.5,
+   "mam",
+   "seed"
+  ],
+  [
+   "Guinea pig",
+   18,
+   1,
+   "mam",
+   "seed"
+  ],
+  [
+   "Other livestock",
+   205,
+   80,
+   "mam",
+   "plant"
+  ],
+  [
+   "Dog and cat (my count)",
+   400,
+   20,
+   "mam",
+   "meat"
+  ],
+  [
+   "Chicken",
+   1624,
+   2.5,
+   "bird",
+   "seed"
+  ],
+  [
+   "Duck",
+   300,
+   2.5,
+   "bird",
+   "seed"
+  ],
+  [
+   "Goose",
+   207,
+   5,
+   "bird",
+   "seed"
+  ],
+  [
+   "Guinea fowl",
+   59,
+   1.5,
+   "bird",
+   "seed"
+  ],
+  [
+   "Pigeon",
+   83,
+   0.4,
+   "bird",
+   "seed"
+  ],
+  [
+   "Quail",
+   48,
+   0.2,
+   "bird",
+   "seed"
+  ],
+  [
+   "Turkey",
+   120,
+   8,
+   "bird",
+   "seed"
+  ],
+  [
+   "Other poultry",
+   95,
+   10,
+   "bird",
+   "seed"
+  ]
+ ],
+ "census": {
+  "log": [
+   {
+    "g": "Mammals",
+    "listed": 6904,
+    "extinct": 115,
+    "sea": 98
+   },
+   {
+    "g": "Birds",
+    "listed": 11227,
+    "extinct": 127,
+    "sea": 0
+   },
+   {
+    "g": "Reptiles",
+    "listed": 12649,
+    "extinct": 0,
+    "sea": 71
+   },
+   {
+    "g": "Amphibians",
+    "listed": 8930,
+    "extinct": 7,
+    "sea": 0
+   },
+   {
+    "g": "Fish",
+    "listed": 38093,
+    "extinct": 289,
+    "sea": 19252
+   }
+  ],
+  "aboard": {
+   "fish": 18552,
+   "rep": 12578,
+   "bird": 11100,
+   "amp": 8923,
+   "mam": 6691
+  },
+  "inv": {
+   "Crabs, shrimps, woodlice": {
+    "dry": 13892,
+    "wet": 4922
+   },
+   "Insects": {
+    "dry": 1006655,
+    "wet": 6213
+   },
+   "Microscopic and tiny": {
+    "dry": 16054,
+    "wet": 4208
+   },
+   "Millipedes and centipedes": {
+    "dry": 16265,
+    "wet": 1
+   },
+   "Other small life": {
+    "dry": 13067,
+    "wet": 4877
+   },
+   "Snails, slugs, mussels": {
+    "dry": 29819,
+    "wet": 6968
+   },
+   "Spiders, mites, scorpions": {
+    "dry": 98080,
+    "wet": 0
+   },
+   "Worms and leeches": {
+    "dry": 2514,
+    "wet": 1246
+   }
+  },
+  "parasites": 14033,
+  "src": {
+   "amp": {
+    "recorded": 5165,
+    "genus average": 3676,
+    "family average": 74,
+    "order average": 8
+   },
+   "bird": {
+    "recorded": 9809,
+    "genus average": 1238,
+    "family average": 53
+   },
+   "fish": {
+    "recorded": 15487,
+    "genus average": 2826,
+    "family average": 192,
+    "group average": 27,
+    "order average": 20
+   },
+   "mam": {
+    "recorded": 5087,
+    "genus average": 1549,
+    "family average": 44,
+    "corrected": 10,
+    "order average": 1
+   },
+   "rep": {
+    "genus average": 7746,
+    "recorded": 2693,
+    "family average": 1910,
+    "order average": 229
+   }
+  },
+  "massrec": {
+   "amp": 0.6494497142574883,
+   "bird": 0.9047595633184842,
+   "fish": 0.9327168216891163,
+   "mam": 0.8800934416376774,
+   "rep": 0.5771081558535274
+  },
+  "poly": {
+   "amp": [
+    0,
+    0
+   ],
+   "bird": [
+    4970,
+    19682
+   ],
+   "fish": [
+    0,
+    0
+   ],
+   "mam": [
+    1404,
+    6322
+   ],
+   "rep": [
+    889,
+    2946
+   ]
+  },
+  "invsub": 80470,
+  "fishclash": 18,
+  "extinct_in_first_list": 64,
+  "fix": {
+   "Loxodonta cyclotis": [
+    4750.00001,
+    2700.0
+   ],
+   "Loxodonta africana": [
+    3940.03428,
+    4500.0
+   ],
+   "Elephas maximus": [
+    2915.04,
+    3400.0
+   ],
+   "Rhinoceros unicornis": [
+    1602.333,
+    1900.0
+   ],
+   "Hippopotamus amphibius": [
+    1417.48999,
+    1450.0
+   ],
+   "Sus philippensis": [
+    190.79229999999998,
+    70.0
+   ],
+   "Sus cebifrons": [
+    190.79229999999998,
+    50.0
+   ],
+   "Bubalus depressicornis": [
+    300.0,
+    225.0
+   ],
+   "Bos taurus": [
+    900.0,
+    650.0
+   ],
+   "Equus caballus": [
+    250.0,
+    450.0
+   ]
+  },
+  "aqua": [
+   "Trichechus inunguis",
+   "Sotalia fluviatilis",
+   "Inia araguaiaensis",
+   "Inia boliviensis",
+   "Inia geoffrensis",
+   "Inia humboldtiana",
+   "Platanista gangetica",
+   "Platanista minor"
+  ],
+  "giraffe": [
+   "Giraffa camelopardalis",
+   "Giraffa giraffa",
+   "Giraffa reticulata",
+   "Giraffa tippelskirchi"
+  ],
+  "odd": [
+   [
+    "Monodelphis scalops",
+    "mam",
+    0.741,
+    0.0597
+   ],
+   [
+    "Moschus fuscus",
+    "mam",
+    0.0125,
+    2.1459
+   ],
+   [
+    "Porphyrio hochstetteri",
+    "bird",
+    2.4622,
+    0.1806
+   ],
+   [
+    "Celeus ochraceus",
+    "bird",
+    0.0097,
+    0.1189
+   ],
+   [
+    "Pholidoscelis wetmorei",
+    "rep",
+    0.0017,
+    0.0447
+   ],
+   [
+    "Oxyrhopus occipitalis",
+    "rep",
+    0.027,
+    0.372
+   ],
+   [
+    "Phelsuma standingi",
+    "rep",
+    0.2145,
+    0.005
+   ],
+   [
+    "Naja annulata",
+    "rep",
+    0.384,
+    6.796
+   ],
+   [
+    "Trioceros melleri",
+    "rep",
+    0.3445,
+    0.0157
+   ],
+   [
+    "Anolis luteogularis",
+    "rep",
+    0.056,
+    0.0038
+   ],
+   [
+    "Varanus acanthurus",
+    "rep",
+    0.06,
+    0.8211
+   ],
+   [
+    "Phalotris bilineatus",
+    "rep",
+    1.906,
+    0.034
+   ],
+   [
+    "Atractus vertebralis",
+    "rep",
+    7.2755,
+    0.076
+   ],
+   [
+    "Varanus gilleni",
+    "rep",
+    0.065,
+    0.8211
+   ],
+   [
+    "Tiliqua adelaidensis",
+    "rep",
+    0.0112,
+    0.5284
+   ],
+   [
+    "Eutropis borealis",
+    "rep",
+    0.0015,
+    0.0269
+   ],
+   [
+    "Anolis noblei",
+    "rep",
+    0.056,
+    0.0038
+   ],
+   [
+    "Varanus brevicauda",
+    "rep",
+    0.01,
+    0.8211
+   ],
+   [
+    "Varanus primordius",
+    "rep",
+    0.0574,
+    0.8211
+   ],
+   [
+    "Anolis baleatus",
+    "rep",
+    0.0808,
+    0.0038
+   ],
+   [
+    "Tantilla striata",
+    "rep",
+    0.384,
+    0.019
+   ],
+   [
+    "Calamaria septentrionalis",
+    "rep",
+    4.563,
+    0.1
+   ],
+   [
+    "Varanus storri",
+    "rep",
+    0.0269,
+    0.8211
+   ],
+   [
+    "Varanus kingorum",
+    "rep",
+    0.0183,
+    0.8211
+   ],
+   [
+    "Varanus caudolineatus",
+    "rep",
+    0.0143,
+    0.8211
+   ],
+   [
+    "Chalcides boulengeri",
+    "rep",
+    0.0017,
+    0.033
+   ],
+   [
+    "Tantilla nigra",
+    "rep",
+    2.041,
+    0.019
+   ],
+   [
+    "Lachesis rhombeata",
+    "rep",
+    0.308,
+    5.817
+   ],
+   [
+    "Tupinambis teguixin",
+    "rep",
+    1.7735,
+    0.0556
+   ],
+   [
+    "Toxicocalamus ernstmayri",
+    "rep",
+    3.113,
+    0.125
+   ],
+   [
+    "Afrotyphlops schlegelii",
+    "rep",
+    0.001,
+    0.067
+   ],
+   [
+    "Sphenomorphus muelleri",
+    "rep",
+    0.0006,
+    0.0109
+   ],
+   [
+    "Dipsas gracilis",
+    "rep",
+    0.006,
+    0.42
+   ],
+   [
+    "Trachylepis laevis",
+    "rep",
+    0.0007,
+    0.0106
+   ],
+   [
+    "Erythrolamprus taeniurus",
+    "rep",
+    2.265,
+    0.1237
+   ],
+   [
+    "Varanus exanthematicus",
+    "rep",
+    35.5,
+    0.8211
+   ],
+   [
+    "Cryptoblepharus mertensi",
+    "rep",
+    0.0219,
+    0.0017
+   ],
+   [
+    "Sphenomorphus maculicollus",
+    "rep",
+    0.0006,
+    0.0109
+   ],
+   [
+    "Anolis baracoae",
+    "rep",
+    0.056,
+    0.0038
+   ],
+   [
+    "Laticauda semifasciata",
+    "rep",
+    0.024,
+    0.384
+   ],
+   [
+    "Lycodon septentrionalis",
+    "rep",
+    4.563,
+    0.2237
+   ],
+   [
+    "Oligodon vertebralis",
+    "rep",
+    7.2755,
+    0.2184
+   ],
+   [
+    "Sphaerodactylus microlepis",
+    "rep",
+    0.0097,
+    0.0005
+   ],
+   [
+    "Tantilla bairdi",
+    "rep",
+    4.03,
+    0.019
+   ],
+   [
+    "Erythrolamprus pygmaeus",
+    "rep",
+    0.006,
+    0.1237
+   ],
+   [
+    "Lycodon gracilis",
+    "rep",
+    0.006,
+    0.2237
+   ],
+   [
+    "Varanus pilbarensis",
+    "rep",
+    0.0303,
+    0.8211
+   ],
+   [
+    "Anolis equestris",
+    "rep",
+    0.056,
+    0.0038
+   ],
+   [
+    "Calliophis maculiceps",
+    "rep",
+    0.039,
+    0.5057
+   ],
+   [
+    "Anolis frenatus",
+    "rep",
+    0.0517,
+    0.0038
+   ],
+   [
+    "Phalotris nasutus",
+    "rep",
+    0.79,
+    0.034
+   ],
+   [
+    "Varanus glauerti",
+    "rep",
+    0.0392,
+    0.8211
+   ],
+   [
+    "Gallotia intermedia",
+    "rep",
+    0.0035,
+    0.0516
+   ],
+   [
+    "Anolis smallwoodi",
+    "rep",
+    0.056,
+    0.0038
+   ],
+   [
+    "Varanus salvadorii",
+    "rep",
+    51.5,
+    0.8211
+   ],
+   [
+    "Dendrelaphis atra",
+    "rep",
+    0.0722,
+    1.13
+   ],
+   [
+    "Atractus fuliginosus",
+    "rep",
+    6.484,
+    0.076
+   ],
+   [
+    "Varanus eremius",
+    "rep",
+    0.046,
+    0.8211
+   ],
+   [
+    "Platyceps gracilis",
+    "rep",
+    0.006,
+    0.471
+   ],
+   [
+    "Podocnemis sextuberculata",
+    "rep",
+    0.0143,
+    4.5
+   ],
+   [
+    "Anolis cuvieri",
+    "rep",
+    0.0466,
+    0.0038
+   ],
+   [
+    "Afrotyphlops brevis",
+    "rep",
+    0.001,
+    0.067
+   ],
+   [
+    "Varanus komodoensis",
+    "rep",
+    41.07,
+    0.8211
+   ],
+   [
+    "Lygodactylus madagascariensis",
+    "rep",
+    0.0207,
+    0.0015
+   ],
+   [
+    "Thorius longicaudus",
+    "amp",
+    0.028,
+    0.0004
+   ],
+   [
+    "Eleutherodactylus inoptatus",
+    "amp",
+    0.0436,
+    0.0022
+   ],
+   [
+    "Bufotes surdus",
+    "amp",
+    0.0008,
+    0.0334
+   ],
+   [
+    "Dendropsophus phlebodes",
+    "amp",
+    0.029,
+    0.0014
+   ],
+   [
+    "Boulenophrys shuichengensis",
+    "amp",
+    0.1027,
+    0.0076
+   ],
+   [
+    "Mixophyes australis",
+    "amp",
+    0.001,
+    0.0385
+   ],
+   [
+    "Leptodactylus hylodes",
+    "amp",
+    0.0012,
+    0.0143
+   ],
+   [
+    "Hylarana novaeguineae",
+    "amp",
+    0.0006,
+    0.0206
+   ],
+   [
+    "Osteocephalus helenae",
+    "amp",
+    0.0006,
+    0.0173
+   ],
+   [
+    "Batrachoseps minor",
+    "amp",
+    0.0001,
+    0.0044
+   ],
+   [
+    "Caecilia thompsoni",
+    "amp",
+    1.7559,
+    0.1157
+   ],
+   [
+    "Cornufer vitianus",
+    "amp",
+    0.0832,
+    0.0049
+   ],
+   [
+    "Centrolene geckoidea",
+    "amp",
+    0.0269,
+    0.0012
+   ],
+   [
+    "Mantidactylus grandidieri",
+    "amp",
+    0.0789,
+    0.0038
+   ],
+   [
+    "Bolitoglossa robusta",
+    "amp",
+    0.0615,
+    0.0026
+   ],
+   [
+    "Pseudis caraya",
+    "amp",
+    0.0008,
+    0.0127
+   ],
+   [
+    "Mannophryne olmonae",
+    "amp",
+    0.028,
+    0.0021
+   ],
+   [
+    "Dendropsophus sartori",
+    "amp",
+    0.028,
+    0.0014
+   ],
+   [
+    "Leptodactylus paraensis",
+    "amp",
+    0.2377,
+    0.0143
+   ],
+   [
+    "Batrachoseps luciae",
+    "amp",
+    0.0003,
+    0.0044
+   ],
+   [
+    "Xenorhina gigantea",
+    "amp",
+    0.0465,
+    0.0038
+   ],
+   [
+    "Bolitoglossa dofleini",
+    "amp",
+    0.0437,
+    0.0026
+   ],
+   [
+    "Leptodactylus knudseni",
+    "amp",
+    0.22,
+    0.0143
+   ],
+   [
+    "Nanohyla arboricola",
+    "amp",
+    0.0066,
+    0.0005
+   ],
+   [
+    "Rhinella arenarum",
+    "amp",
+    0.258,
+    0.0178
+   ],
+   [
+    "Osteopilus wilderi",
+    "amp",
+    0.0017,
+    0.0418
+   ],
+   [
+    "Bufo exiguus",
+    "amp",
+    0.0031,
+    0.0832
+   ],
+   [
+    "Plethodontohyla inguinalis",
+    "amp",
+    0.0631,
+    0.0038
+   ],
+   [
+    "Cornufer opisthodon",
+    "amp",
+    0.178,
+    0.0049
+   ],
+   [
+    "Leptodactylus turimiquensis",
+    "amp",
+    0.2466,
+    0.0143
+   ],
+   [
+    "Uraeotyphlus bombayensis",
+    "amp",
+    0.1032,
+    0.0076
+   ],
+   [
+    "Brachycephalus didactylus",
+    "amp",
+    0.015,
+    0.0007
+   ],
+   [
+    "Leptodactylus pentadactylus",
+    "amp",
+    0.415,
+    0.0143
+   ],
+   [
+    "Boana boans",
+    "amp",
+    0.1411,
+    0.0092
+   ],
+   [
+    "Eleutherodactylus jaumei",
+    "amp",
+    0.0002,
+    0.0022
+   ],
+   [
+    "Limnonectes rhacodus",
+    "amp",
+    0.0011,
+    0.0225
+   ],
+   [
+    "Leptodactylus peritoaktites",
+    "amp",
+    0.1902,
+    0.0143
+   ],
+   [
+    "Incilius guanacaste",
+    "amp",
+    0.0007,
+    0.0465
+   ],
+   [
+    "Eleutherodactylus chlorophenax",
+    "amp",
+    0.0296,
+    0.0022
+   ],
+   [
+    "Eleutherodactylus leprus",
+    "amp",
+    0.029,
+    0.0022
+   ],
+   [
+    "Eleutherodactylus zeus",
+    "amp",
+    0.0368,
+    0.0022
+   ],
+   [
+    "Craugastor persimilis",
+    "amp",
+    0.0009,
+    0.0127
+   ],
+   [
+    "Craugastor saltuarius",
+    "amp",
+    0.0008,
+    0.0127
+   ],
+   [
+    "Cornufer parkeri",
+    "amp",
+    0.0004,
+    0.0049
+   ],
+   [
+    "Leptodactylus rhodomerus",
+    "amp",
+    0.2369,
+    0.0143
+   ],
+   [
+    "Boophis sandrae",
+    "amp",
+    0.0631,
+    0.0041
+   ],
+   [
+    "Elachistocleis surinamensis",
+    "amp",
+    0.048,
+    0.0036
+   ],
+   [
+    "Ischnocnema parva",
+    "amp",
+    0.019,
+    0.0012
+   ],
+   [
+    "Thorius narisovalis",
+    "amp",
+    0.0,
+    0.0004
+   ],
+   [
+    "Adenomera martinezi",
+    "amp",
+    0.0011,
+    0.031
+   ],
+   [
+    "Oedipina tomasi",
+    "amp",
+    0.0009,
+    0.0156
+   ],
+   [
+    "Uperodon globulosus",
+    "amp",
+    0.0381,
+    0.0027
+   ],
+   [
+    "Nototriton stuarti",
+    "amp",
+    0.0284,
+    0.0012
+   ],
+   [
+    "Sclerophrys urunguensis",
+    "amp",
+    0.0017,
+    0.0298
+   ],
+   [
+    "Peltophryne longinasus",
+    "amp",
+    0.003,
+    0.1071
+   ],
+   [
+    "Eleutherodactylus cubanus",
+    "amp",
+    0.0002,
+    0.0022
+   ],
+   [
+    "Thorius grandis",
+    "amp",
+    0.0329,
+    0.0004
+   ],
+   [
+    "Pseudis laevis",
+    "amp",
+    0.0007,
+    0.0127
+   ],
+   [
+    "Leptodactylus vastus",
+    "amp",
+    1.0,
+    0.0143
+   ],
+   [
+    "Craugastor stejnegerianus",
+    "amp",
+    0.0008,
+    0.0127
+   ],
+   [
+    "Eleutherodactylus martinicensis",
+    "amp",
+    0.0832,
+    0.0022
+   ],
+   [
+    "Brachycephalus pulex",
+    "amp",
+    0.0,
+    0.0007
+   ],
+   [
+    "Brachycephalus vertebralis",
+    "amp",
+    0.012,
+    0.0007
+   ],
+   [
+    "Pipa pipa",
+    "amp",
+    0.2,
+    0.0124
+   ],
+   [
+    "Dendropsophus microcephalus",
+    "amp",
+    0.028,
+    0.0014
+   ],
+   [
+    "Bokermannohyla alvarengai",
+    "amp",
+    0.1705,
+    0.0113
+   ],
+   [
+    "Platypelis grandis",
+    "amp",
+    0.0436,
+    0.0019
+   ],
+   [
+    "Nectophrynoides viviparus",
+    "amp",
+    0.0143,
+    0.001
+   ],
+   [
+    "Adenomera diptyx",
+    "amp",
+    0.0011,
+    0.031
+   ],
+   [
+    "Conraua goliath",
+    "amp",
+    3.25,
+    0.1224
+   ],
+   [
+    "Limnonectes grunniens",
+    "amp",
+    0.62,
+    0.0225
+   ],
+   [
+    "Anaxyrus quercicus",
+    "amp",
+    0.0025,
+    0.0368
+   ],
+   [
+    "Leptodactylus savagei",
+    "amp",
+    0.2649,
+    0.0143
+   ],
+   [
+    "Dendropsophus robertmertensi",
+    "amp",
+    0.029,
+    0.0014
+   ],
+   [
+    "Mantidactylus guttulatus",
+    "amp",
+    0.1071,
+    0.0038
+   ],
+   [
+    "Xenorhina arndti",
+    "amp",
+    0.0002,
+    0.0038
+   ],
+   [
+    "Boophis microtympanum",
+    "amp",
+    0.0981,
+    0.0041
+   ],
+   [
+    "Desmognathus wrighti",
+    "amp",
+    0.0003,
+    0.0041
+   ],
+   [
+    "Batrachoseps bramei",
+    "amp",
+    0.0002,
+    0.0044
+   ],
+   [
+    "Incilius epioticus",
+    "amp",
+    0.0036,
+    0.0465
+   ],
+   [
+    "Eleutherodactylus iberia",
+    "amp",
+    0.0001,
+    0.0022
+   ],
+   [
+    "Eleutherodactylus orientalis",
+    "amp",
+    0.0002,
+    0.0022
+   ],
+   [
+    "Brachycephalus pernix",
+    "amp",
+    0.0122,
+    0.0007
+   ],
+   [
+    "Cornufer bufoniformis",
+    "amp",
+    0.2777,
+    0.0049
+   ],
+   [
+    "Cornufer guppyi",
+    "amp",
+    0.364,
+    0.0049
+   ],
+   [
+    "Leptodactylus labyrinthicus",
+    "amp",
+    0.561,
+    0.0143
+   ],
+   [
+    "Leptodactylus stenodema",
+    "amp",
+    0.1891,
+    0.0143
+   ],
+   [
+    "Leptodactylus fallax",
+    "amp",
+    0.2792,
+    0.0143
+   ],
+   [
+    "Occidozyga magnapustulosa",
+    "amp",
+    0.0003,
+    0.0045
+   ],
+   [
+    "Odorrana absita",
+    "amp",
+    0.0046,
+    0.0624
+   ],
+   [
+    "Pristimantis imitatrix",
+    "amp",
+    0.0002,
+    0.0022
+   ],
+   [
+    "Rhaebo blombergi",
+    "amp",
+    0.8996,
+    0.05
+   ],
+   [
+    "Craugastor rearki",
+    "amp",
+    0.0008,
+    0.0127
+   ],
+   [
+    "Pristimantis diadematus",
+    "amp",
+    0.0789,
+    0.0022
+   ],
+   [
+    "Boophis albilabris",
+    "amp",
+    0.0511,
+    0.0041
+   ],
+   [
+    "Brachycephalus nodoterga",
+    "amp",
+    0.012,
+    0.0007
+   ],
+   [
+    "Odorrana gigatympana",
+    "amp",
+    0.0032,
+    0.0624
+   ],
+   [
+    "Brachycephalus hermogenesi",
+    "amp",
+    0.015,
+    0.0007
+   ],
+   [
+    "Limnonectes leporinus",
+    "amp",
+    0.3197,
+    0.0225
+   ],
+   [
+    "Incilius chompipe",
+    "amp",
+    0.0026,
+    0.0465
+   ],
+   [
+    "Eleutherodactylus karlschmidti",
+    "amp",
+    0.033,
+    0.0022
+   ],
+   [
+    "Oedipina leptopoda",
+    "amp",
+    0.0009,
+    0.0156
+   ],
+   [
+    "Nyctibatrachus minimus",
+    "amp",
+    0.0002,
+    0.0033
+   ],
+   [
+    "Brachycephalus ephippium",
+    "amp",
+    0.015,
+    0.0007
+   ],
+   [
+    "Coptodon snyderae",
+    "fish",
+    0.0003,
+    0.0064
+   ],
+   [
+    "Enteromius afrohamiltoni",
+    "fish",
+    0.0116,
+    0.0006
+   ],
+   [
+    "Poropuntius alloiopleurus",
+    "fish",
+    0.1382,
+    0.0057
+   ],
+   [
+    "Ituglanis herberti",
+    "fish",
+    0.0088,
+    0.0006
+   ],
+   [
+    "Tatia marthae",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Cirrhinus inornatus",
+    "fish",
+    0.0046,
+    0.1448
+   ],
+   [
+    "Mormyrus rume",
+    "fish",
+    2.16,
+    0.0837
+   ],
+   [
+    "Osteochilus kuekenthali",
+    "fish",
+    0.0008,
+    0.0121
+   ],
+   [
+    "Sicyopterus ocellaris",
+    "fish",
+    0.0001,
+    0.0022
+   ],
+   [
+    "Systomus spilurus",
+    "fish",
+    0.0,
+    0.0082
+   ],
+   [
+    "Astroblepus chimborazoi",
+    "fish",
+    0.0,
+    0.0011
+   ],
+   [
+    "Acestrorhynchus maculipinna",
+    "fish",
+    0.0011,
+    0.0399
+   ],
+   [
+    "Chrysichthys brachynema",
+    "fish",
+    0.9861,
+    0.0466
+   ],
+   [
+    "Labeo reidi",
+    "fish",
+    0.0004,
+    0.0583
+   ],
+   [
+    "Scardinius elmaliensis",
+    "fish",
+    0.0063,
+    0.0926
+   ],
+   [
+    "Tetraodon lineatus",
+    "fish",
+    0.1717,
+    0.0063
+   ],
+   [
+    "Pareiorhaphis nudulus",
+    "fish",
+    0.0001,
+    0.002
+   ],
+   [
+    "Ompok weberi",
+    "fish",
+    0.0011,
+    0.0128
+   ],
+   [
+    "Imparfinis piperatus",
+    "fish",
+    0.0001,
+    0.0011
+   ],
+   [
+    "Macrognathus aral",
+    "fish",
+    0.5531,
+    0.0236
+   ],
+   [
+    "Oreochromis latilabris",
+    "fish",
+    0.0005,
+    0.0673
+   ],
+   [
+    "Hypomasticus lineomaculatus",
+    "fish",
+    0.0006,
+    0.0224
+   ],
+   [
+    "Moema kenwoodi",
+    "fish",
+    0.0002,
+    0.0023
+   ],
+   [
+    "Lepidocephalichthys irrorata",
+    "fish",
+    0.0849,
+    0.0005
+   ],
+   [
+    "Hypselobarbus mussullah",
+    "fish",
+    11.5762,
+    0.1305
+   ],
+   [
+    "Labeobarbus stenostoma",
+    "fish",
+    0.0025,
+    0.0474
+   ],
+   [
+    "Parapsilorhynchus prateri",
+    "fish",
+    0.0029,
+    0.0001
+   ],
+   [
+    "Corydoras habrosus",
+    "fish",
+    0.0,
+    0.0003
+   ],
+   [
+    "Cyphocharax magdalenae",
+    "fish",
+    0.0425,
+    0.0022
+   ],
+   [
+    "Cirrhinus mrigala",
+    "fish",
+    2.0958,
+    0.1448
+   ],
+   [
+    "Spatuloricaria fimbriata",
+    "fish",
+    0.0013,
+    0.0843
+   ],
+   [
+    "Opsaridium microcephalum",
+    "fish",
+    0.0849,
+    0.0035
+   ],
+   [
+    "Nemacheilus masyae",
+    "fish",
+    0.0053,
+    0.0004
+   ],
+   [
+    "Synodontis tanganyicae",
+    "fish",
+    0.3793,
+    0.0186
+   ],
+   [
+    "Achondrostoma oligolepis",
+    "fish",
+    0.0338,
+    0.0016
+   ],
+   [
+    "Tor polylepis",
+    "fish",
+    0.0003,
+    0.1805
+   ],
+   [
+    "Barilius borneensis",
+    "fish",
+    0.0001,
+    0.0022
+   ],
+   [
+    "Denticetopsis royeroi",
+    "fish",
+    0.0,
+    0.0002
+   ],
+   [
+    "Brycinus jacksonii",
+    "fish",
+    0.1217,
+    0.0048
+   ],
+   [
+    "Labeobarbus bynni",
+    "fish",
+    1.191,
+    0.0474
+   ],
+   [
+    "Coptodon zillii",
+    "fish",
+    0.27,
+    0.0064
+   ],
+   [
+    "Labeo alticentralis",
+    "fish",
+    0.0043,
+    0.0583
+   ],
+   [
+    "Ituglanis parkoi",
+    "fish",
+    0.0106,
+    0.0006
+   ],
+   [
+    "Romanogobio tenuicorpus",
+    "fish",
+    0.0362,
+    0.0026
+   ],
+   [
+    "Pseudomystus robustus",
+    "fish",
+    0.0338,
+    0.0016
+   ],
+   [
+    "Mystus albolineatus",
+    "fish",
+    0.0926,
+    0.0067
+   ],
+   [
+    "Raiamas bola",
+    "fish",
+    0.0926,
+    0.0059
+   ],
+   [
+    "Cetopsis oliveirai",
+    "fish",
+    0.0001,
+    0.0026
+   ],
+   [
+    "Hypselobarbus curmuca",
+    "fish",
+    3.7325,
+    0.1305
+   ],
+   [
+    "Synodontis lucipinnis",
+    "fish",
+    0.0011,
+    0.0186
+   ],
+   [
+    "Cyphocharax aninha",
+    "fish",
+    0.0001,
+    0.0022
+   ],
+   [
+    "Distichodus rostratus",
+    "fish",
+    0.9482,
+    0.0401
+   ],
+   [
+    "Synodontis acanthomias",
+    "fish",
+    0.4436,
+    0.0186
+   ],
+   [
+    "Ammocryptocharax vintonae",
+    "fish",
+    0.0016,
+    0.0001
+   ],
+   [
+    "Hypselobarbus micropogon",
+    "fish",
+    1.5746,
+    0.1305
+   ],
+   [
+    "Oreochromis alcalicus",
+    "fish",
+    0.0033,
+    0.0673
+   ],
+   [
+    "Hypostomus varimaculosus",
+    "fish",
+    0.0005,
+    0.0185
+   ],
+   [
+    "Cichlasoma istlanum",
+    "fish",
+    0.0583,
+    0.004
+   ],
+   [
+    "Bangana dero",
+    "fish",
+    0.9112,
+    0.0338
+   ],
+   [
+    "Acestrorhynchus isalineae",
+    "fish",
+    0.0022,
+    0.0399
+   ],
+   [
+    "Opsarius tileo",
+    "fish",
+    0.0613,
+    0.002
+   ],
+   [
+    "Sinocyclocheilus macrophthalmus",
+    "fish",
+    0.0002,
+    0.0046
+   ],
+   [
+    "Rineloricaria latirostris",
+    "fish",
+    0.1008,
+    0.0051
+   ],
+   [
+    "Channa burmanica",
+    "fish",
+    0.0011,
+    0.0411
+   ],
+   [
+    "Rhinodoras dorbignyi",
+    "fish",
+    0.27,
+    0.0106
+   ],
+   [
+    "Henicorhynchus caudiguttatus",
+    "fish",
+    0.0005,
+    0.0073
+   ],
+   [
+    "Etheostoma denoncourti",
+    "fish",
+    0.0001,
+    0.0009
+   ],
+   [
+    "Chrysichthys cranchii",
+    "fish",
+    7.29,
+    0.0466
+   ],
+   [
+    "Hypostomus laplatae",
+    "fish",
+    0.7096,
+    0.0185
+   ],
+   [
+    "Hoplias aimara",
+    "fish",
+    2.16,
+    0.1321
+   ],
+   [
+    "Lepidocephalichthys guntea",
+    "fish",
+    0.0073,
+    0.0005
+   ],
+   [
+    "Megalonema pauciradiatum",
+    "fish",
+    0.0001,
+    0.0302
+   ],
+   [
+    "Triplophysa parvus",
+    "fish",
+    0.0001,
+    0.002
+   ],
+   [
+    "Garra gotyla",
+    "fish",
+    0.0215,
+    0.0017
+   ],
+   [
+    "Bryconamericus pinnavittatus",
+    "fish",
+    0.0,
+    0.0007
+   ],
+   [
+    "Crenicichla compressiceps",
+    "fish",
+    0.0004,
+    0.0128
+   ],
+   [
+    "Mayaheros urophthalmus",
+    "fish",
+    0.1321,
+    0.0035
+   ],
+   [
+    "Garra tashanensis",
+    "fish",
+    0.0,
+    0.0017
+   ],
+   [
+    "Bagrus lubosicus",
+    "fish",
+    0.031,
+    0.505
+   ],
+   [
+    "Anablepsoides gamae",
+    "fish",
+    0.0,
+    0.0004
+   ],
+   [
+    "Puntius masyai",
+    "fish",
+    0.0,
+    0.0011
+   ],
+   [
+    "Channa marulius",
+    "fish",
+    13.2375,
+    0.0411
+   ],
+   [
+    "Coregonus lucinensis",
+    "fish",
+    0.0088,
+    0.1382
+   ],
+   [
+    "Barbodes dorsimaculatus",
+    "fish",
+    0.0001,
+    0.0044
+   ],
+   [
+    "Austrolebias elongatus",
+    "fish",
+    0.023,
+    0.0003
+   ],
+   [
+    "Pseudobagrus nubilosus",
+    "fish",
+    0.0003,
+    0.0182
+   ],
+   [
+    "Salmo ischchan",
+    "fish",
+    2.4297,
+    0.128
+   ],
+   [
+    "Oreochromis ndalalani",
+    "fish",
+    0.0003,
+    0.0673
+   ],
+   [
+    "Cyphocharax signatus",
+    "fish",
+    0.0001,
+    0.0022
+   ],
+   [
+    "Paraschistura montana",
+    "fish",
+    0.0038,
+    0.0003
+   ],
+   [
+    "Micropterus chattahoochae",
+    "fish",
+    0.0001,
+    0.22
+   ],
+   [
+    "Schistura obliquofascia",
+    "fish",
+    0.0059,
+    0.0004
+   ],
+   [
+    "Rasbora caudimaculata",
+    "fish",
+    0.0106,
+    0.0008
+   ],
+   [
+    "Luciobarbus xanthopterus",
+    "fish",
+    7.29,
+    0.0881
+   ],
+   [
+    "Tor barakae",
+    "fish",
+    0.0054,
+    0.1805
+   ],
+   [
+    "Hypostomus macrophthalmus",
+    "fish",
+    0.0011,
+    0.0185
+   ],
+   [
+    "Teleocichla preta",
+    "fish",
+    0.0318,
+    0.0004
+   ],
+   [
+    "Labeo maleboensis",
+    "fish",
+    0.0008,
+    0.0583
+   ],
+   [
+    "Enteromius nigrifilis",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Labeo gonius",
+    "fish",
+    1.36,
+    0.0583
+   ],
+   [
+    "Coregonus fontanae",
+    "fish",
+    0.0043,
+    0.1382
+   ],
+   [
+    "Distichodus decemmaculatus",
+    "fish",
+    0.0009,
+    0.0401
+   ],
+   [
+    "Lamprologus lemairii",
+    "fish",
+    0.0338,
+    0.0012
+   ],
+   [
+    "Triplophysa nasobarbatula",
+    "fish",
+    0.0002,
+    0.002
+   ],
+   [
+    "Lates angustifrons",
+    "fish",
+    17.28,
+    0.4
+   ],
+   [
+    "Synodontis denticulatus",
+    "fish",
+    0.0015,
+    0.0186
+   ],
+   [
+    "Clarias ngamensis",
+    "fish",
+    0.8403,
+    0.0547
+   ],
+   [
+    "Roeboides myersii",
+    "fish",
+    0.023,
+    0.0016
+   ],
+   [
+    "Glossogobius nanus",
+    "fish",
+    0.0002,
+    0.0024
+   ],
+   [
+    "Silurichthys sanguineus",
+    "fish",
+    0.0001,
+    0.0024
+   ],
+   [
+    "Leporinus parvulus",
+    "fish",
+    0.001,
+    0.0129
+   ],
+   [
+    "Channa amphibeus",
+    "fish",
+    1.5746,
+    0.0411
+   ],
+   [
+    "Luciobarbus brachycephalus",
+    "fish",
+    2.875,
+    0.0881
+   ],
+   [
+    "Pseudophoxinus fahrettini",
+    "fish",
+    0.0474,
+    0.0014
+   ],
+   [
+    "Ophichthys cuchia",
+    "fish",
+    1.0935,
+    0.023
+   ],
+   [
+    "Hoplias teres",
+    "fish",
+    0.0077,
+    0.1321
+   ],
+   [
+    "Oreochromis salinicola",
+    "fish",
+    0.0019,
+    0.0673
+   ],
+   [
+    "Mormyrus caschive",
+    "fish",
+    2.16,
+    0.0837
+   ],
+   [
+    "Pimelodus maculatus",
+    "fish",
+    0.4666,
+    0.0367
+   ],
+   [
+    "Labeobarbus dartevellei",
+    "fish",
+    0.0035,
+    0.0474
+   ],
+   [
+    "Enteromius stigmatopygus",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Tachysurus dumerili",
+    "fish",
+    1.1226,
+    0.024
+   ],
+   [
+    "Poropuntius melanogrammus",
+    "fish",
+    0.0004,
+    0.0057
+   ],
+   [
+    "Astyanax nobre",
+    "fish",
+    0.0001,
+    0.0014
+   ],
+   [
+    "Cyphocharax gilbert",
+    "fish",
+    0.0306,
+    0.0022
+   ],
+   [
+    "Squalius cephalus",
+    "fish",
+    0.4666,
+    0.0248
+   ],
+   [
+    "Crenicichla heckeli",
+    "fish",
+    0.0003,
+    0.0128
+   ],
+   [
+    "Enteromius petchkovskyi",
+    "fish",
+    0.0583,
+    0.0006
+   ],
+   [
+    "Oxyeleotris colasi",
+    "fish",
+    0.0002,
+    0.0145
+   ],
+   [
+    "Luciobarbus esocinus",
+    "fish",
+    26.2807,
+    0.0881
+   ],
+   [
+    "Hypostomus variostictus",
+    "fish",
+    0.0004,
+    0.0185
+   ],
+   [
+    "Rhamdella montana",
+    "fish",
+    0.0001,
+    0.0084
+   ],
+   [
+    "Crossocheilus pseudobagroides",
+    "fish",
+    0.0003,
+    0.0058
+   ],
+   [
+    "Synodontis angelicus",
+    "fish",
+    0.3594,
+    0.0186
+   ],
+   [
+    "Glyptothorax panda",
+    "fish",
+    0.0001,
+    0.0028
+   ],
+   [
+    "Labeo quadribarbis",
+    "fish",
+    0.0003,
+    0.0583
+   ],
+   [
+    "Trichomycterus dispar",
+    "fish",
+    0.038,
+    0.0011
+   ],
+   [
+    "Pangasius mahakamensis",
+    "fish",
+    0.013,
+    1.0545
+   ],
+   [
+    "Channa melanoptera",
+    "fish",
+    0.5932,
+    0.0411
+   ],
+   [
+    "Labeo nandina",
+    "fish",
+    1.1564,
+    0.0583
+   ],
+   [
+    "Barbodes manalak",
+    "fish",
+    0.0675,
+    0.0044
+   ],
+   [
+    "Poecilia kykesis",
+    "fish",
+    0.0047,
+    0.0004
+   ],
+   [
+    "Mystus carcio",
+    "fish",
+    0.0003,
+    0.0067
+   ],
+   [
+    "Mastacembelus erythrotaenia",
+    "fish",
+    2.16,
+    0.0662
+   ],
+   [
+    "Onychostoma dongnaiense",
+    "fish",
+    0.0,
+    0.0277
+   ],
+   [
+    "Tetraodon waandersii",
+    "fish",
+    0.0001,
+    0.0063
+   ],
+   [
+    "Sicydium montanum",
+    "fish",
+    0.0,
+    0.0029
+   ],
+   [
+    "Schilbe angolensis",
+    "fish",
+    0.0016,
+    0.0346
+   ],
+   [
+    "Acestrorhynchus nasutus",
+    "fish",
+    0.0007,
+    0.0399
+   ],
+   [
+    "Neolamprologus cunningtoni",
+    "fish",
+    0.0532,
+    0.0016
+   ],
+   [
+    "Gobiobotia filifer",
+    "fish",
+    0.0358,
+    0.0019
+   ],
+   [
+    "Serrapinnus heterodon",
+    "fish",
+    0.0012,
+    0.0001
+   ],
+   [
+    "Carasobarbus sublimus",
+    "fish",
+    0.0033,
+    0.0417
+   ],
+   [
+    "Apionichthys nattereri",
+    "fish",
+    0.0277,
+    0.001
+   ],
+   [
+    "Hypostomus commersoni",
+    "fish",
+    0.4783,
+    0.0185
+   ],
+   [
+    "Leptobotia elongata",
+    "fish",
+    0.27,
+    0.0022
+   ],
+   [
+    "Paretroplus damii",
+    "fish",
+    0.1382,
+    0.0086
+   ],
+   [
+    "Luciobarbus graellsii",
+    "fish",
+    1.1059,
+    0.0881
+   ],
+   [
+    "Labeo moszkowskii",
+    "fish",
+    0.0003,
+    0.0583
+   ],
+   [
+    "Batrochoglanis acanthochiroides",
+    "fish",
+    1.1059,
+    0.0173
+   ],
+   [
+    "Hypselobarbus thomassi",
+    "fish",
+    2.16,
+    0.1305
+   ],
+   [
+    "Glyptothorax trilineatus",
+    "fish",
+    0.0583,
+    0.0028
+   ],
+   [
+    "Hemibagrus furcatus",
+    "fish",
+    0.0073,
+    0.0954
+   ],
+   [
+    "Pimelodus joannis",
+    "fish",
+    0.001,
+    0.0367
+   ],
+   [
+    "Labeo pietschmanni",
+    "fish",
+    0.0005,
+    0.0583
+   ],
+   [
+    "Placidochromis milomo",
+    "fish",
+    0.0141,
+    0.0011
+   ],
+   [
+    "Chirostoma estor",
+    "fish",
+    0.16,
+    0.0031
+   ],
+   [
+    "Labeo dyocheilus",
+    "fish",
+    1.5746,
+    0.0583
+   ],
+   [
+    "Hampala lopezi",
+    "fish",
+    0.0013,
+    0.0926
+   ],
+   [
+    "Leuciscus vorax",
+    "fish",
+    2.2922,
+    0.1382
+   ],
+   [
+    "Malapterurus electricus",
+    "fish",
+    3.9222,
+    0.0583
+   ],
+   [
+    "Kryptopterus minor",
+    "fish",
+    0.0007,
+    0.0106
+   ],
+   [
+    "Enteromius kissiensis",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Bagarius vegrandis",
+    "fish",
+    0.023,
+    2.16
+   ],
+   [
+    "Brycinus macrolepidotus",
+    "fish",
+    0.3216,
+    0.0048
+   ],
+   [
+    "Enteromius papilio",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Ophichthys indicus",
+    "fish",
+    0.0013,
+    0.023
+   ],
+   [
+    "Chitala borneensis",
+    "fish",
+    0.1311,
+    2.8394
+   ],
+   [
+    "Anablepsoides ottonii",
+    "fish",
+    0.0,
+    0.0004
+   ],
+   [
+    "Puntius bramoides",
+    "fish",
+    0.0741,
+    0.0011
+   ],
+   [
+    "Opsariichthys uncirostris",
+    "fish",
+    0.1891,
+    0.0035
+   ],
+   [
+    "Labeobarbus kimberleyensis",
+    "fish",
+    1.2129,
+    0.0474
+   ],
+   [
+    "Micralestes fodori",
+    "fish",
+    0.0001,
+    0.0011
+   ],
+   [
+    "Austrolebias prognathus",
+    "fish",
+    0.0037,
+    0.0003
+   ],
+   [
+    "Sternopygus macrurus",
+    "fish",
+    5.9908,
+    0.27
+   ],
+   [
+    "Oxyeleotris selheimi",
+    "fish",
+    0.3594,
+    0.0145
+   ],
+   [
+    "Xiphophorus hellerii",
+    "fish",
+    0.0059,
+    0.0003
+   ],
+   [
+    "Crenicichla notophthalmus",
+    "fish",
+    0.0009,
+    0.0128
+   ],
+   [
+    "Distichodus teugelsi",
+    "fish",
+    0.0004,
+    0.0401
+   ],
+   [
+    "Tetraodon mbu",
+    "fish",
+    0.6496,
+    0.0063
+   ],
+   [
+    "Luciobarbus numidiensis",
+    "fish",
+    0.0002,
+    0.0881
+   ],
+   [
+    "Pseudopimelodus mangurus",
+    "fish",
+    0.7096,
+    0.0318
+   ],
+   [
+    "Galaxias auratus",
+    "fish",
+    0.0338,
+    0.0022
+   ],
+   [
+    "Amblypharyngodon chulabhornae",
+    "fish",
+    0.0001,
+    0.0043
+   ],
+   [
+    "Coptodon dageti",
+    "fish",
+    0.1382,
+    0.0064
+   ],
+   [
+    "Salmo marmoratus",
+    "fish",
+    3.7325,
+    0.128
+   ],
+   [
+    "Chirostoma estor",
+    "fish",
+    0.16,
+    0.0031
+   ],
+   [
+    "Nannocharax procatopus",
+    "fish",
+    0.0024,
+    0.0002
+   ],
+   [
+    "Creagrutus maracaiboensis",
+    "fish",
+    0.0,
+    0.0005
+   ],
+   [
+    "Ctenopoma houyi",
+    "fish",
+    0.0002,
+    0.0037
+   ],
+   [
+    "Tetraodon pustulatus",
+    "fish",
+    0.1382,
+    0.0063
+   ],
+   [
+    "Synodontis punu",
+    "fish",
+    0.0004,
+    0.0186
+   ],
+   [
+    "Enteromius argenteus",
+    "fish",
+    0.0165,
+    0.0006
+   ],
+   [
+    "Neolissochilus blythii",
+    "fish",
+    0.0003,
+    0.0251
+   ],
+   [
+    "Salmo multipunctatus",
+    "fish",
+    0.0091,
+    0.128
+   ],
+   [
+    "Lepidocephalichthys thermalis",
+    "fish",
+    0.1185,
+    0.0005
+   ],
+   [
+    "Trigonostigma somphongsi",
+    "fish",
+    0.0025,
+    0.0001
+   ],
+   [
+    "Bryconamericus orinocoensis",
+    "fish",
+    0.0001,
+    0.0007
+   ],
+   [
+    "Capoeta sevangi",
+    "fish",
+    0.6792,
+    0.0271
+   ],
+   [
+    "Mogurnda aiwasoensis",
+    "fish",
+    0.0001,
+    0.0029
+   ],
+   [
+    "Hypostomus brevis",
+    "fish",
+    0.0009,
+    0.0185
+   ],
+   [
+    "Hemibagrus wyckii",
+    "fish",
+    1.5746,
+    0.0954
+   ],
+   [
+    "Mormyrops anguilloides",
+    "fish",
+    7.29,
+    0.0675
+   ],
+   [
+    "Squalius squalus",
+    "fish",
+    0.4666,
+    0.0248
+   ],
+   [
+    "Glyptothorax burmanicus",
+    "fish",
+    0.0405,
+    0.0028
+   ],
+   [
+    "Glossogobius koragensis",
+    "fish",
+    0.0338,
+    0.0024
+   ],
+   [
+    "Cetopsis coecutiens",
+    "fish",
+    0.0439,
+    0.0026
+   ],
+   [
+    "Neolissochilus stracheyi",
+    "fish",
+    0.4666,
+    0.0251
+   ],
+   [
+    "Pimelodella yuncensis",
+    "fish",
+    0.0002,
+    0.0029
+   ],
+   [
+    "Notoglanidium macrostoma",
+    "fish",
+    0.0479,
+    0.0026
+   ],
+   [
+    "Labeo dhonti",
+    "fish",
+    0.0033,
+    0.0583
+   ],
+   [
+    "Tachysurus ussuriensis",
+    "fish",
+    2.16,
+    0.024
+   ],
+   [
+    "Synodontis ocellifer",
+    "fish",
+    0.2541,
+    0.0186
+   ],
+   [
+    "Schistura incerta",
+    "fish",
+    0.0063,
+    0.0004
+   ],
+   [
+    "Pimelodella parva",
+    "fish",
+    0.0,
+    0.0029
+   ],
+   [
+    "Cyprinella bocagrande",
+    "fish",
+    0.0001,
+    0.002
+   ],
+   [
+    "Trichomycterus davisi",
+    "fish",
+    0.0194,
+    0.0011
+   ],
+   [
+    "Lobocheilos davisi",
+    "fish",
+    0.0016,
+    0.0199
+   ],
+   [
+    "Trichomycterus punctatissimus",
+    "fish",
+    0.0474,
+    0.0011
+   ],
+   [
+    "Garra sannarensis",
+    "fish",
+    0.0001,
+    0.0017
+   ],
+   [
+    "Labeobarbus versluysii",
+    "fish",
+    0.003,
+    0.0474
+   ],
+   [
+    "Pimelodella breviceps",
+    "fish",
+    0.1008,
+    0.0029
+   ],
+   [
+    "Neobola stellae",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Pimelodus pictus",
+    "fish",
+    0.0029,
+    0.0367
+   ],
+   [
+    "Enteromius sylvaticus",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Astyanax scintillans",
+    "fish",
+    0.0001,
+    0.0014
+   ],
+   [
+    "Trichomycterus diabolus",
+    "fish",
+    0.0246,
+    0.0011
+   ],
+   [
+    "Orestias tschudii",
+    "fish",
+    0.0173,
+    0.0009
+   ],
+   [
+    "Serranochromis swartzi",
+    "fish",
+    0.0059,
+    0.0776
+   ],
+   [
+    "Enteromius manicensis",
+    "fish",
+    0.0073,
+    0.0006
+   ],
+   [
+    "Poecilia obscura",
+    "fish",
+    0.0,
+    0.0004
+   ],
+   [
+    "Austrolebias monstrosus",
+    "fish",
+    0.0073,
+    0.0003
+   ],
+   [
+    "Schilbe brevianalis",
+    "fish",
+    0.0012,
+    0.0346
+   ],
+   [
+    "Synodontis orientalis",
+    "fish",
+    0.0015,
+    0.0186
+   ],
+   [
+    "Squalius ghigii",
+    "fish",
+    0.0006,
+    0.0248
+   ],
+   [
+    "Alburnus akili",
+    "fish",
+    0.0,
+    0.008
+   ],
+   [
+    "Leporinus lebaili",
+    "fish",
+    1.0,
+    0.0129
+   ],
+   [
+    "Labeobarbus robertsi",
+    "fish",
+    0.0006,
+    0.0474
+   ],
+   [
+    "Rasbora elegans",
+    "fish",
+    0.0173,
+    0.0008
+   ],
+   [
+    "Synodontis tourei",
+    "fish",
+    0.0013,
+    0.0186
+   ],
+   [
+    "Mystus gulio",
+    "fish",
+    0.2102,
+    0.0067
+   ],
+   [
+    "Neosilurus gloveri",
+    "fish",
+    0.0016,
+    0.0704
+   ],
+   [
+    "Poropuntius huguenini",
+    "fish",
+    0.2102,
+    0.0057
+   ],
+   [
+    "Pimelodella cristata",
+    "fish",
+    0.0849,
+    0.0029
+   ],
+   [
+    "Gymnotus carapo",
+    "fish",
+    0.9482,
+    0.0343
+   ],
+   [
+    "Rutilus stoumboudae",
+    "fish",
+    0.0082,
+    0.1968
+   ],
+   [
+    "Poropuntius speleops",
+    "fish",
+    0.0004,
+    0.0057
+   ],
+   [
+    "Gymnotus melanopleura",
+    "fish",
+    0.0022,
+    0.0343
+   ],
+   [
+    "Hypostomus topavae",
+    "fish",
+    0.7409,
+    0.0185
+   ],
+   [
+    "Alburnus baliki",
+    "fish",
+    0.0005,
+    0.008
+   ],
+   [
+    "Barbus barbus",
+    "fish",
+    3.7325,
+    0.0425
+   ],
+   [
+    "Mystus keralai",
+    "fish",
+    0.0004,
+    0.0067
+   ],
+   [
+    "Scardinius racovitzai",
+    "fish",
+    0.0013,
+    0.0926
+   ],
+   [
+    "Synodontis vaillanti",
+    "fish",
+    0.4214,
+    0.0186
+   ],
+   [
+    "Chaetostoma lexa",
+    "fish",
+    0.0003,
+    0.0053
+   ],
+   [
+    "Labeobarbus tropidolepis",
+    "fish",
+    1.3265,
+    0.0474
+   ],
+   [
+    "Synodontis multimaculatus",
+    "fish",
+    0.0006,
+    0.0186
+   ],
+   [
+    "Labeo fulakariensis",
+    "fish",
+    0.0048,
+    0.0583
+   ],
+   [
+    "Puntius mudumalaiensis",
+    "fish",
+    0.0,
+    0.0011
+   ],
+   [
+    "Acantopsis spectabilis",
+    "fish",
+    0.0583,
+    0.0037
+   ],
+   [
+    "Triplophysa sewerzowi",
+    "fish",
+    0.0001,
+    0.002
+   ],
+   [
+    "Fundulus catenatus",
+    "fish",
+    0.0449,
+    0.0022
+   ],
+   [
+    "Hypostomus yaku",
+    "fish",
+    0.0008,
+    0.0185
+   ],
+   [
+    "Salvelinus confluentus",
+    "fish",
+    2.4414,
+    0.0583
+   ],
+   [
+    "Labeobarbus compiniei",
+    "fish",
+    0.8403,
+    0.0474
+   ],
+   [
+    "Ompok bimaculatus",
+    "fish",
+    0.1968,
+    0.0128
+   ],
+   [
+    "Mayaheros beani",
+    "fish",
+    0.0583,
+    0.0035
+   ],
+   [
+    "Synodontis marmoratus",
+    "fish",
+    0.0001,
+    0.0186
+   ],
+   [
+    "Lepidocephalichthys zeppelini",
+    "fish",
+    0.0,
+    0.0005
+   ],
+   [
+    "Parachromis dovii",
+    "fish",
+    0.8062,
+    0.0583
+   ],
+   [
+    "Labeo coubie",
+    "fish",
+    0.9112,
+    0.0583
+   ],
+   [
+    "Rita sacerdotum",
+    "fish",
+    17.28,
+    0.0478
+   ],
+   [
+    "Stenogobius laterisquamatus",
+    "fish",
+    0.0173,
+    0.0009
+   ],
+   [
+    "Tor tor",
+    "fish",
+    9.0,
+    0.1805
+   ],
+   [
+    "Brachyhypopomus beebei",
+    "fish",
+    0.3277,
+    0.0082
+   ],
+   [
+    "Distichodus sexfasciatus",
+    "fish",
+    0.9482,
+    0.0401
+   ],
+   [
+    "Limia vittata",
+    "fish",
+    0.0011,
+    0.0001
+   ],
+   [
+    "Beaufortia leveretti",
+    "fish",
+    0.0037,
+    0.0003
+   ],
+   [
+    "Mugilogobius sarasinorum",
+    "fish",
+    1.1059,
+    0.0002
+   ],
+   [
+    "Loricaria lentiginosa",
+    "fish",
+    0.2933,
+    0.0106
+   ],
+   [
+    "Cirrhinus rubirostris",
+    "fish",
+    0.011,
+    0.1448
+   ],
+   [
+    "Orestias cuvieri",
+    "fish",
+    0.0425,
+    0.0009
+   ],
+   [
+    "Pangasius pangasius",
+    "fish",
+    58.32,
+    1.0545
+   ],
+   [
+    "Enteromius candens",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Rhamdia xetequepeque",
+    "fish",
+    0.0008,
+    0.0179
+   ],
+   [
+    "Megalobrama amblycephala",
+    "fish",
+    17.28,
+    0.2541
+   ],
+   [
+    "Enteromius pygmaeus",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Hemibagrus maydelli",
+    "fish",
+    9.703,
+    0.0954
+   ],
+   [
+    "Cyprinion semiplotum",
+    "fish",
+    0.4666,
+    0.0052
+   ],
+   [
+    "Trichomycterus giganteus",
+    "fish",
+    0.0183,
+    0.0011
+   ],
+   [
+    "Trichomycterus rivulatus",
+    "fish",
+    0.113,
+    0.0011
+   ],
+   [
+    "Parambassis wolffii",
+    "fish",
+    0.0173,
+    0.0011
+   ],
+   [
+    "Astroblepus prenadillus",
+    "fish",
+    0.0173,
+    0.0011
+   ],
+   [
+    "Cheirodon luelingi",
+    "fish",
+    0.0,
+    0.0001
+   ],
+   [
+    "Labeobarbus urotaenia",
+    "fish",
+    0.0003,
+    0.0474
+   ],
+   [
+    "Betta akarensis",
+    "fish",
+    0.0059,
+    0.0005
+   ],
+   [
+    "Oxyeleotris paucipora",
+    "fish",
+    0.0002,
+    0.0145
+   ],
+   [
+    "Leporinus ortomaculatus",
+    "fish",
+    0.001,
+    0.0129
+   ],
+   [
+    "Tachysurus spilotus",
+    "fish",
+    0.0007,
+    0.024
+   ],
+   [
+    "Oxyeleotris stagnicola",
+    "fish",
+    0.0002,
+    0.0145
+   ],
+   [
+    "Glossogobius pumilus",
+    "fish",
+    0.0001,
+    0.0024
+   ],
+   [
+    "Pseudacanthicus histrix",
+    "fish",
+    1.5746,
+    0.0583
+   ],
+   [
+    "Synodontis guttatus",
+    "fish",
+    0.4324,
+    0.0186
+   ],
+   [
+    "Glyptothorax kurdistanicus",
+    "fish",
+    0.0338,
+    0.0028
+   ],
+   [
+    "Cobitis melanoleuca",
+    "fish",
+    0.022,
+    0.0011
+   ],
+   [
+    "Enteromius erythrozonus",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Cyphocharax punctatus",
+    "fish",
+    0.0002,
+    0.0022
+   ],
+   [
+    "Paracobitis rhadinaea",
+    "fish",
+    0.0284,
+    0.0018
+   ],
+   [
+    "Tor yingjiangensis",
+    "fish",
+    0.0128,
+    0.1805
+   ],
+   [
+    "Hypostomus nudiventris",
+    "fish",
+    0.0004,
+    0.0185
+   ],
+   [
+    "Pimelodus stewarti",
+    "fish",
+    0.0006,
+    0.0367
+   ],
+   [
+    "Psilorhynchus pseudecheneis",
+    "fish",
+    0.0073,
+    0.0003
+   ],
+   [
+    "Noturus stanauli",
+    "fish",
+    0.0002,
+    0.0034
+   ],
+   [
+    "Mystus cavasius",
+    "fish",
+    0.1382,
+    0.0067
+   ],
+   [
+    "Enteromius guirali",
+    "fish",
+    0.008,
+    0.0006
+   ],
+   [
+    "Salvelinus namaycush",
+    "fish",
+    7.29,
+    0.0583
+   ],
+   [
+    "Hypselobarbus gracilis",
+    "fish",
+    0.0058,
+    0.1305
+   ],
+   [
+    "Labeo erythropterus",
+    "fish",
+    0.7409,
+    0.0583
+   ],
+   [
+    "Sarotherodon knauerae",
+    "fish",
+    0.001,
+    0.0125
+   ],
+   [
+    "Pimelodella macrocephala",
+    "fish",
+    0.0,
+    0.0029
+   ],
+   [
+    "Tor putitora",
+    "fish",
+    54.0,
+    0.1805
+   ],
+   [
+    "Moxostoma ariommum",
+    "fish",
+    0.023,
+    0.2865
+   ],
+   [
+    "Labeobarbus microterolepis",
+    "fish",
+    0.0035,
+    0.0474
+   ],
+   [
+    "Silurus soldatovi",
+    "fish",
+    40.0,
+    2.1277
+   ],
+   [
+    "Achondrostoma arcasii",
+    "fish",
+    0.0338,
+    0.0016
+   ],
+   [
+    "Glyptothorax cavia",
+    "fish",
+    0.0474,
+    0.0028
+   ],
+   [
+    "Ageneiosus inermis",
+    "fish",
+    0.5877,
+    0.0329
+   ],
+   [
+    "Leptobarbus hoevenii",
+    "fish",
+    2.16,
+    0.0909
+   ],
+   [
+    "Synodontis longirostris",
+    "fish",
+    0.621,
+    0.0186
+   ],
+   [
+    "Ompok malabaricus",
+    "fish",
+    0.2865,
+    0.0128
+   ],
+   [
+    "Charax hemigrammus",
+    "fish",
+    0.0001,
+    0.0022
+   ],
+   [
+    "Cyclocheilichthys furcatus",
+    "fish",
+    0.4666,
+    0.0241
+   ],
+   [
+    "Betta miniopinna",
+    "fish",
+    0.0,
+    0.0005
+   ],
+   [
+    "Trichomycterus garciamarquezi",
+    "fish",
+    0.0001,
+    0.0011
+   ],
+   [
+    "Mormyrus felixi",
+    "fish",
+    0.0063,
+    0.0837
+   ],
+   [
+    "Labeo capensis",
+    "fish",
+    0.9112,
+    0.0583
+   ],
+   [
+    "Ponticola cyrius",
+    "fish",
+    0.0,
+    0.0059
+   ],
+   [
+    "Olyra astrifera",
+    "fish",
+    0.0001,
+    0.0014
+   ],
+   [
+    "Luciobarbus rabatensis",
+    "fish",
+    0.0047,
+    0.0881
+   ],
+   [
+    "Glyptothorax saisii",
+    "fish",
+    1.5746,
+    0.0028
+   ],
+   [
+    "Paramormyrops jacksoni",
+    "fish",
+    0.0003,
+    0.007
+   ],
+   [
+    "Pseudobagrus trilineatus",
+    "fish",
+    0.0009,
+    0.0182
+   ],
+   [
+    "Mugilogobius amadi",
+    "fish",
+    0.0066,
+    0.0002
+   ],
+   [
+    "Glossogobius bellendenensis",
+    "fish",
+    0.0002,
+    0.0024
+   ],
+   [
+    "Luciobarbus magniatlantis",
+    "fish",
+    0.0047,
+    0.0881
+   ],
+   [
+    "Poeciliopsis gracilis",
+    "fish",
+    0.0016,
+    0.0001
+   ],
+   [
+    "Synodontis xiphias",
+    "fish",
+    0.6643,
+    0.0186
+   ],
+   [
+    "Pseudolithoxus stearleyi",
+    "fish",
+    0.0001,
+    0.0022
+   ],
+   [
+    "Luciobarbus comizo",
+    "fish",
+    1.1059,
+    0.0881
+   ],
+   [
+    "Hypostomus careopinnatus",
+    "fish",
+    0.0004,
+    0.0185
+   ],
+   [
+    "Triplophysa strauchii",
+    "fish",
+    0.0338,
+    0.002
+   ],
+   [
+    "Labeo rohita",
+    "fish",
+    17.28,
+    0.0583
+   ],
+   [
+    "Characidium schubarti",
+    "fish",
+    0.2916,
+    0.0003
+   ],
+   [
+    "Notropis calabazas",
+    "fish",
+    0.0,
+    0.0011
+   ],
+   [
+    "Chrysichthys okae",
+    "fish",
+    0.0011,
+    0.0466
+   ],
+   [
+    "Rasbora beauforti",
+    "fish",
+    0.0,
+    0.0008
+   ],
+   [
+    "Lates niloticus",
+    "fish",
+    17.28,
+    0.4
+   ],
+   [
+    "Marcusenius devosi",
+    "fish",
+    3.8266,
+    0.0197
+   ],
+   [
+    "Pangasius elongatus",
+    "fish",
+    0.0484,
+    1.0545
+   ],
+   [
+    "Porotergus gymnotus",
+    "fish",
+    1.3265,
+    0.0694
+   ],
+   [
+    "Puntius sophore",
+    "fish",
+    0.0173,
+    0.0011
+   ],
+   [
+    "Opsarius arunachalensis",
+    "fish",
+    0.0,
+    0.002
+   ],
+   [
+    "Labeo macrostoma",
+    "fish",
+    0.8403,
+    0.0583
+   ],
+   [
+    "Hypostomus rondoni",
+    "fish",
+    0.0011,
+    0.0185
+   ],
+   [
+    "Alburnus chalcoides",
+    "fish",
+    0.1382,
+    0.008
+   ],
+   [
+    "Distichodus microps",
+    "fish",
+    0.0029,
+    0.0401
+   ],
+   [
+    "Chrysichthys aluuensis",
+    "fish",
+    0.0016,
+    0.0466
+   ],
+   [
+    "Onychostoma krongnoense",
+    "fish",
+    0.0,
+    0.0277
+   ],
+   [
+    "Carasobarbus moulouyensis",
+    "fish",
+    0.0029,
+    0.0417
+   ],
+   [
+    "Glossogobius circumspectus",
+    "fish",
+    0.0926,
+    0.0024
+   ],
+   [
+    "Enteromius eutaenia",
+    "fish",
+    0.0073,
+    0.0006
+   ],
+   [
+    "Salvelinus umbla",
+    "fish",
+    0.9112,
+    0.0583
+   ],
+   [
+    "Synodontis ricardoae",
+    "fish",
+    0.001,
+    0.0186
+   ],
+   [
+    "Astroblepus grixalvii",
+    "fish",
+    0.0583,
+    0.0011
+   ],
+   [
+    "Pseudancistrus yekuana",
+    "fish",
+    0.0002,
+    0.0034
+   ],
+   [
+    "Glossogobius gnomus",
+    "fish",
+    0.0001,
+    0.0024
+   ],
+   [
+    "Astyanax novae",
+    "fish",
+    0.0001,
+    0.0014
+   ],
+   [
+    "Citharinus eburneensis",
+    "fish",
+    0.0116,
+    0.4546
+   ],
+   [
+    "Gila purpurea",
+    "fish",
+    0.0059,
+    0.0974
+   ],
+   [
+    "Noturus flavus",
+    "fish",
+    0.0643,
+    0.0034
+   ],
+   [
+    "Betta burdigala",
+    "fish",
+    0.0,
+    0.0005
+   ],
+   [
+    "Corydoras pygmaeus",
+    "fish",
+    0.0,
+    0.0003
+   ],
+   [
+    "Scardinius dergle",
+    "fish",
+    0.0073,
+    0.0926
+   ],
+   [
+    "Pseudostegophilus nemurus",
+    "fish",
+    0.0073,
+    0.0004
+   ],
+   [
+    "Labeo baldasseronii",
+    "fish",
+    0.0004,
+    0.0583
+   ],
+   [
+    "Mastacembelus simbi",
+    "fish",
+    0.001,
+    0.0662
+   ],
+   [
+    "Pseudecheneis sympelvica",
+    "fish",
+    0.0004,
+    0.005
+   ],
+   [
+    "Coregonus clupeaformis",
+    "fish",
+    2.16,
+    0.1382
+   ],
+   [
+    "Bangana brevirostris",
+    "fish",
+    0.0018,
+    0.0338
+   ],
+   [
+    "Fundulopanchax avichang",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Cyphocharax mestomyllon",
+    "fish",
+    0.0002,
+    0.0022
+   ],
+   [
+    "Channa argus",
+    "fish",
+    2.16,
+    0.0411
+   ],
+   [
+    "Panaque bathyphilus",
+    "fish",
+    0.0009,
+    0.0583
+   ],
+   [
+    "Spectracanthicus zuanoni",
+    "fish",
+    0.0299,
+    0.002
+   ],
+   [
+    "Schilbe durinii",
+    "fish",
+    0.0006,
+    0.0346
+   ],
+   [
+    "Parambassis gulliveri",
+    "fish",
+    0.0299,
+    0.0011
+   ],
+   [
+    "Gila brevicauda",
+    "fish",
+    0.0046,
+    0.0974
+   ],
+   [
+    "Poecilia velifera",
+    "fish",
+    0.0073,
+    0.0004
+   ],
+   [
+    "Eleotris sandwicensis",
+    "fish",
+    0.0776,
+    0.0033
+   ],
+   [
+    "Silurus glanis",
+    "fish",
+    43.9483,
+    2.1277
+   ],
+   [
+    "Enteromius paludinosus",
+    "fish",
+    0.0073,
+    0.0006
+   ],
+   [
+    "Puntius amphibius",
+    "fish",
+    0.0173,
+    0.0011
+   ],
+   [
+    "Barbus biharicus",
+    "fish",
+    0.0033,
+    0.0425
+   ],
+   [
+    "Cyphocharax voga",
+    "fish",
+    0.0393,
+    0.0022
+   ],
+   [
+    "Coptodon rendalli",
+    "fish",
+    0.1968,
+    0.0064
+   ],
+   [
+    "Betta persephone",
+    "fish",
+    0.0,
+    0.0005
+   ],
+   [
+    "Osteochilus partilineatus",
+    "fish",
+    0.0003,
+    0.0121
+   ],
+   [
+    "Barbus macedonicus",
+    "fish",
+    0.5932,
+    0.0425
+   ],
+   [
+    "Tachysurus argentivittatus",
+    "fish",
+    0.0003,
+    0.024
+   ],
+   [
+    "Enteromius macrops",
+    "fish",
+    0.008,
+    0.0006
+   ],
+   [
+    "Trichomycterus spilosoma",
+    "fish",
+    0.0338,
+    0.0011
+   ],
+   [
+    "Labeo meroensis",
+    "fish",
+    0.0003,
+    0.0583
+   ],
+   [
+    "Poropuntius chonglingchungi",
+    "fish",
+    0.1008,
+    0.0057
+   ],
+   [
+    "Chrysichthys wagenaari",
+    "fish",
+    0.7409,
+    0.0466
+   ],
+   [
+    "Rineloricaria cubataonis",
+    "fish",
+    0.0003,
+    0.0051
+   ],
+   [
+    "Brycinus rhodopleura",
+    "fish",
+    0.0583,
+    0.0048
+   ],
+   [
+    "Chrysichthys laticeps",
+    "fish",
+    4.3208,
+    0.0466
+   ],
+   [
+    "Luciobarbus setivimensis",
+    "fish",
+    0.0023,
+    0.0881
+   ],
+   [
+    "Bagarius bagarius",
+    "fish",
+    26.2807,
+    2.16
+   ],
+   [
+    "Leptobarbus hosii",
+    "fish",
+    0.0013,
+    0.0909
+   ],
+   [
+    "Mastacembelus latens",
+    "fish",
+    0.0008,
+    0.0662
+   ],
+   [
+    "Enteromius litamba",
+    "fish",
+    0.0926,
+    0.0006
+   ],
+   [
+    "Chilodus punctatus",
+    "fish",
+    0.0126,
+    0.0009
+   ],
+   [
+    "Orestias albus",
+    "fish",
+    0.0126,
+    0.0009
+   ],
+   [
+    "Neobola nilotica",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Poropuntius laoensis",
+    "fish",
+    0.0708,
+    0.0057
+   ],
+   [
+    "Labeo lineatus",
+    "fish",
+    1.025,
+    0.0583
+   ],
+   [
+    "Neolissochilus soro",
+    "fish",
+    2.16,
+    0.0251
+   ],
+   [
+    "Glossogobius matanensis",
+    "fish",
+    0.16,
+    0.0024
+   ],
+   [
+    "Synodontis gobroni",
+    "fish",
+    0.2243,
+    0.0186
+   ],
+   [
+    "Anablepsoides igneus",
+    "fish",
+    0.0073,
+    0.0004
+   ],
+   [
+    "Rocio octofasciata",
+    "fish",
+    0.0338,
+    0.0023
+   ],
+   [
+    "Pseudobagrus kyphus",
+    "fish",
+    0.0008,
+    0.0182
+   ],
+   [
+    "Poecilia dauli",
+    "fish",
+    0.0,
+    0.0004
+   ],
+   [
+    "Parachela maculicauda",
+    "fish",
+    0.0005,
+    0.006
+   ],
+   [
+    "Luciobarbus guercifensis",
+    "fish",
+    0.0072,
+    0.0881
+   ],
+   [
+    "Pethia conchonius",
+    "fish",
+    0.0059,
+    0.0002
+   ],
+   [
+    "Alburnus mento",
+    "fish",
+    0.1382,
+    0.008
+   ],
+   [
+    "Labeo chrysophekadion",
+    "fish",
+    1.5746,
+    0.0583
+   ],
+   [
+    "Parachela cyanea",
+    "fish",
+    0.0003,
+    0.006
+   ],
+   [
+    "Chrysichthys polli",
+    "fish",
+    0.003,
+    0.0466
+   ],
+   [
+    "Salvelinus lepechini",
+    "fish",
+    0.9112,
+    0.0583
+   ],
+   [
+    "Potamotrygon leopoldi",
+    "fish",
+    2.9541,
+    0.1522
+   ],
+   [
+    "Mormyrops oudoti",
+    "fish",
+    0.0032,
+    0.0675
+   ],
+   [
+    "Sicyopterus stiphodonoides",
+    "fish",
+    0.0001,
+    0.0022
+   ],
+   [
+    "Imparfinis hollandi",
+    "fish",
+    0.0263,
+    0.0011
+   ],
+   [
+    "Lepidiolamprologus boulengeri",
+    "fish",
+    0.0005,
+    0.0064
+   ],
+   [
+    "Cetopsis candiru",
+    "fish",
+    0.0393,
+    0.0026
+   ],
+   [
+    "Enteromius treurensis",
+    "fish",
+    2.721,
+    0.0006
+   ],
+   [
+    "Barbus plebejus",
+    "fish",
+    0.7409,
+    0.0425
+   ],
+   [
+    "Cichlasoma trimaculatum",
+    "fish",
+    0.105,
+    0.004
+   ],
+   [
+    "Chrysichthys hildae",
+    "fish",
+    0.0035,
+    0.0466
+   ],
+   [
+    "Squalius malacitanus",
+    "fish",
+    0.001,
+    0.0248
+   ],
+   [
+    "Labeo lualabaensis",
+    "fish",
+    0.0019,
+    0.0583
+   ],
+   [
+    "Auchenipterus osteomystax",
+    "fish",
+    0.1281,
+    0.0097
+   ],
+   [
+    "Schistura myrmekia",
+    "fish",
+    0.2172,
+    0.0004
+   ],
+   [
+    "Pangasius lithostoma",
+    "fish",
+    0.0338,
+    1.0545
+   ],
+   [
+    "Laemolyta macra",
+    "fish",
+    0.0008,
+    0.0267
+   ],
+   [
+    "Poeciliopsis elongata",
+    "fish",
+    0.0047,
+    0.0001
+   ],
+   [
+    "Aphyosemion malumbresi",
+    "fish",
+    0.0,
+    0.0003
+   ],
+   [
+    "Parauchenoglanis ahli",
+    "fish",
+    0.0025,
+    0.0538
+   ],
+   [
+    "Pseudecheneis maurus",
+    "fish",
+    0.0004,
+    0.005
+   ],
+   [
+    "Ctenopoma ashbysmithi",
+    "fish",
+    0.0001,
+    0.0037
+   ],
+   [
+    "Oxyeleotris lineolata",
+    "fish",
+    0.1968,
+    0.0145
+   ],
+   [
+    "Ptychochromis insolitus",
+    "fish",
+    0.0004,
+    0.0068
+   ],
+   [
+    "Clarias macrocephalus",
+    "fish",
+    3.7325,
+    0.0547
+   ],
+   [
+    "Astyanax maximus",
+    "fish",
+    0.0338,
+    0.0014
+   ],
+   [
+    "Cobitis macrostigma",
+    "fish",
+    0.0152,
+    0.0011
+   ],
+   [
+    "Chrysichthys nigrodigitatus",
+    "fish",
+    0.5932,
+    0.0466
+   ],
+   [
+    "Nematabramis verecundus",
+    "fish",
+    0.0002,
+    0.0023
+   ],
+   [
+    "Channa striata",
+    "fish",
+    2.2698,
+    0.0411
+   ],
+   [
+    "Glossogobius flavipinnis",
+    "fish",
+    1.1059,
+    0.0024
+   ],
+   [
+    "Brachyplatystoma filamentosum",
+    "fish",
+    100.777,
+    2.16
+   ],
+   [
+    "Potamotrygon brachyura",
+    "fish",
+    1.8519,
+    0.1522
+   ],
+   [
+    "Astyanax dnophos",
+    "fish",
+    0.0001,
+    0.0014
+   ],
+   [
+    "Acestrorhynchus minimus",
+    "fish",
+    0.0005,
+    0.0399
+   ],
+   [
+    "Enteromius mattozi",
+    "fish",
+    0.1382,
+    0.0006
+   ],
+   [
+    "Barbus tauricus",
+    "fish",
+    0.7409,
+    0.0425
+   ],
+   [
+    "Cynoglossus waandersii",
+    "fish",
+    0.0012,
+    0.0446
+   ],
+   [
+    "Labeobarbus megastoma",
+    "fish",
+    1.2085,
+    0.0474
+   ],
+   [
+    "Astroblepus acostai",
+    "fish",
+    0.0001,
+    0.0011
+   ],
+   [
+    "Notoglanidium thomasi",
+    "fish",
+    0.0002,
+    0.0026
+   ],
+   [
+    "Hoplias macrophthalmus",
+    "fish",
+    2.16,
+    0.1321
+   ],
+   [
+    "Enteromius nigroluteus",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Trichomycterus itatiayae",
+    "fish",
+    0.0165,
+    0.0011
+   ],
+   [
+    "Labeo cyclopinnis",
+    "fish",
+    0.0027,
+    0.0583
+   ],
+   [
+    "Leuciscus baicalensis",
+    "fish",
+    0.0088,
+    0.1382
+   ],
+   [
+    "Channa barca",
+    "fish",
+    2.5005,
+    0.0411
+   ],
+   [
+    "Cobitis bilseli",
+    "fish",
+    0.028,
+    0.0011
+   ],
+   [
+    "Cyprinus carpio",
+    "fish",
+    3.7325,
+    0.0425
+   ],
+   [
+    "Rasbora tornieri",
+    "fish",
+    0.0106,
+    0.0008
+   ],
+   [
+    "Geophagus parnaibae",
+    "fish",
+    0.0009,
+    0.0116
+   ],
+   [
+    "Enteromius camptacanthus",
+    "fish",
+    0.008,
+    0.0006
+   ],
+   [
+    "Moxostoma cervinum",
+    "fish",
+    0.0148,
+    0.2865
+   ],
+   [
+    "Oreichthys cosuatis",
+    "fish",
+    0.0011,
+    0.0001
+   ],
+   [
+    "Gila eremica",
+    "fish",
+    0.0013,
+    0.0974
+   ],
+   [
+    "Barbodes carnaticus",
+    "fish",
+    0.4666,
+    0.0044
+   ],
+   [
+    "Yasuhikotakia modesta",
+    "fish",
+    0.0338,
+    0.0022
+   ],
+   [
+    "Labeobarbus rosae",
+    "fish",
+    0.0019,
+    0.0474
+   ],
+   [
+    "Brycon bicolor",
+    "fish",
+    0.0036,
+    0.0745
+   ],
+   [
+    "Enteromius tongaensis",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Systomus sarana",
+    "fish",
+    0.16,
+    0.0082
+   ],
+   [
+    "Cirrhinus cirrhosus",
+    "fish",
+    2.16,
+    0.1448
+   ],
+   [
+    "Distichodus ingae",
+    "fish",
+    0.0005,
+    0.0401
+   ],
+   [
+    "Clarias anguillaris",
+    "fish",
+    2.16,
+    0.0547
+   ],
+   [
+    "Crenicichla urosema",
+    "fish",
+    0.0007,
+    0.0128
+   ],
+   [
+    "Moenkhausia newtoni",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Pseudeutropius mitchelli",
+    "fish",
+    1.5746,
+    0.0027
+   ],
+   [
+    "Esox aquitanicus",
+    "fish",
+    0.1555,
+    2.3603
+   ],
+   [
+    "Brycon obscurus",
+    "fish",
+    0.0019,
+    0.0745
+   ],
+   [
+    "Schistura diminuta",
+    "fish",
+    0.0,
+    0.0004
+   ],
+   [
+    "Enteromius condei",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Chrysichthys praecox",
+    "fish",
+    0.0005,
+    0.0466
+   ],
+   [
+    "Gila coriacea",
+    "fish",
+    0.0016,
+    0.0974
+   ],
+   [
+    "Hemibrycon microformaa",
+    "fish",
+    0.0001,
+    0.0013
+   ],
+   [
+    "Ituglanis compactus",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Schilbe banguelensis",
+    "fish",
+    0.4436,
+    0.0346
+   ],
+   [
+    "Odontesthes gracilis",
+    "fish",
+    0.0006,
+    0.0235
+   ],
+   [
+    "Crenicichla anamiri",
+    "fish",
+    0.0002,
+    0.0128
+   ],
+   [
+    "Kneria ruaha",
+    "fish",
+    0.4106,
+    0.0007
+   ],
+   [
+    "Rineloricaria hoehnei",
+    "fish",
+    0.0004,
+    0.0051
+   ],
+   [
+    "Labeotropheus fuelleborni",
+    "fish",
+    0.0583,
+    0.003
+   ],
+   [
+    "Distichodus nefasch",
+    "fish",
+    1.2351,
+    0.0401
+   ],
+   [
+    "Garra lancrenonensis",
+    "fish",
+    0.0,
+    0.0017
+   ],
+   [
+    "Opsaridium maculicauda",
+    "fish",
+    0.0001,
+    0.0035
+   ],
+   [
+    "Pethia ticto",
+    "fish",
+    0.0042,
+    0.0002
+   ],
+   [
+    "Crenicichla virgatula",
+    "fish",
+    0.0006,
+    0.0128
+   ],
+   [
+    "Bagrus caeruleus",
+    "fish",
+    0.02,
+    0.505
+   ],
+   [
+    "Gobiobotia nicholsi",
+    "fish",
+    0.0001,
+    0.0019
+   ],
+   [
+    "Synodontis courteti",
+    "fish",
+    0.27,
+    0.0186
+   ],
+   [
+    "Pangasius macronema",
+    "fish",
+    0.0583,
+    1.0545
+   ],
+   [
+    "Pachyurus calhamazon",
+    "fish",
+    0.0011,
+    0.0338
+   ],
+   [
+    "Oreoleuciscus potanini",
+    "fish",
+    4.2188,
+    0.0371
+   ],
+   [
+    "Nemacheilus pallidus",
+    "fish",
+    0.0059,
+    0.0004
+   ],
+   [
+    "Garra ethelwynnae",
+    "fish",
+    0.0,
+    0.0017
+   ],
+   [
+    "Osteochilus pentalineatus",
+    "fish",
+    0.0004,
+    0.0121
+   ],
+   [
+    "Hemiancistrus medians",
+    "fish",
+    0.1281,
+    0.0092
+   ],
+   [
+    "Betta channoides",
+    "fish",
+    0.0,
+    0.0005
+   ],
+   [
+    "Sternarchorhynchus axelrodi",
+    "fish",
+    0.4666,
+    0.0322
+   ],
+   [
+    "Hemibagrus microphthalmus",
+    "fish",
+    7.29,
+    0.0954
+   ],
+   [
+    "Malapterurus melanochir",
+    "fish",
+    2.033,
+    0.0583
+   ],
+   [
+    "Chrysichthys turkana",
+    "fish",
+    0.0018,
+    0.0466
+   ],
+   [
+    "Labeo rectipinnis",
+    "fish",
+    0.0023,
+    0.0583
+   ],
+   [
+    "Labeo fimbriatus",
+    "fish",
+    1.6277,
+    0.0583
+   ],
+   [
+    "Bryconamericus multiradiatus",
+    "fish",
+    0.0,
+    0.0007
+   ],
+   [
+    "Doumea typica",
+    "fish",
+    0.023,
+    0.0017
+   ],
+   [
+    "Betta brownorum",
+    "fish",
+    0.0,
+    0.0005
+   ],
+   [
+    "Placidochromis johnstoni",
+    "fish",
+    0.0173,
+    0.0011
+   ],
+   [
+    "Nemacheilus kapuasensis",
+    "fish",
+    0.7731,
+    0.0004
+   ],
+   [
+    "Channa shingon",
+    "fish",
+    0.0021,
+    0.0411
+   ],
+   [
+    "Sinogastromyzon wui",
+    "fish",
+    0.0075,
+    0.0005
+   ],
+   [
+    "Pimelodella humeralis",
+    "fish",
+    1.8991,
+    0.0029
+   ],
+   [
+    "Labeo latebra",
+    "fish",
+    0.0044,
+    0.0583
+   ],
+   [
+    "Brycinus minutus",
+    "fish",
+    0.0001,
+    0.0048
+   ],
+   [
+    "Labeo bottegi",
+    "fish",
+    1.065,
+    0.0583
+   ],
+   [
+    "Microphis boaja",
+    "fish",
+    0.1489,
+    0.0073
+   ],
+   [
+    "Oxyeleotris nullipora",
+    "fish",
+    0.0001,
+    0.0145
+   ],
+   [
+    "Leuciscus aspius",
+    "fish",
+    3.7325,
+    0.1382
+   ],
+   [
+    "Australoheros facetus",
+    "fish",
+    0.0583,
+    0.0017
+   ],
+   [
+    "Glossogobius aureus",
+    "fish",
+    0.0338,
+    0.0024
+   ],
+   [
+    "Clupisoma garua",
+    "fish",
+    0.4879,
+    0.0404
+   ],
+   [
+    "Esox americanus",
+    "fish",
+    0.1321,
+    2.3603
+   ],
+   [
+    "Labeobarbus altianalis",
+    "fish",
+    1.5746,
+    0.0474
+   ],
+   [
+    "Osteobrama belangeri",
+    "fish",
+    0.1185,
+    0.0075
+   ],
+   [
+    "Hemibagrus wyckioides",
+    "fish",
+    4.7455,
+    0.0954
+   ],
+   [
+    "Hypostomus pseudohemiurus",
+    "fish",
+    0.0005,
+    0.0185
+   ],
+   [
+    "Pseudophoxinus anatolicus",
+    "fish",
+    0.0314,
+    0.0014
+   ],
+   [
+    "Hypomasticus copelandii",
+    "fish",
+    0.3401,
+    0.0224
+   ],
+   [
+    "Anablepsoides henschelae",
+    "fish",
+    0.0,
+    0.0004
+   ],
+   [
+    "Labeo luluae",
+    "fish",
+    0.0001,
+    0.0583
+   ],
+   [
+    "Acheilognathus macropterus",
+    "fish",
+    0.0449,
+    0.0018
+   ],
+   [
+    "Boulengerella cuvieri",
+    "fish",
+    1.472,
+    0.1204
+   ],
+   [
+    "Macrhybopsis storeriana",
+    "fish",
+    0.0263,
+    0.0009
+   ],
+   [
+    "Pangasius sanitwongsei",
+    "fish",
+    58.32,
+    1.0545
+   ],
+   [
+    "Labeo catla",
+    "fish",
+    13.0217,
+    0.0583
+   ],
+   [
+    "Acestrorhynchus grandoculis",
+    "fish",
+    0.0027,
+    0.0399
+   ],
+   [
+    "Leptodoras myersi",
+    "fish",
+    0.001,
+    0.0131
+   ],
+   [
+    "Pimelodus luciae",
+    "fish",
+    0.0014,
+    0.0367
+   ],
+   [
+    "Pseudolaguvia ribeiroi",
+    "fish",
+    0.0022,
+    0.0001
+   ],
+   [
+    "Catostomus utawana",
+    "fish",
+    0.0022,
+    0.4288
+   ],
+   [
+    "Danio dangila",
+    "fish",
+    0.0073,
+    0.0002
+   ],
+   [
+    "Chrysichthys longipinnis",
+    "fish",
+    0.7409,
+    0.0466
+   ],
+   [
+    "Squalius ulanus",
+    "fish",
+    0.0002,
+    0.0248
+   ],
+   [
+    "Brycinus fwaensis",
+    "fish",
+    0.0001,
+    0.0048
+   ],
+   [
+    "Gagata gagata",
+    "fish",
+    0.0643,
+    0.0047
+   ],
+   [
+    "Catostomus tsiltcoosensis",
+    "fish",
+    0.0002,
+    0.4288
+   ],
+   [
+    "Synodontis leopardus",
+    "fish",
+    0.0005,
+    0.0186
+   ],
+   [
+    "Labeobarbus seeberi",
+    "fish",
+    2.0769,
+    0.0474
+   ],
+   [
+    "Devario horai",
+    "fish",
+    0.0,
+    0.001
+   ],
+   [
+    "Parauchenoglanis buettikoferi",
+    "fish",
+    0.0025,
+    0.0538
+   ],
+   [
+    "Cosmochilus nanlaensis",
+    "fish",
+    0.0011,
+    0.1932
+   ],
+   [
+    "Lepidocephalichthys eleios",
+    "fish",
+    0.0,
+    0.0005
+   ],
+   [
+    "Lepomis symmetricus",
+    "fish",
+    0.0016,
+    0.0299
+   ],
+   [
+    "Oxyeleotris heterodon",
+    "fish",
+    0.27,
+    0.0145
+   ],
+   [
+    "Luciobarbus biscarensis",
+    "fish",
+    0.0073,
+    0.0881
+   ],
+   [
+    "Sicydium bustamantei",
+    "fish",
+    2.16,
+    0.0029
+   ],
+   [
+    "Pangasius kinabatanganensis",
+    "fish",
+    0.0291,
+    1.0545
+   ],
+   [
+    "Sternopygus castroi",
+    "fish",
+    0.0163,
+    0.27
+   ],
+   [
+    "Neolissochilus hexagonolepis",
+    "fish",
+    3.7325,
+    0.0251
+   ],
+   [
+    "Labeo pierrei",
+    "fish",
+    1.1059,
+    0.0583
+   ],
+   [
+    "Silurus grahami",
+    "fish",
+    0.1758,
+    2.1277
+   ],
+   [
+    "Enteromius syntrechalepis",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Rhinogobius cliffordpopei",
+    "fish",
+    0.0066,
+    0.0002
+   ],
+   [
+    "Opsarius bendelisis",
+    "fish",
+    0.0253,
+    0.002
+   ],
+   [
+    "Rita rita",
+    "fish",
+    7.29,
+    0.0478
+   ],
+   [
+    "Hypostomus scaphyceps",
+    "fish",
+    0.0001,
+    0.0185
+   ],
+   [
+    "Bagrus meridionalis",
+    "fish",
+    7.29,
+    0.505
+   ],
+   [
+    "Clarias gariepinus",
+    "fish",
+    10.6121,
+    0.0547
+   ],
+   [
+    "Ageneiosus pardalis",
+    "fish",
+    0.5401,
+    0.0329
+   ],
+   [
+    "Anchoviella manamensis",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Heptapterus sympterygium",
+    "fish",
+    0.0002,
+    0.0033
+   ],
+   [
+    "Luciobarbus caspius",
+    "fish",
+    3.7325,
+    0.0881
+   ],
+   [
+    "Rasbora tuberculata",
+    "fish",
+    0.0,
+    0.0008
+   ],
+   [
+    "Metynnis fasciatus",
+    "fish",
+    0.0004,
+    0.0063
+   ],
+   [
+    "Apteronotus magdalenensis",
+    "fish",
+    4.6368,
+    0.043
+   ],
+   [
+    "Ompok platyrhynchus",
+    "fish",
+    0.0011,
+    0.0128
+   ],
+   [
+    "Cyclocheilichthys sinensis",
+    "fish",
+    0.3126,
+    0.0241
+   ],
+   [
+    "Toxotes chatareus",
+    "fish",
+    0.1562,
+    0.0096
+   ],
+   [
+    "Oxyeleotris marmorata",
+    "fish",
+    0.5932,
+    0.0145
+   ],
+   [
+    "Channa micropeltes",
+    "fish",
+    4.7455,
+    0.0411
+   ],
+   [
+    "Triplophysa labiata",
+    "fish",
+    0.0263,
+    0.002
+   ],
+   [
+    "Hypostomus pantherinus",
+    "fish",
+    0.0002,
+    0.0185
+   ],
+   [
+    "Opsaridium microlepis",
+    "fish",
+    0.2243,
+    0.0035
+   ],
+   [
+    "Silurus microdorsalis",
+    "fish",
+    0.0926,
+    2.1277
+   ],
+   [
+    "Carassius praecipuus",
+    "fish",
+    0.0005,
+    0.1281
+   ],
+   [
+    "Systomus endecanalis",
+    "fish",
+    0.0002,
+    0.0082
+   ],
+   [
+    "Hypostomus obtusirostris",
+    "fish",
+    0.0004,
+    0.0185
+   ],
+   [
+    "Schistura rikiki",
+    "fish",
+    0.0,
+    0.0004
+   ],
+   [
+    "Triplophysa siluroides",
+    "fish",
+    0.27,
+    0.002
+   ],
+   [
+    "Alestes inferus",
+    "fish",
+    0.0018,
+    0.1382
+   ],
+   [
+    "Osteochilus melanopleura",
+    "fish",
+    0.4666,
+    0.0121
+   ],
+   [
+    "Alburnus leobergi",
+    "fish",
+    0.1414,
+    0.008
+   ],
+   [
+    "Salmo ezenami",
+    "fish",
+    3.1167,
+    0.128
+   ],
+   [
+    "Labeo pangusia",
+    "fish",
+    1.5746,
+    0.0583
+   ],
+   [
+    "Salmo ciscaucasicus",
+    "fish",
+    4.7455,
+    0.128
+   ],
+   [
+    "Puntius dorsalis",
+    "fish",
+    0.0338,
+    0.0011
+   ],
+   [
+    "Synodontis vermiculatus",
+    "fish",
+    0.27,
+    0.0186
+   ],
+   [
+    "Enteromius pumilus",
+    "fish",
+    0.0,
+    0.0006
+   ],
+   [
+    "Mormyrus kannume",
+    "fish",
+    2.16,
+    0.0837
+   ],
+   [
+    "Poropuntius faucis",
+    "fish",
+    0.0001,
+    0.0057
+   ],
+   [
+    "Enteromius trimaculatus",
+    "fish",
+    0.0073,
+    0.0006
+   ],
+   [
+    "Enteromius choloensis",
+    "fish",
+    0.0116,
+    0.0006
+   ],
+   [
+    "Silurus mento",
+    "fish",
+    0.1185,
+    2.1277
+   ],
+   [
+    "Eleotris bosetoi",
+    "fish",
+    0.0003,
+    0.0033
+   ],
+   [
+    "Aphyosemion alpha",
+    "fish",
+    0.27,
+    0.0003
+   ],
+   [
+    "Gymnotus inaequilabiatus",
+    "fish",
+    2.1471,
+    0.0343
+   ],
+   [
+    "Lepidocephalichthys manipurensis",
+    "fish",
+    0.3793,
+    0.0005
+   ],
+   [
+    "Chrysichthys walkeri",
+    "fish",
+    0.0033,
+    0.0466
+   ],
+   [
+    "Sarcocheilichthys sinensis",
+    "fish",
+    0.0583,
+    0.0029
+   ],
+   [
+    "Rasbora kalbarensis",
+    "fish",
+    0.0,
+    0.0008
+   ],
+   [
+    "Astroblepus brachycephalus",
+    "fish",
+    0.0173,
+    0.0011
+   ],
+   [
+    "Labeo calbasu",
+    "fish",
+    1.5746,
+    0.0583
+   ],
+   [
+    "Malapterurus cavalliensis",
+    "fish",
+    0.0039,
+    0.0583
+   ],
+   [
+    "Rhamdia quelen",
+    "fish",
+    0.4903,
+    0.0179
+   ],
+   [
+    "Pimelodus halisodous",
+    "fish",
+    0.0029,
+    0.0367
+   ],
+   [
+    "Schizothorax nepalensis",
+    "fish",
+    0.0011,
+    0.0627
+   ],
+   [
+    "Eleotris picta",
+    "fish",
+    0.184,
+    0.0033
+   ],
+   [
+    "Labeobarbus nedgia",
+    "fish",
+    0.7633,
+    0.0474
+   ],
+   [
+    "Luciobarbus capito",
+    "fish",
+    2.7462,
+    0.0881
+   ],
+   [
+    "Brycon orbignyanus",
+    "fish",
+    1.0853,
+    0.0745
+   ],
+   [
+    "Crenicichla brasiliensis",
+    "fish",
+    0.001,
+    0.0128
+   ],
+   [
+    "Tatia aulopygia",
+    "fish",
+    0.0087,
+    0.0006
+   ],
+   [
+    "Tor remadeviae",
+    "fish",
+    11.5763,
+    0.1805
+   ],
+   [
+    "Herichthys steindachneri",
+    "fish",
+    0.1382,
+    0.0106
+   ],
+   [
+    "Labeo nigricans",
+    "fish",
+    0.0002,
+    0.0583
+   ],
+   [
+    "Garra lamta",
+    "fish",
+    0.0351,
+    0.0017
+   ],
+   [
+    "Labeobarbus caudovittatus",
+    "fish",
+    1.1059,
+    0.0474
+   ],
+   [
+    "Creagrutus nigrostigmatus",
+    "fish",
+    0.0,
+    0.0005
+   ],
+   [
+    "Triplophysa bombifrons",
+    "fish",
+    0.0246,
+    0.002
+   ],
+   [
+    "Luciobarbus lanigarensis",
+    "fish",
+    0.0073,
+    0.0881
+   ],
+   [
+    "Salvelinus drjagini",
+    "fish",
+    3.2994,
+    0.0583
+   ],
+   [
+    "Limia perugiae",
+    "fish",
+    0.0022,
+    0.0001
+   ],
+   [
+    "Melanotaenia wilsoni",
+    "fish",
+    0.0001,
+    0.0015
+   ],
+   [
+    "Luciobarbus maghrebensis",
+    "fish",
+    10.7248,
+    0.0881
+   ],
+   [
+    "Synodontis acanthoperca",
+    "fish",
+    0.0002,
+    0.0186
+   ],
+   [
+    "Synodontis woleuensis",
+    "fish",
+    0.0003,
+    0.0186
+   ],
+   [
+    "Cetopsorhamdia filamentosa",
+    "fish",
+    0.0001,
+    0.0008
+   ],
+   [
+    "Engraulicypris sardella",
+    "fish",
+    0.01,
+    0.0002
+   ],
+   [
+    "Barbus kubanicus",
+    "fish",
+    0.5148,
+    0.0425
+   ],
+   [
+    "Kryptopterus vitreolus",
+    "fish",
+    0.0006,
+    0.0106
+   ],
+   [
+    "Orestias pentlandii",
+    "fish",
+    0.028,
+    0.0009
+   ],
+   [
+    "Luciobarbus bocagei",
+    "fish",
+    1.1059,
+    0.0881
+   ],
+   [
+    "Telestes miloradi",
+    "fish",
+    0.0006,
+    0.008
+   ],
+   [
+    "Leporinus octofasciatus",
+    "fish",
+    0.1619,
+    0.0129
+   ],
+   [
+    "Bostrychus microphthalmus",
+    "fish",
+    0.0009,
+    0.0126
+   ],
+   [
+    "Garra annandalei",
+    "fish",
+    0.0263,
+    0.0017
+   ],
+   [
+    "Hemigrammus cylindricus",
+    "fish",
+    0.0027,
+    0.0001
+   ],
+   [
+    "Bryconops durbinae",
+    "fish",
+    0.0001,
+    0.0012
+   ]
+  ]
+ }
+}

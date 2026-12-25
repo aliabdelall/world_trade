@@ -1,0 +1,15 @@
+const{Ark}=require('./sim.js'),D=require('./data/sim.json'),R=require('./data/report.json');const S=new Ark.Sim(D);let bad=0;const ck=(n,o,x)=>{if(!o)bad++;console.log(o?'pass':'FAIL',n,x??'')};
+console.log('air m3/h',Math.round(S.total()),'fan kW',Math.round(S.fanKW()),'kg feed/day',Math.round(1000*S.sp.reduce((a,s)=>a+s.feed,0)));
+for(let i=0;i<5*288;i++)S.step(5);const f=S.sp.map(s=>[s.id,s.T.toFixed(1),s.wb.toFixed(1),Math.round(s.c),s.nh.toFixed(1),(s.Q/s.V*3600).toFixed(1)]);console.log('fans',f.join(' | '));
+for(const s of S.sp){const e=420+s.q*.185/3600*1e6/s.Q;if(Math.abs(s.c-e)>2)ck('CO2 steady '+s.id,false,[s.c,e])}ck('CO2 matches hand formula on every deck',true);
+ck('all care done daily',S.back<1,S.back);ck('lift trips a day',S.lifts<60,S.lifts.toFixed(0));
+for(let i=0;i<117*288;i++)S.step(5);ck('food left after 122 days',S.store>0,S.store.toFixed(0)+' t');ck('fuel left',S.fuel>0,S.fuel.toFixed(0)+' t');console.log('manure t/day',(S.waste/122).toFixed(1));
+const run=(o,h)=>{S.reset();Object.assign(S.opt,{fans:'on',Hs:1,vent:60,T:26,rh:.8});for(let i=0;i<576;i++)S.step(5);Object.assign(S.opt,o);let t5=null,t3=null,wb=null;for(let i=0;i<h*60;i++){S.step(1);const x=S.sp[1];if(t5===null&&x.c>5000)t5=(i+1)/60;if(t3===null&&x.c>30000)t3=(i+1)/60;if(wb===null&&x.wb>30)wb=(i+1)/60}return{t5,t3,wb,sp:S.sp.map(s=>s.id+': '+s.T.toFixed(1)+'C wb'+s.wb.toFixed(1)+' '+Math.round(s.c)+'ppm '+(s.Q/s.V*3600).toFixed(1)+'/h').join(' | ')}};
+console.log('natural, light wind',run({fans:'natural',Hs:1},24));console.log('natural, dead calm',run({fans:'natural',Hs:0},24));console.log('natural, storm',run({fans:'natural',Hs:6},24));for(const[T,rh]of[[30,.8],[32,.85]])console.log('fans on, outside',T,rh,run({T,rh},48));
+console.log('shut',run({fans:'shut'},12));
+S.reset();Object.assign(S.opt,{fans:'on',Hs:1,crew:150});for(let i=0;i<7*288;i++)S.step(5);ck('150 crew fall behind',S.back>1000,Math.round(S.back/60)+' h behind after a week');let c=100;for(;c<300;c+=5){S.reset();S.opt.crew=c;for(let i=0;i<7*288;i++)S.step(5);if(S.back<1)break}console.log('smallest crew that keeps up',c);
+console.log('loading h',S.loadPlan().toFixed(0),S.jobs.map(j=>j.name+' '+j.a.toFixed(0)+'-'+j.b.toFixed(0)).join('; '));
+for(const[nm,o]of[['beam, keels only',{z:.08,head:1}],['bow to the waves, keels and roll tanks',{z:.2,head:.35}]])[2,4,6].forEach((H,i)=>{const q=new Ark.Sea(D,9);q.set(H,o);let s=0,n=0;for(let t=0;t<3600*4;t++){const y=q.step(.25)*57.3;s+=y*y;n++}const a=Math.sqrt(s/n),b=R.motion[nm][i+1].rms;ck(`roll ${H} m ${nm}`,Math.abs(a-b)/b<.25,a.toFixed(1)+' vs python '+b.toFixed(1))});
+console.log(bad?'FAILED '+bad:'ALL PASS');
+const row=(n,o,h)=>{run(o,h);const x=S.sp[1];return[n,+x.T.toFixed(1),+x.wb.toFixed(1),Math.round(x.c)]};S.opt.crew=240;
+require('fs').writeFileSync('./data/vent.json',JSON.stringify([row('Fans running',{},48),row('Fans running, 30 °C outside',{T:30,rh:.8},48),row('Fans running, 32 °C and 85% humid',{T:32,rh:.85},48),row('Fans failed, light wind',{fans:'natural',Hs:1},24),row('Fans failed, dead calm',{fans:'natural',Hs:0},24),row('Fans failed, vents shut 12 hours',{fans:'shut'},12)]));
