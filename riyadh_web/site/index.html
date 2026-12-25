@@ -86,6 +86,12 @@ section{padding-block:3rem}
 .idx .ds{grid-column:1/-1;font-size:.82rem;color:var(--fg3);line-height:1.45}
 .idx .kind{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);white-space:nowrap}
 
+/* an even number of cards leaves the last one alone in its row */
+@media(min-width:680px){.feats>.feat:last-child:nth-child(even){grid-column:span 2}.feats>.feat:last-child:nth-child(even) .shot,.feats>.feat:last-child:nth-child(even) .glyph{aspect-ratio:21/9}}
+.appendix{padding-bottom:3rem}
+.appendix summary{cursor:pointer;width:max-content;padding:.6rem 0;font-size:.88rem;color:var(--fg2)}
+.appendix summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
 footer{border-top:1px solid var(--line);padding-block:2rem 3rem;color:var(--fg3);font-size:.82rem}
 footer a{color:var(--fg2)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -179,18 +185,6 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         membrane-voltage model you can paint on settles whether a voltage pattern written into a tissue stays written.
         Every claim is tiered as measured, interpreted or metaphysical, with a replication audit.</p>
         <div class="tags"><span class="tag">Live simulation</span><span class="tag">Evidence-tiered</span><span class="tag">Cited</span></div>
-      </div>
-    </a>
-
-    <a class="feat" href="hero/">
-      <img class="shot" src="gallery/cards/hero.jpg" alt="A caped superhero figure in a blue suit standing on a dark grid" width="800" height="500" loading="lazy">
-      <div class="body">
-        <div class="top"><h3>Kinetic</h3><span class="go">Open &rarr;</span></div>
-        <p class="small">A rigged superhero whose physique was measured into existence: 117 identity shape vectors of
-        Meta's open human rig, solved by weighted least squares against anthropometric targets, then re-measured on the
-        resulting mesh. Where the shape space ran out &mdash; it cannot reach comic proportions &mdash; the rest is
-        explicit anatomy.</p>
-        <div class="tags"><span class="tag">Apache-2.0 rig</span><span class="tag">27 bones</span><span class="tag">3 clips</span><span class="tag">Measured, not sculpted</span></div>
       </div>
     </a>
 
@@ -295,6 +289,16 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     </a>
   </div>
 </section>
+
+<details class="appendix">
+  <summary>Appendix</summary>
+  <div class="idx">
+    <a class="row" href="hero/">
+      <span class="nm">Kinetic</span><span class="kind">Character</span>
+      <span class="ds">A rigged, animated superhero built on Meta's open human rig, with proportions solved against anthropometric targets and re-measured on the mesh.</span>
+    </a>
+  </div>
+</details>
 
 </div>
 
