@@ -1,5 +1,5 @@
 // Shared uniforms and the material patches: timber (tint, baked occlusion, wetness, planks that fly off), lantern light by position, glowing windows
-import * as THREE from 'three';
+import * as THREE from 'three'; import { FIN } from './sky.js';
 export const U = { time: { value: 0 }, peel: { value: 0 }, level: { value: 0 }, mirror: { value: 0 }, wet: { value: 0 }, lampK: { value: 1 }, lampMode: { value: 0 }, glow: { value: 1 }, flash: { value: 0 }, clay: { value: 0 }, inside: { value: .2 } };
 export const LAMPS = /* glsl */`
 uniform float lampK, lampMode, time;
@@ -33,7 +33,8 @@ export function patch(m, o = {}) {
   const prev = m.onBeforeCompile; m.onBeforeCompile = (s, r) => {
     prev?.call(m, s, r); Object.assign(s.uniforms, U, o.uniforms); s.defines = s.defines || {};
     vert(s, o.peel);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vLP; varying vec3 vWP; uniform float level, mirror, wet, flash, clay, inside, glow;\n${o.inside || o.lamp ? LAMPS : 'uniform float time;'}\nfloat aoV = 1.;`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${FIN}\nvarying vec3 vLP; varying vec3 vWP; uniform float level, mirror, wet, flash, clay, inside, glow;\n${o.inside || o.lamp ? LAMPS : 'uniform float time;'}\nfloat aoV = 1.;`)
+      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.rgb = min(fin(gl_FragColor.rgb), vec3(24.));')
       .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (mirror > .5 && vWP.y > level+.05) discard;')
       .replace('#include <color_fragment>', `#include <color_fragment>\n${o.ao === false ? '' : `aoV = vColor.a; aoV = mix(aoV, aoV*aoV, .35);`}\n${o.wood ? `float lum = dot(diffuseColor.rgb, vec3(.33)); diffuseColor.rgb *= vec3(${o.wood.join()});
         ${o.wet ? 'float wl = 1.-smoothstep(5.2, 8.6, vLP.y+sin(vLP.x*.35)*.35+sin(vLP.x*1.7)*.12); diffuseColor.rgb *= mix(vec3(1.), vec3(.42, .43, .36), wl); diffuseColor.rgb *= 1.-.45*wet;' : ''}` : ''}\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42), clay);`)

@@ -1,5 +1,5 @@
 // The sea: three tiling patches of summed waves (deep-water dispersion) drawn to textures each frame, a camera-centred grid, and a water shader with foam, wake and a mirrored ship
-import * as THREE from 'three'; import { S, SKY } from './sky.js'; import { U } from './mats.js';
+import * as THREE from 'three'; import { S, SKY, FIN } from './sky.js'; import { U } from './mats.js';
 const LS = [523, 97, 17.3], rng = (s => () => (s = Math.imul(s ^ s >>> 15, 2246822519) + 0x9e3779b9 | 0, (s ^ s >>> 13) >>> 0) / 4294967296)(77);
 export class Sea {
   constructor(r, q, noise) {
@@ -18,7 +18,7 @@ export class Sea {
       void main(){ vec2 p = position.xz+floor(cameraPosition.xz/2.)*2.; float d = length(position.xz), l = log2(max(1., d*.028)); vec2 q = p+off; vec3 D = textureLod(t0, q/${LS[0].toFixed(1)}, l*.7).xyz+textureLod(t1, q/${LS[1].toFixed(1)}, l+.5).xyz*smoothstep(1200., 250., d)+textureLod(t2, q/${LS[2].toFixed(1)}, l+1.8).xyz*smoothstep(160., 40., d);
         vec3 s = (shipI*vec4(p.x, level, p.y, 1.)).xyz; float e = abs(s.z)-hb(s.x), bow = exp(-pow((s.x-58.)/11., 2.))*exp(-max(0., e)*max(0., e)/14.)*step(-3., e); D.y += wake*bow*1.5; if (abs(s.x) < 75.) D *= mix(1., smoothstep(-6., 9., e)*.6+.4, step(abs(s.x), 75.));
         vP = p; vec3 w = vec3(p.x+D.x, level+D.y, p.y+D.z); vH = D.y; vW = w; gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`,
-      fragmentShader: `precision highp float; ${SKY} ${HULL} uniform sampler2D s0, s1, s2, t0, t1, tN, tRef; uniform vec2 off, res; uniform float time, refK, ship, sea, wake, rain, level, far; uniform vec3 sunDir, sunCol, deep, scat; uniform mat4 shipI; uniform vec4 fleet[11]; varying vec3 vW; varying vec2 vP; varying float vH;
+      fragmentShader: `precision highp float; ${FIN} ${SKY} ${HULL} uniform sampler2D s0, s1, s2, t0, t1, tN, tRef; uniform vec2 off, res; uniform float time, refK, ship, sea, wake, rain, level, far; uniform vec3 sunDir, sunCol, deep, scat; uniform mat4 shipI; uniform vec4 fleet[11]; varying vec3 vW; varying vec2 vP; varying float vH;
       float foamTex(vec2 p){ vec4 a = texture2D(tN, p*.021), b = texture2D(tN, p*.083+a.xy*.05), c = texture2D(tN, p*.31+b.xy*.09); return a.x*.35+b.y*.4+c.z*.35; }
       float hullFoam(vec2 sl, float k, inout float churn){ float e = abs(sl.y)-hb(clamp(sl.x, -64., 63.)), n = foamTex(sl+vec2(time*4.*k, 0.)), f = 0.; float along = smoothstep(64., 40., sl.x)*.55+.45; if (abs(sl.x) < 66.) f = smoothstep(2.6+3.2*(1.-smoothstep(-64., 62., sl.x)), 0., e)*along; 
         float b = 63.-sl.x, bw = abs(abs(sl.y)-(2.+b*.36)); if (b > 0. && b < 120.) f = max(f, smoothstep(2.5+b*.05, 0., bw)*smoothstep(115., 10., b)*step(0., e));
@@ -26,7 +26,7 @@ export class Sea {
       void main(){ vec3 sl = (shipI*vec4(vW, 1.)).xyz; if (ship > .5 && sl.y > .3 && abs(sl.x) < 64. && abs(sl.z) < hb(sl.x)-.45) discard;
         vec3 E = cameraPosition-vW; float d = length(E); vec3 V = E/d; vec2 q = vP+off; vec4 a = texture2D(s0, q/${LS[0].toFixed(1)}), b = texture2D(s1, q/${LS[1].toFixed(1)}), c = texture2D(s2, q/${LS[2].toFixed(1)}); vec4 c2 = texture2D(s2, q.yx/${(LS[2]*.37).toFixed(2)}+.31); float f1 = exp(-d/900.), f2 = exp(-d/170.); vec2 g = a.xy+b.xy*f1+c.xy*f2+c2.xy*f2*.55;
         if (rain > .01) { vec4 r = texture2D(tN, vP*.33+floor(time*14.)*vec2(.37, .71)); g += (r.xy-.5)*.5*rain*exp(-d/60.); }
-        vec3 N = normalize(vec3(-g.x, 1., -g.y)); float rough = clamp(.05+.16*(1.-f1)*sea+.10*(1.-f2), .05, .32); float nv = max(.0, dot(N, V)); N = normalize(N+V*max(0., .04-dot(N, V))); float F = .02+.98*pow(1.-max(nv, .03), 5.)*mix(1., .62, smoothstep(.05, .3, rough));
+        vec3 N = normalize(vec3(-g.x, 1., -g.y)); float rough = clamp(.05+.16*(1.-f1)*sea+.10*(1.-f2), .05, .32); float nv = clamp(dot(N, V), 0., 1.); N = normalize(N+V*max(0., .04-dot(N, V))); float F = .02+.98*pow(1.-max(nv, .03), 5.)*mix(1., .62, smoothstep(.05, .3, rough));
         vec3 R = reflect(-V, N); R.y = abs(R.y)+.015; vec3 sky = skyAt(normalize(R), 1.5+rough*14.); vec2 uv = gl_FragCoord.xy/res;
         if (refK > .01) { vec3 nv3 = (viewMatrix*vec4(N.x, 0., N.z, 0.)).xyz; vec2 o = vec2(nv3.x*.30, (nv3.y-nv3.z*.55)*.42)*clamp(26./d, .10, 1.); vec4 m = vec4(0.); for (int i = 0; i < 5; i++) { float k = float(i)-2.; m += texture2D(tRef, uv+o+vec2(0., k*.0075*clamp(40./d, .25, 1.2)*sea)); } m *= .2; sky = mix(sky, min(m.rgb/max(m.a, .12), vec3(2.5)), m.a*refK); }
         float jac = (1.+a.z+b.z*f1+c.z*.5*f2)*(1.+a.w+b.w*f1+c.w*.5*f2); float crest = max(0., vH);
@@ -34,7 +34,7 @@ export class Sea {
         float churn = 0.; float fo = 0.; float n = foamTex(q*1.); float br = smoothstep(.62, .12, jac+.26*(1.-min(1., sea)))*min(1., sea*1.1); fo = br*smoothstep(.42, .8, n+br*.32)+smoothstep(.55, .95, n)*smoothstep(1.1, 2.6, crest/max(.6, sea*1.5))*.4*min(1., sea);
         if (ship > .5) fo = max(fo, hullFoam(sl.xz, wake, churn)); if (far > .5) for (int i = 0; i < 11; i++) { vec2 z = vW.xz-fleet[i].xy; if (dot(z, z) < 90000.) fo = max(fo, hullFoam(z, wake, churn)); }
         body += scat*amb*churn*.9; vec3 H = normalize(V+sunDir); float nh = max(0., dot(N, H)), al = rough*rough+.0012, dd = nh*nh*(al*al-1.)+1.; float D = al*al/(3.1416*dd*dd); vec3 col = mix(body, sky, F)+sunCol*min(D*.25, mix(5., 60., smoothstep(40., 260., d)))*F*step(0., sunDir.y)*.9;
-        vec3 fc = (amb*.62+sunCol*.22*max(.15, dot(N, sunDir)))*(.72+.35*n); col = mix(col, fc, clamp(fo, 0., .92)*mix(1., .55, smoothstep(300., 2500., d))); gl_FragColor = vec4(min(col, vec3(80.)), 1.); }` });
+        vec3 fc = (amb*.62+sunCol*.22*max(.15, dot(N, sunDir)))*(.72+.35*n); col = mix(col, fc, clamp(fo, 0., .92)*mix(1., .55, smoothstep(300., 2500., d))); gl_FragColor = vec4(fin(col), 1.); }` });
     this.mesh = new THREE.Mesh(g, this.m); this.mesh.frustumCulled = false;
   }
   update(t, amp, only) { const r = this.r, old = r.getRenderTarget(); this.sets.forEach((s, c) => { s.w.forEach((w, i) => { w.w = (s.ph[i][0]-s.ph[i][1]*t)%6.2831853; }); this.syn.uniforms.w.value = s.w; this.syn.uniforms.L.value = s.L; this.syn.uniforms.k.value = c === 0 ? amp : c === 1 ? Math.pow(amp, .75) : Math.pow(amp, .45); this.syn.uniforms.ch.value = [1.05, .95, .8][c]; r.setRenderTarget(this.rt[c]); r.render(this.fs, this.oc); }); r.setRenderTarget(old); this.u.sea.value = amp; }

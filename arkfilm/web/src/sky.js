@@ -1,5 +1,8 @@
 // Photographed skies stored as log-encoded strips; the same lookup feeds the dome, the sea's reflections, the fog and the image-based light
 import * as THREE from 'three'; import INFO from './skies.json';
+// One invalid pixel (NaN or infinity) is spread by the bloom into black blocks. Tested on the bits, because phone GPU compilers may drop isnan().
+export const FIN = /* glsl */`vec3 fin(vec3 c){ uvec3 b = floatBitsToUint(c)&0x7f800000u; return any(equal(b, uvec3(0x7f800000u))) ? vec3(0.) : clamp(c, 0., 90.); }
+`;
 export const S = { tSky: { value: null }, skyRot: { value: 0 }, skyK: { value: 1 }, skyTint: { value: new THREE.Vector3(1, 1, 1) }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Vector3(1, 1, 1) }, flash: { value: 0 }, flashDir: { value: new THREE.Vector3(1, .2, 0) } };
 export const SKY = /* glsl */`
 uniform sampler2D tSky; uniform float skyRot, skyK, flash; uniform vec3 skyTint, flashDir;

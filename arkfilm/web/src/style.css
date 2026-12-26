@@ -17,3 +17,4 @@ header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-conten
 header::before{content:'';position:absolute;z-index:-1;inset:0 0 -26px;background:linear-gradient(rgba(5,4,3,.72),transparent);pointer-events:none}
 
 #armada .copy::before{height:58vh;background:linear-gradient(transparent,rgba(5,4,3,.72) 55%,rgba(5,4,3,.86));opacity:1}
+@media(max-height:500px) and (min-width:600px){body{font-size:17px}h1{font-size:clamp(40px,14vh,58px);max-width:none!important}h2{font-size:clamp(32px,10.5vh,44px);max-width:18ch!important}p{margin-top:10px}.copy{padding-top:76px;padding-bottom:26px}.copy.b{padding-bottom:22px}#hero button{margin-top:16px}.copy.r{padding-bottom:70px}.copy.r>*{max-width:36ch}nav{gap:18px;font-size:15.5px}header{padding-block:10px}#snd{bottom:14px}}
