@@ -13,6 +13,10 @@ fl=[[f"{q+1}. {x['name']}",x['pairs'],round(x['live']),round(x['food_t']),x['cre
 floor=sum(s['floor'] for s in F['ships']);vent=[r[:2] for r in json.load(open('data/vent.json'))]
 subs=sum(r[2] for r in ssp if isinstance(r[2],int));allk=sum(x['pairs'] for x in S['ships'])+c['parasites'];
 rep=dict(allk=allk,subs=subs,nsp=tot,imo=imo,species=sp,ssp=ssp,breeds=br,loss=loss,fleet=fl,vent=vent,kinds=v,crew=sum(x['crew'] for x in S['ships']),wy=round(floor/(100.4*15.3*4*.8)),drawn=S['drawn'])
+U=json.load(open('data/upper.json'));u=U['cases'];m=u['mean'];assert all(c['passed'] and c['sigma']<3.25 for c in u.values())
+rep['upper']=dict(S=U['S'],mean=U['mean'],median=U['median'],nd=U['nd'],breeds=U['breeds'],ev=U['evidence'],ships=m['ships'],pairs=m['pairs'],crew=m['crew'],timber=m['timber'],food=m['food'],fresh=m['fresh'],giants=m['groups'][0][1],
+ rows=[[k,n,b,' and '.join('extinct' if x is None else str(x) for x in s)] for k,n,b,s in U['rows']],
+ cases=[['Only what is on the lists',allk,F['n'],rep['crew'],0]]+[[t,u[k]['kinds'],u[k]['ships'],u[k]['crew'],k=='mean'] for k,t in(('sub','5 subspecies and no breeds'),('median','The middle animal: 5 and 171'),('mean','Upper bound, the average: 5 and 442'),('unnamed','The average, plus land arthropods not yet named (7 million in all)'),('chicken','As many breeds as chickens: 5 and 1,629'))])
 print({k:rep[k] for k in('allk','nsp','subs','kinds','crew','wy','drawn','loss')},'floor',round(floor),'species',tot,'frozen',round(F['total']['frozen']),'fish L/pair',round(1000*next(g for g in F['groups'] if g['name']=='Freshwater fish')['water']/18568))
 import shutil;shutil.copy('../reports/Living four months on the ark.md','report.md')
 hot=open('hot.txt').read();h=open('page.html').read()
@@ -28,3 +32,4 @@ h=one(h,'<header class="band sea" style="padding-bottom:0"><div class="in">','<h
 h=one(h,'The rest are in the report.</p>','The rest are in the report.</p><p><a href="species.csv" download>Vertebrate species</a>, <a href="subspecies.csv" download>subspecies</a> and <a href="breeds.csv" download>breeds</a> as spreadsheets (CSV). Fish sizes derive from FishBase, which allows non-commercial use only.</p>')
 h=one(h,'then change the sea, the air or the crew.</p></div>','then change the sea, the air or the crew.</p><p style="margin-top:14px"><a href="../ark-film/" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600">Watch the film of the voyage</a></p></div>')
 open(D+'index.html','w').write(h);[shutil.copy(x,D) for x in('species.csv','subspecies.csv','breeds.csv','herd.json','report.md')]
+[shutil.copy('ship/'+x,D) for x in('ship.glb','lod.glb','wood_s.webp','wood_n_s.webp','plank_s.webp')]

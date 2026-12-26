@@ -1,0 +1,7 @@
+// a lighter copy of the film ship for the simulation: drop flying-plank data, simplify, meshopt
+import { createRequire } from 'node:module'; const R = createRequire('/root/bt/webtools/x.js'); import { pathToFileURL } from 'node:url'; const I = async n => import(pathToFileURL(R.resolve(n)).href);
+const { NodeIO } = await I('@gltf-transform/core'), { ALL_EXTENSIONS } = await I('@gltf-transform/extensions'), F = await I('@gltf-transform/functions'), M = await I('meshoptimizer');
+await M.MeshoptEncoder.ready; await M.MeshoptDecoder.ready; await M.MeshoptSimplifier.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': M.MeshoptEncoder, 'meshopt.decoder': M.MeshoptDecoder });
+const [, , a, b] = process.argv, d = await io.read(a); for (const m of d.getRoot().listMeshes()) for (const p of m.listPrimitives()) for (const s of ['_PLK', 'TANGENT']) if (p.getAttribute(s)) p.setAttribute(s, null);
+await d.transform(F.dequantize(), F.weld(), F.simplify({ simplifier: M.MeshoptSimplifier, ratio: .3, error: .0006 }), F.prune({ keepAttributes: true }), F.meshopt({ encoder: M.MeshoptEncoder, level: 'high', quantizePosition: 14, quantizeNormal: 8, quantizeTexcoord: 12, quantizeColor: 8 })); await io.write(b, d);
+for (const m of d.getRoot().listMeshes()) console.log(m.getName(), m.listPrimitives().map(p => p.getIndices().getCount()/3+' '+p.listSemantics()).join());
