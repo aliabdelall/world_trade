@@ -15,3 +15,5 @@ header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-conten
 .still #poster,.still #load{display:none!important}
 .copy::before{content:'';position:absolute;z-index:-1;inset:auto 0 0;height:62vh;max-width:none!important;background:linear-gradient(transparent,rgba(5,4,3,.55));opacity:.8}
 header::before{content:'';position:absolute;z-index:-1;inset:0 0 -26px;background:linear-gradient(rgba(5,4,3,.72),transparent);pointer-events:none}
+
+#armada .copy::before{height:58vh;background:linear-gradient(transparent,rgba(5,4,3,.72) 55%,rgba(5,4,3,.86));opacity:1}

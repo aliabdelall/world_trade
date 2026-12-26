@@ -1,5 +1,5 @@
 // All synthesised: swell, wind, timber creaks, rain, thunder, and a slow four-voice organ under it that changes with the scene
-const CH = { hero: [98, 146.8, 220, 261.6], quay: [110, 164.8, 246.9, 277.2], hull: [98, 146.8, 246.9, 293.7], cut: [87.3, 130.8, 196, 246.9], hold: [82.4, 123.5, 185, 246.9], storm: [73.4, 110, 146.8, 174.6], fleet: [87.3, 174.6, 220, 329.6], land: [98, 196, 246.9, 392] };
+const CH = { hero: [98, 146.8, 220, 261.6], quay: [110, 164.8, 246.9, 277.2], hull: [98, 146.8, 246.9, 293.7], cut: [87.3, 130.8, 196, 246.9], hold: [82.4, 123.5, 185, 246.9], storm: [73.4, 110, 146.8, 174.6], fleet: [87.3, 174.6, 220, 329.6], armada: [87.3, 130.8, 220, 349.2], land: [98, 196, 246.9, 392] };
 export class Sound {
   live = false; now = 'hero';
   on() { if (!this.c) this.build(); this.c.resume(); this.live = true; this.m.gain.setTargetAtTime(.6, this.c.currentTime, .9); this.creak(); }
