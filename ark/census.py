@@ -1,5 +1,6 @@
 """Verified passenger list: every living named vertebrate that cannot live in the sea, one row each, with the origin of its weight.
 usage: census.py <first data dir> <checklist dir>.  Lists: Mammal Diversity Database 2.5, IOC World Bird List 15.2, Catalogue of Life Dec 2026."""
+from ssp import living
 import sys,glob,re,json,numpy as np,pandas as pd
 D,K=sys.argv[1:3]
 acc=pd.read_pickle(K+'/acc.pkl'); acc['name']=acc['name'].str.replace(r' \(.*?\)','',regex=True)
@@ -44,7 +45,7 @@ river=m.family.isin(['Iniidae','Platanistidae'])|m.name.isin(['Sotalia fluviatil
 sea=(m.family.isin(SEA)|m.family.eq('Trichechidae'))&~river
 LOG.append(('Mammals',tot,int(ext.sum()),int((sea&~ext).sum())))
 missE=set(em.sp)&set(m[ext].name)|set(em.sp)&set(m[ext].MSW3_sciName.dropna().str.replace('_',' '))
-m=m[~ext&~sea].copy(); m['old']=m.MSW3_sciName.fillna('').str.replace('_',' '); m['aqua']=river.reindex(m.index); m['nssp']=m.subspecies.fillna('').apply(lambda s:len(set(re.findall(r'_[A-Z][a-z]*\.\s*[a-z]+\.\s*([a-z-]+)_',s))))
+m=m[~ext&~sea].copy(); m['old']=m.MSW3_sciName.fillna('').str.replace('_',' '); m['aqua']=river.reindex(m.index); m['nssp']=m.subspecies.fillna('').apply(lambda s:len(living(s))); DEADSSP=int(m.subspecies.fillna('').apply(lambda s:len(living(s,True))).sum())
 m['En']=m.mainCommonName; M=attach(m[['name','En','old','genus','family','order','aqua','nssp','domestic']],{r.sp:(r.M,r.MSWFamilyLatin) for r in em.itertuples()}); M=diet(M,em,'MSWFamilyLatin'); M['cls']='mam'
 strat=em.drop_duplicates('sp').set_index('sp')['ForStrat-Value']; M['tree']=strat.reindex(M.hit).isin(['Ar','S']).values|M.order.isin(['Chiroptera'])|((M.src!='recorded')&(M.order=='Primates'))
 # weights in the 2003-2014 compilation that disagree with field handbooks (adult male/female mean, my entries)
@@ -78,8 +79,8 @@ keep=(fr|un)&~mar&~x&~swm; LOG.append(('Fish',len(G),int(x.sum()),int((~keep&~x)
 fm=f.dropna(subset=['M']); G=attach(G[['name','genus','family','order','nssp']],{r.n:(r.M,'') for r in fm.itertuples()}); G['cls']='fish'
 V=pd.concat([M,B,R,P,G],ignore_index=True); V['kg']=V.M/1000
 for c in DI: V[c]=V[c].fillna(0)
-# subspecies: take the longer of the two lists for each mammal
-mm=V.cls=='mam'; fromM=int(V.nssp[mm&(V.nssp>1)].sum()); V.loc[mm,'nssp']=np.maximum(V.nssp[mm],V.name[mm].map(sub).fillna(0)).astype(int)
+# mammals the main list gives no subspecies for: use the Catalogue of Life's living ones
+mm=(V.cls=='mam')&(V.nssp==0); fromM=int(V.nssp[(V.cls=='mam')&(V.nssp>1)].sum()); V.loc[mm,'nssp']=V.name[mm].map(sub).fillna(0).astype(int); mm=V.cls=='mam'
 V[['aqua','tree']]=V[['aqua','tree']].fillna(False).astype(bool)
 # ---- outliers: recorded weight more than 12x away from its genus mean
 lg=np.log(V.kg); rec=V.src=='recorded'; gm=lg.where(rec).groupby([V.cls,V.genus]).transform('median'); gn=rec.groupby([V.cls,V.genus]).transform('sum'); odd=V[rec&(gn>=4)&((lg-gm).abs()>np.log(12))]
@@ -96,7 +97,7 @@ key=J[['cls','phylum']].drop_duplicates(); mp={tuple(k):grp(k) for k in key.valu
 inv=J.groupby(['grp','w']).size().unstack(fill_value=0); isub=acc[(acc['rank']=='subspecies')&(acc.extinct!='true')&(acc.phylum!='Chordata')]; nis=int((~isub.env.str.contains('marine')).sum())
 V.drop(columns=['M']).to_pickle(K+'/census.pkl'); J[['name','grp','w','family','order']].to_pickle(K+'/inv.pkl')
 res=dict(log=[dict(g=g,listed=l,extinct=e,sea=s) for g,l,e,s in LOG],aboard=V.cls.value_counts().to_dict(),inv={g:dict(dry=int(r.get(False,0)),wet=int(r.get(True,0))) for g,r in inv.iterrows()},parasites=int((par&land).sum()),
- src={c:g.value_counts().to_dict() for c,g in V.groupby('cls').src},massrec={c:float(g.kg[g.src.isin(['recorded','corrected'])].sum()/g.kg.sum()) for c,g in V.groupby('cls')},poly={c:[int((g.nssp>1).sum()),int(g.nssp[g.nssp>1].sum())] for c,g in V.groupby('cls')},mamssp=[fromM,int(V.nssp[mm&(V.nssp>1)].sum())],invsub=nis,fishclash=clash,extinct_in_first_list=len(missE),fix=F0,aqua=V[V.aqua].name.tolist(),giraffe=V[V.genus=='Giraffa'].name.tolist(),odd=odd[['name','cls','kg']].assign(gen=np.exp(gm[odd.index])).round(4).values.tolist())
+ src={c:g.value_counts().to_dict() for c,g in V.groupby('cls').src},massrec={c:float(g.kg[g.src.isin(['recorded','corrected'])].sum()/g.kg.sum()) for c,g in V.groupby('cls')},poly={c:[int((g.nssp>1).sum()),int(g.nssp[g.nssp>1].sum())] for c,g in V.groupby('cls')},mamssp=[fromM,int(V.nssp[mm&(V.nssp>1)].sum())],mamssp_dead=DEADSSP,invsub=nis,fishclash=clash,extinct_in_first_list=len(missE),fix=F0,aqua=V[V.aqua].name.tolist(),giraffe=V[V.genus=='Giraffa'].name.tolist(),odd=odd[['name','cls','kg']].assign(gen=np.exp(gm[odd.index])).round(4).values.tolist())
 if __name__=='__main__':
     json.dump(res,open('data/census.json','w'),indent=1); print(json.dumps({k:v for k,v in res.items() if k!='odd'},indent=0)); print('odd',len(odd)); print(odd.assign(gen=np.exp(gm[odd.index])).sort_values('kg',ascending=False)[['name','kg','gen']].head(25).to_string(index=False))
     print(V[~V.cls.eq('fish')].sort_values('kg',ascending=False).head(40)[['name','kg','src']].to_string(index=False)); print(V[V.cls=='fish'].sort_values('kg',ascending=False).head(12)[['name','kg','src']].to_string(index=False)); print(V.groupby('cls').kg.sum()*2/1000)

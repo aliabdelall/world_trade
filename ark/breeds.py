@@ -34,6 +34,7 @@ KG={'Cattle':500,'Sheep':55,'Goat':45,'Pig':150,'Horse':450,'Donkey':200,'Buffal
 fci={}
 for f in glob.glob(S+'/grp_*')+[S+'/f_Default.aspx.html']:
     for a,n in re.findall(r'/nomenclature/([A-Z][^"/]*?)-(\d+)\.html',open(f,encoding='utf8',errors='ignore').read()): fci[int(n)]=a.replace('-',' ').title()
+WILD='Meerkat,Bobcat,Asian Leopard Cat,Domestic Leopard Cat,Caracal,Fishing Cat,Genetta,Geoffroy\'s Cat,Jungle Cat,Rusty Spotted Cat,Serval,Scottish Wildcat,Experimental,Domestic Longhair,Domestic Shorthair,Munchkin (Munchk,Niebelung,Khaomanee'.split(',')
 GROUP='African Wild Dog,Guard Dog,Cur,German Guard Dog,Asian Leopard Cat,Bobcat,Cattle Dog,Shepherd Dog,Hunting Dog,Gundog,Mountain Dog,Water Dog,Scenthound,Sighthound,Pointing Dog,Retriever,Setter,Spaniel,Water Spaniel,Bull Terrier Group,Hound,Terrier,Elkhound,Schnauzer,Eskimo Dog,Sled Dog,Livestock Guardian Dog,Sheepdog,Tabby,Bobtail,Coonhound,Mastiff,Bulldog Group,Pinscher,Spitz,Foxhound,Griffon'.split(',')
 extinct={norm(x,True) for x in cells('List_of_extinct_dog_breeds')[1][1:]}|{norm(re.sub(r'\(extinct\)','',x)) for x in cells('List_of_cat_breeds')[1] if 'extinct' in x.lower()}
 rows=[];drop=C.defaultdict(list);seen={};hasfci=set()
@@ -44,6 +45,7 @@ for k in sorted(uniq,key=order):
     if not kd: continue
     raw=repr(dict(T[k])); n=re.sub(r'\s*\([^()]*(?:\([^()]*\))?[^()]*\)$','',nm(k)); N=norm(nm(k)); s=st(k); fn=[int(x) for x in re.findall(r'fci\.be/[^"]*?-(\d+)\.html',raw) if int(x) in fci]
     if re.search(r'\bextinct\b',nm(k),re.I) or (kd in('Dog','Cat') and s not in('002','003') and not fn and N in extinct): drop[kd+': extinct'].append(n); continue
+    if kd=='Cat' and n.replace('’',"'").strip('"') in WILD: drop['Cat: wild animals, not breeds, repeats'].append(n); continue
     if kd in('Dog','Cat'):
         if s not in('002','003') and not fn and any('ixed' in nm(p) or 'Random-Bred' in nm(p) for p in A[k]) or re.search(r'mixed|cross.?bred|cross breed|purebred cross|not listed|unknown|random',nm(k),re.I): drop[kd+': crosses and unlisted'].append(n); continue
         if s not in('002','003') and not fn and (n in GROUP): drop[kd+': group names and wild animals'].append(n); continue

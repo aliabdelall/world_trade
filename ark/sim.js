@@ -1,15 +1,15 @@
 // Ark simulation core. Runs in the page and in Node, so the tested code is the code shown.
 (function(X){'use strict';
-const G=9.81,OUT={T:26,rh:.8},pv=T=>610.94*Math.exp(17.625*T/(T+243.04)),hum=(T,rh)=>.622*rh*pv(T)/(101325-rh*pv(T)); // kg/kg
+const G=9.81,OUT={T:24.5,rh:.79},pv=T=>610.94*Math.exp(17.625*T/(T+243.04)),hum=(T,rh)=>.622*rh*pv(T)/(101325-rh*pv(T)); // kg/kg
 const wetbulb=(T,w)=>{const r=Math.min(100,Math.max(5,100*w*101325/(.622+w)/pv(T)));return T*Math.atan(.151977*Math.sqrt(r+8.313659))+Math.atan(T+r)-Math.atan(r-1.676331)+.00391838*r**1.5*Math.atan(.023101*r)-4.686035}; // Stull 2011
 const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function Sim(D){
  const plan=D.L*D.B*.92,V=plan*2.44,S=this;
- // spaces: decks, volume, fan air changes an hour, care minutes a day, feed t/day, heat kW, livestock units
- S.sp=[['1','Tanks and stores',1,6,D.mins[1],D.foodday[1],8],['2-3','Large animals',2,20,D.mins[2],D.foodday[2],0],['4','Mammals',1,20,D.mins[4],D.foodday[4],0],['5','Birds, reptiles',1,20,D.mins[5],D.foodday[5],0],['6','Insects',1,6,D.cnt.inv*.04*.75,.02,6],['7','Crew, insects',1,8,D.cnt.inv*.04*.25,.01,D.crew*.1]].map(a=>{
-  const k=a[0][0],n=a[2];return{id:a[0],name:a[1],n,V:V*n,ach:a[3],need:a[4],feed:a[5],q:(D.heat[k]||0)*(+k<6?1:0)+a[6]+plan*n*.003,lu:+k==1?0:(D.lu[k]||0),A:plan*n*3.2}});
- S.D=D;S.opt={fans:'on',crew:D.crew,Hs:1,vent:60,T:OUT.T,rh:OUT.rh};
- S.reset=()=>{S.t=0;S.day=0;S.store=D.food_t;S.fuel=290;S.waste=0;S.lift=0;S.back=0;S.sp.forEach(s=>{s.T=OUT.T+2;s.w=hum(s.T,.75);s.c=600;s.nh=2;s.Tw=OUT.T+1;s.done=0;s.late=0});return S};
+ // one space per deck, from the passenger manifest: volume, fan air changes an hour, care minutes a day, feed t/day, heat kW, livestock units
+ S.sp=D.decks.map((d,i)=>{const u=Object.entries(d.u).sort((a,b)=>b[1]-a[1]),live=(d.u.Animals||0)+(d.u.Racks||0)+(d.u['Open to the deck below']||0),all=u.reduce((a,b)=>a+b[1],0);
+  return{id:String(i+1),name:u.slice(0,2).filter(x=>x[1]>all*.12).map(x=>x[0]).join(', ').replace(/, (.)/g,(_,c)=>', '+c.toLowerCase()),V,ach:live>all*.1?20:d.u.Crew?8:6,need:d.mins,feed:d.feed,q:d.heat+plan*.003,lu:d.lu,A:plan*3.2}});
+ S.D=D;S.opt={fans:'on',makers:'on',crew:D.crew,Hs:1,vent:60,T:OUT.T,rh:OUT.rh};
+ S.reset=()=>{S.t=0;S.day=0;S.store=D.food_t;S.fuel=960;S.tank=350;S.sea=0;S.waste=0;S.lift=0;S.back=0;S.sp.forEach(s=>{s.T=OUT.T+2;s.w=hum(s.T,.75);s.c=600;s.nh=2;s.Tw=OUT.T+1;s.done=0;s.late=0});return S};
  S.flow=s=>{ // m3/s
   if(S.opt.fans==='on')return s.V*s.ach/3600;
   if(S.opt.fans==='shut')return s.V*.2/3600;
@@ -22,14 +22,15 @@ function Sim(D){
   s.wb=wetbulb(s.T,s.w);s.Q=Q}}};
  S.shift=h=>h>=6&&h<15?.55:h>=15&&h<24?.33:.12;
  S.step=min=>{ // one step of 'min' minutes, 1 to 5
-  const h=(S.t/60)%24,hands=S.opt.crew/1.25*S.shift(h)*(S.opt.Hs>=6?.6:S.opt.Hs>=4?.8:1);S.hands=hands;
+  const h=(S.t/60)%24,hands=Math.max(0,S.opt.crew-65)/.864*S.shift(h)*(S.opt.Hs>=6?.6:S.opt.Hs>=4?.8:1);S.hands=hands;
   let todo=S.sp.reduce((a,s)=>a+Math.max(0,s.need+s.late-s.done),0);S.busy=0;
-  for(const s of S.sp){const left=Math.max(0,s.need+s.late-s.done),w=todo>0?Math.min(left,hands*min*left/todo):0;s.done+=w;s.on=w/min;S.busy+=s.on;S.store-=s.feed*w/s.need;S.waste+=s.feed*w/s.need*2.1;S.lift+=s.feed*w/s.need*3.1/.4}
-  S.fuel-=((S.opt.fans==='on'?S.fanKW():0)+120)*min/60*.22/1000;S.air(min*60);S.t+=min;
+  for(const s of S.sp){const left=Math.max(0,s.need+s.late-s.done),w=todo>0?Math.min(left,hands*min*left/todo):0;s.done+=w;s.on=w/min;S.busy+=s.on;const g=s.need?s.feed*w/s.need:0;S.store-=g;S.waste+=g*2.1;S.lift+=g*3.1/.4}
+  S.store-=D.crewfood*min/1440;S.tank=Math.min(350,Math.max(0,S.tank+((S.opt.makers==='on'?300:0)-D.fw)*min/1440));
+  S.fuel-=((S.opt.fans==='on'?S.fanKW():0)+(S.opt.makers==='on'?D.fw*4/24:0)+1010)*min/60*.21/1000;S.air(min*60);S.t+=min;
   if(S.t%1440<min){S.day++;S.back=0;S.sp.forEach(s=>{s.late=Math.max(0,s.need+s.late-s.done);S.back+=s.late;s.done=0});S.lifts=S.lift;S.lift=0}};
  S.fanKW=()=>S.sp.reduce((a,s)=>a+s.V*s.ach/3600,0)*600/.6/1000;S.total=()=>S.sp.reduce((a,s)=>a+s.V*s.ach,0);
  // loading: two cargo hoists of 10 pallets an hour each, two animal ramps
- const c=D.cnt;S.jobs=[['Food and bedding','hoist',(D.food_t/.5+50),3],['Insect boxes','hoist',c.invm3,3],['Fish in bags','hoist',c.fish/40,3],['Small animals in crates','hoist',c.small/30,3],['Medium mammals','ramp',c.medium,4],['Large mammals','ramp',c.large,10],['Giants','ramp',c.giant,30]].map(a=>({name:a[0],by:a[1],n:a[2],min:a[3]}));
+ const c=D.cnt;S.jobs=[['Food and bedding','hoist',(D.food_t/.5+50),3],['Insect boxes','hoist',c.invm3,3],['Fish in bags','hoist',c.fish/40,3],['Small animals in crates','hoist',c.small/30,3],['Medium mammals','ramp',c.medium,4],['Large mammals','ramp',c.large,10],['Giants','ramp',c.giant,30]].map(a=>({name:a[0],by:a[1],n:a[2],min:a[3]})).filter(j=>j.n>0);
  S.loadPlan=()=>{let t=0;S.jobs.filter(j=>j.by==='hoist').forEach(j=>{j.a=t;t+=j.n*j.min/60;j.b=t});const end=t,r=S.jobs.filter(j=>j.by==='ramp');let u=end-r.reduce((a,j)=>a+j.n*j.min/60,0);r.forEach(j=>{j.a=u;u+=j.n*j.min/60;j.b=u});return end};
  S.reset()}
 function Sea(D,seed){ // roll as an oscillator on the real righting curve; heave and pitch follow the averaged wave

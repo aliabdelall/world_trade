@@ -82,9 +82,9 @@
   },
   {
    "kind": "Cat",
-   "named": 278,
+   "named": 261,
    "un": null,
-   "berths": 278,
+   "berths": 261,
    "unnamed": 0,
    "kg": 4.5
   },
@@ -197,12 +197,13 @@
   "UN list": 71
  },
  "cats": {
-  "registry": 208,
-  "named": 70
+  "registry": 193,
+  "named": 68
  },
  "pigeon_codes": 478,
  "dropped": {
   "Dog: same name twice": 213,
+  "Cat: wild animals, not breeds, repeats": 17,
   "Dog: group names and wild animals": 26,
   "Dog: extinct": 54,
   "Dog: crosses and unlisted": 146,
@@ -212,6 +213,6 @@
   "Cat: extinct": 2,
   "Cattle: extinct": 2
  },
- "named": 10485,
- "berths": 10727
+ "named": 10468,
+ "berths": 10710
 }
