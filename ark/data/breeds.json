@@ -1,0 +1,217 @@
+{
+ "ledger": [
+  {
+   "kind": "Chicken",
+   "named": 1629,
+   "un": 1624,
+   "berths": 1629,
+   "unnamed": 0,
+   "kg": 2.5
+  },
+  {
+   "kind": "Sheep",
+   "named": 1513,
+   "un": 1401,
+   "berths": 1513,
+   "unnamed": 0,
+   "kg": 55
+  },
+  {
+   "kind": "Cattle",
+   "named": 1120,
+   "un": 1265,
+   "berths": 1265,
+   "unnamed": 145,
+   "kg": 500
+  },
+  {
+   "kind": "Dog",
+   "named": 1088,
+   "un": null,
+   "berths": 1088,
+   "unnamed": 0,
+   "kg": 22
+  },
+  {
+   "kind": "Horse",
+   "named": 1003,
+   "un": 839,
+   "berths": 1003,
+   "unnamed": 0,
+   "kg": 450
+  },
+  {
+   "kind": "Goat",
+   "named": 723,
+   "un": 754,
+   "berths": 754,
+   "unnamed": 31,
+   "kg": 45
+  },
+  {
+   "kind": "Pig",
+   "named": 714,
+   "un": 635,
+   "berths": 714,
+   "unnamed": 0,
+   "kg": 150
+  },
+  {
+   "kind": "Pigeon",
+   "named": 561,
+   "un": 83,
+   "berths": 561,
+   "unnamed": 0,
+   "kg": 0.45
+  },
+  {
+   "kind": "Rabbit",
+   "named": 507,
+   "un": 346,
+   "berths": 507,
+   "unnamed": 0,
+   "kg": 3.5
+  },
+  {
+   "kind": "Duck",
+   "named": 341,
+   "un": 300,
+   "berths": 341,
+   "unnamed": 0,
+   "kg": 2.5
+  },
+  {
+   "kind": "Cat",
+   "named": 278,
+   "un": null,
+   "berths": 278,
+   "unnamed": 0,
+   "kg": 4.5
+  },
+  {
+   "kind": "Goose",
+   "named": 208,
+   "un": 207,
+   "berths": 208,
+   "unnamed": 0,
+   "kg": 5
+  },
+  {
+   "kind": "Donkey",
+   "named": 181,
+   "un": 186,
+   "berths": 186,
+   "unnamed": 5,
+   "kg": 200
+  },
+  {
+   "kind": "Buffalo",
+   "named": 134,
+   "un": 142,
+   "berths": 142,
+   "unnamed": 8,
+   "kg": 450
+  },
+  {
+   "kind": "Camel",
+   "named": 117,
+   "un": 122,
+   "berths": 122,
+   "unnamed": 5,
+   "kg": 540
+  },
+  {
+   "kind": "Turkey",
+   "named": 113,
+   "un": 120,
+   "berths": 120,
+   "unnamed": 7,
+   "kg": 8
+  },
+  {
+   "kind": "Guinea fowl",
+   "named": 55,
+   "un": 59,
+   "berths": 59,
+   "unnamed": 4,
+   "kg": 1.5
+  },
+  {
+   "kind": "Other mammals",
+   "named": 57,
+   "un": null,
+   "berths": 57,
+   "unnamed": 0,
+   "kg": 90
+  },
+  {
+   "kind": "Other birds",
+   "named": 52,
+   "un": null,
+   "berths": 52,
+   "unnamed": 0,
+   "kg": 10
+  },
+  {
+   "kind": "Quail",
+   "named": 51,
+   "un": 48,
+   "berths": 51,
+   "unnamed": 0,
+   "kg": 0.2
+  },
+  {
+   "kind": "Yak",
+   "named": 3,
+   "un": 40,
+   "berths": 40,
+   "unnamed": 37,
+   "kg": 300
+  },
+  {
+   "kind": "Guinea pig",
+   "named": 21,
+   "un": 18,
+   "berths": 21,
+   "unnamed": 0,
+   "kg": 1
+  },
+  {
+   "kind": "Goldfish",
+   "named": 16,
+   "un": null,
+   "berths": 16,
+   "unnamed": 0,
+   "kg": 0.2
+  }
+ ],
+ "fci": {
+  "official": 364,
+  "listed": 364,
+  "aboard": 364
+ },
+ "dogs": {
+  "FCI": 364,
+  "registry": 60,
+  "named": 593,
+  "UN list": 71
+ },
+ "cats": {
+  "registry": 208,
+  "named": 70
+ },
+ "pigeon_codes": 478,
+ "dropped": {
+  "Dog: same name twice": 213,
+  "Dog: group names and wild animals": 26,
+  "Dog: extinct": 54,
+  "Dog: crosses and unlisted": 146,
+  "Cat: crosses and unlisted": 14,
+  "Cat: same name twice": 7,
+  "Cat: group names and wild animals": 2,
+  "Cat: extinct": 2,
+  "Cattle: extinct": 2
+ },
+ "named": 10485,
+ "berths": 10727
+}
