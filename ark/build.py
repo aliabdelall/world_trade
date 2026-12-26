@@ -5,14 +5,15 @@ imo=[['Righting energy to 30°','0.055 m·rad',n(i['a30']),ok['a30']],['Righting
 assert all(s['passed'] for s in F['ships']) and max(s['sigma'] for s in F['ships'])<3.25 and max(s['roll_worst'] for s in F['ships'])<11.5 and min(s['flood'] for s in F['ships'])>=6.95
 lab=dict(mam='Mammals',bird='Birds',rep='Reptiles',amp='Amphibians',fish='Fish');log={x['g']:x for x in c['log']};sp=[]
 for k,g in lab.items(): sp.append([g,log[g]['listed'],log[g]['extinct'],log[g]['sea'],c['aboard'][k]])
-iv=c['inv'];ins=sum(iv['Insects'].values());oth=sum(sum(v.values()) for v in iv.values())-ins;sp+=[['Insects','','','',ins],['Other invertebrates','','','',oth]];tot=sum(x[4] for x in sp);sp.append(['<b>All</b>','','','',tot])
+iv=c['inv'];ins=sum(iv['Insects'].values());oth=sum(sum(v.values()) for v in iv.values())-ins;sp+=[['Insects','','','',ins],['Other invertebrates','','','',oth]];sp+=[['Parasites, inside their hosts','','','',c['parasites']]];tot=sum(x[4] for x in sp);sp.append(['<b>All</b>','','','',tot])
 ssp=[[lab[k],c['poly'][k][1] or 'none listed',c['poly'][k][1] or 'none listed'] for k in('bird','mam','rep','amp','fish')]+[['Invertebrates',c['invsub'],c['invsub']]]
 br=[[r['kind'],r['un'] if r['un'] else 'none exists',r['berths'],r['named']] for r in B['ledger']]+[['<b>All</b>','',B['berths'],B['named']]]
 v=F['vert'];loss=[[f'{p}%']+[round(v*(1-(1-(p/100)**m)**2)) for m in(1,2,3)] for p in(1,5,13)]
 fl=[[f"{q+1}. {x['name']}",x['pairs'],round(x['live']),round(x['food_t']),x['crew'],round(x['fw'])] for q,x in enumerate(S['ships'])];fl.append(['<b>Fleet</b>']+[sum(r[z] for r in fl) for z in range(1,6)])
 floor=sum(s['floor'] for s in F['ships']);vent=[r[:2] for r in json.load(open('data/vent.json'))]
-rep=dict(imo=imo,species=sp,ssp=ssp,breeds=br,loss=loss,fleet=fl,vent=vent,kinds=v,crew=sum(x['crew'] for x in S['ships']),wy=round(floor/(100.4*15.3*4*.8)),drawn=S['drawn'])
-print({k:rep[k] for k in('kinds','crew','wy','drawn','loss')},'floor',round(floor),'species',tot,'frozen',round(F['total']['frozen']),'fish L/pair',round(1000*next(g for g in F['groups'] if g['name']=='Freshwater fish')['water']/18568))
+subs=sum(r[2] for r in ssp if isinstance(r[2],int));allk=sum(x['pairs'] for x in S['ships'])+c['parasites'];
+rep=dict(allk=allk,subs=subs,nsp=tot,imo=imo,species=sp,ssp=ssp,breeds=br,loss=loss,fleet=fl,vent=vent,kinds=v,crew=sum(x['crew'] for x in S['ships']),wy=round(floor/(100.4*15.3*4*.8)),drawn=S['drawn'])
+print({k:rep[k] for k in('allk','nsp','subs','kinds','crew','wy','drawn','loss')},'floor',round(floor),'species',tot,'frozen',round(F['total']['frozen']),'fish L/pair',round(1000*next(g for g in F['groups'] if g['name']=='Freshwater fish')['water']/18568))
 import shutil;shutil.copy('../reports/Living four months on the ark.md','report.md')
 hot=open('hot.txt').read();h=open('page.html').read()
 for k,v in(('/*SIM*/',open('sim.js').read()),('/*DATA*/',json.dumps(sim,separators=(',',':'),ensure_ascii=False)),('/*REP*/',json.dumps(rep,ensure_ascii=False)),('/*HOT*/',hot)): assert h.count(k)==1,k; h=h.replace(k,v)

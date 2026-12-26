@@ -26,13 +26,13 @@
   },
   {
    "g": "Fish",
-   "listed": 38093,
+   "listed": 38099,
    "extinct": 289,
    "sea": 19252
   }
  ],
  "aboard": {
-  "fish": 18552,
+  "fish": 18558,
   "rep": 12578,
   "bird": 11100,
   "amp": 8923,
@@ -73,6 +73,7 @@
   }
  },
  "parasites": 14033,
+ "shore": 2410,
  "src": {
   "amp": {
    "recorded": 5165,
@@ -86,7 +87,7 @@
    "family average": 53
   },
   "fish": {
-   "recorded": 15487,
+   "recorded": 15493,
    "genus average": 2826,
    "family average": 192,
    "group average": 27,
@@ -109,7 +110,7 @@
  "massrec": {
   "amp": 0.6494497142574883,
   "bird": 0.9047595633184842,
-  "fish": 0.9327168216891163,
+  "fish": 0.9336185316557425,
   "mam": 0.8800934416376774,
   "rep": 0.5771081558535274
  },
@@ -4905,6 +4906,12 @@
    "fish",
    0.0001,
    0.0185
+  ],
+  [
+   "Protopterus amphibius",
+   "fish",
+   0.1878,
+   3.2016
   ],
   [
    "Bagrus meridionalis",

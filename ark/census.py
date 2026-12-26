@@ -71,7 +71,7 @@ R=attach(R[['name','genus','family','order','nssp']],{r.genus+' '+r.species:(r.a
 pl=R.family.isin(['Testudinidae','Iguanidae']); R['plant']=np.where(pl,100,0); R['inv']=np.where(~pl&(R.M<200),100,0); R['meat']=np.where(~pl&(R.M>=200),100,0)
 q=pd.read_csv(D+'/amph/AmphiBIO_v1.csv',encoding='latin1'); L=q.Body_size_mm; q['M']=q.Body_mass_g.fillna(pd.Series(np.select([q.Order=='Anura',q.Order=='Caudata'],[1e-4*L**2.9,3.5e-6*L**3],5e-7*L**3),index=q.index)); q=q.dropna(subset=['M'])
 P=liv(['Amphibia']); x=P.extinct=='true'; LOG.append(('Amphibians',len(P),int(x.sum()),0)); P=P[~x].copy(); P['nssp']=P.name.map(sub).fillna(0).astype(int); P=attach(P[['name','genus','family','order','nssp']],{r.Species:(r.M,r.Family) for r in q.itertuples()}); P['cls']='amp'; P['inv']=100
-FC=['Teleostei','Elasmobranchii','Holocephali','Cladistii','Chondrostei','Holostei','Dipneusti','Petromyzonti','Actinopterygii','Actinopteri']
+FC=['Teleostei','Elasmobranchii','Holocephali','Cladistii','Chondrostei','Holostei','Dipneusti','Dipnoi','Petromyzonti','Actinopterygii','Actinopteri']
 G=liv(FC); e=G.env.str.split(','); x=G.extinct=='true'; fr=e.apply(lambda v:'freshwater' in v); mar=e.apply(lambda v:'marine' in v); un=G.env==''
 f=pd.read_parquet(D+'/src/fish.parquet',columns=['Genus','Species','Fresh','Saltwater','Length','CommonLength','Weight']); f['n']=f.Genus+' '+f.Species; Lm=f.Length; f['len']=np.maximum(.6*Lm,np.minimum(f.CommonLength.fillna(0),Lm)); f['M']=np.fmin(.01*f.len**3,f.Weight.where(f.Weight>0))
 sw={n for n,v in zip(f.n,f.Saltwater) if v==1}; swm=G.name.apply(lambda n:any(k in sw for k in names(n)))
@@ -86,6 +86,7 @@ V[['aqua','tree']]=V[['aqua','tree']].fillna(False).astype(bool)
 lg=np.log(V.kg); rec=V.src=='recorded'; gm=lg.where(rec).groupby([V.cls,V.genus]).transform('median'); gn=rec.groupby([V.cls,V.genus]).transform('sum'); odd=V[rec&(gn>=4)&((lg-gm).abs()>np.log(12))]
 # ---- invertebrates
 I=sp[(sp.phylum!='Chordata')&(sp.extinct!='true')]; en=I.env.str.split(','); land=en.apply(lambda v:'terrestrial' in v or 'freshwater' in v or v==['']) & ~en.apply(lambda v:'marine' in v)
+# these live inside their hosts, so they are counted aboard but get no box of their own
 PAR=['Trematoda','Cestoda','Monogenea','Myxozoa','Palaeacanthocephala','Eoacanthocephala','Archiacanthocephala','Polyacanthocephala']
 SEAO=['Entoprocta','Sipuncula','Hemichordata','Dicyemida','Kinorhyncha','Gnathostomulida','Xenacoelomorpha','Loricifera','Priapulida','Echinodermata','Brachiopoda','Ctenophora','Chaetognatha','Phoronida','Orthonectida']
 hal=I.family.eq('Halacaridae')|I.phylum.isin(SEAO); wet=en.apply(lambda v:'freshwater' in v and 'terrestrial' not in v)
@@ -96,7 +97,7 @@ def grp(r):
 key=J[['cls','phylum']].drop_duplicates(); mp={tuple(k):grp(k) for k in key.values}; J['grp']=[mp[(c,p)] for c,p in zip(J.cls,J.phylum)]
 inv=J.groupby(['grp','w']).size().unstack(fill_value=0); isub=acc[(acc['rank']=='subspecies')&(acc.extinct!='true')&(acc.phylum!='Chordata')]; nis=int((~isub.env.str.contains('marine')).sum())
 V.drop(columns=['M']).to_pickle(K+'/census.pkl'); J[['name','grp','w','family','order']].to_pickle(K+'/inv.pkl')
-res=dict(log=[dict(g=g,listed=l,extinct=e,sea=s) for g,l,e,s in LOG],aboard=V.cls.value_counts().to_dict(),inv={g:dict(dry=int(r.get(False,0)),wet=int(r.get(True,0))) for g,r in inv.iterrows()},parasites=int((par&land).sum()),
+res=dict(log=[dict(g=g,listed=l,extinct=e,sea=s) for g,l,e,s in LOG],aboard=V.cls.value_counts().to_dict(),inv={g:dict(dry=int(r.get(False,0)),wet=int(r.get(True,0))) for g,r in inv.iterrows()},parasites=int((par&land&~hal).sum()),shore=int((en.apply(lambda v:'marine' in v and ('terrestrial' in v or 'freshwater' in v))).sum()),
  src={c:g.value_counts().to_dict() for c,g in V.groupby('cls').src},massrec={c:float(g.kg[g.src.isin(['recorded','corrected'])].sum()/g.kg.sum()) for c,g in V.groupby('cls')},poly={c:[int((g.nssp>1).sum()),int(g.nssp[g.nssp>1].sum())] for c,g in V.groupby('cls')},mamssp=[fromM,int(V.nssp[mm&(V.nssp>1)].sum())],mamssp_dead=DEADSSP,invsub=nis,fishclash=clash,extinct_in_first_list=len(missE),fix=F0,aqua=V[V.aqua].name.tolist(),giraffe=V[V.genus=='Giraffa'].name.tolist(),odd=odd[['name','cls','kg']].assign(gen=np.exp(gm[odd.index])).round(4).values.tolist())
 if __name__=='__main__':
     json.dump(res,open('data/census.json','w'),indent=1); print(json.dumps({k:v for k,v in res.items() if k!='odd'},indent=0)); print('odd',len(odd)); print(odd.assign(gen=np.exp(gm[odd.index])).sort_values('kg',ascending=False)[['name','kg','gen']].head(25).to_string(index=False))

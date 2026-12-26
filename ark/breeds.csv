@@ -269,7 +269,7 @@ Cat,American Longhair,registry,12
 Cat,American Lynx,registry,12
 Cat,American Miniature Cat,registry,12
 Cat,American Polydactyl,registry,12
-Cat,American Ringtail,named,12
+Cat,American Ringtail,named,11
 Cat,American Shorthair,registry,11
 Cat,American Straight Long Hair,registry,12
 Cat,American Straight Shorthair,registry,12
@@ -280,9 +280,9 @@ Cat,Anatolian,named,12
 Cat,Angora,named,12
 Cat,Aphrodite,registry,12
 Cat,Aphrodite Giant,named,12
-Cat,Aphrodite's Giant Longhair,registry,12
+Cat,Aphrodite's Giant Longhair,registry,11
 Cat,Aphrodite's Giant Shorthair,registry,12
-Cat,Arabian Mau,registry,12
+Cat,Arabian Mau,registry,11
 Cat,Ashanti,named,12
 Cat,Asian,registry,12
 Cat,Asian Longhair,named,12
@@ -294,7 +294,7 @@ Cat,Australian Tundra,named,11
 Cat,Aztec,registry,12
 Cat,Bahraini Dilmun Cat ( Delmun Cat ),named,12
 Cat,Balinese,registry,12
-Cat,Bambino,registry,12
+Cat,Bambino,registry,11
 Cat,Bambino Curl,registry,12
 Cat,BamBob,registry,12
 Cat,Bengal,registry,11
@@ -313,12 +313,12 @@ Cat,British Ice Shorthair,registry,12
 Cat,British Longhair,registry,12
 Cat,British Red Spot,named,12
 Cat,British Shorthair,registry,12
-Cat,Burmese,registry,12
-Cat,Burmese European,registry,12
+Cat,Burmese,registry,11
+Cat,Burmese European,registry,11
 Cat,Burmese Longhair,named,12
 Cat,Burmilla,registry,12
 Cat,Burmilla Longhair,registry,12
-Cat,Burmilla Shorthair,named,12
+Cat,Burmilla Shorthair,named,11
 Cat,Calico,named,12
 Cat,California Spangled,registry,12
 Cat,California Toyger,registry,12
@@ -338,17 +338,17 @@ Cat,Colorpoint Shorthair,registry,12
 Cat,Copper,registry,12
 Cat,Cornish Rex,registry,12
 Cat,Cornish Rex Longhair,named,12
-Cat,Curly Tail Cat,registry,12
+Cat,Curly Tail Cat,registry,11
 Cat,Cymric,registry,12
 Cat,Cyprus,named,12
 Cat,Desert Lynx,registry,12
 Cat,Deutsch Langhaar,registry,12
-Cat,Devon Rex,registry,12
+Cat,Devon Rex,registry,11
 Cat,Don Hairless,named,12
 Cat,Don Sphynx,registry,12
 Cat,Donskoy,registry,11
 Cat,Dossow,registry,12
-Cat,Dragon Li,named,12
+Cat,Dragon Li,named,11
 Cat,Dwelf,registry,12
 Cat,Egyptian Black,named,12
 Cat,Egyptian Mau,registry,11
@@ -356,11 +356,11 @@ Cat,Elf,registry,12
 Cat,European,registry,11
 Cat,European Burmese,registry,12
 Cat,European Long Hair,named,12
-Cat,European Shorthair,registry,12
+Cat,European Shorthair,registry,11
 Cat,European Tiger Cat,named,12
 Cat,Exotic,registry,12
 Cat,Exotic Long Hair,named,12
-Cat,Exotic Shorthair,registry,12
+Cat,Exotic Shorthair,registry,11
 Cat,Foldex,registry,11
 Cat,Foreign White,registry,12
 Cat,Foreign White Longhair,registry,12
@@ -383,9 +383,9 @@ Cat,Jaguarette,registry,12
 Cat,Jaguarundi Curl,registry,12
 Cat,Japanese Bobtail,registry,12
 Cat,Japanese Bobtail Longhair,registry,12
-Cat,Japanese Bobtail Shorthair,registry,12
-Cat,Javanese,registry,12
-Cat,Jungala,registry,12
+Cat,Japanese Bobtail Shorthair,registry,11
+Cat,Javanese,registry,11
+Cat,Jungala,registry,11
 Cat,Jungle Curl,registry,12
 Cat,Jungle Lynx,registry,12
 Cat,Junglebob,registry,12
@@ -399,7 +399,7 @@ Cat,Korean Bobtail,named,12
 Cat,Korn Ja,named,12
 Cat,Kurilian Bobtail,registry,12
 Cat,Kurilian Bobtail Longhair,registry,12
-Cat,Kurilian Bobtail Shorthair,registry,12
+Cat,Kurilian Bobtail Shorthair,registry,11
 Cat,Lambkin,registry,12
 Cat,LaPerm,registry,12
 Cat,LaPerm Longhair,registry,12
@@ -418,18 +418,18 @@ Cat,Minuet,registry,12
 Cat,Minuet Longhair,registry,12
 Cat,Mohave Bob,registry,12
 Cat,Mojave Spotted,registry,12
-Cat,Mokave Jag Cat,registry,12
+Cat,Mokave Jag Cat,registry,11
 Cat,Mountain Bob,registry,11
-Cat,Munchkin,registry,12
+Cat,Munchkin,registry,11
 Cat,"Munchkin (Munchk), Short-Haired",named,12
 Cat,Munchkin Longhair,registry,12
 Cat,Napoleon,registry,11
 Cat,Nebelung,registry,12
-Cat,Neva Masquerade,registry,12
+Cat,Neva Masquerade,registry,11
 Cat,Norwegian Forest Cat,registry,12
 Cat,Ocicat,registry,12
 Cat,Ojos Azules,registry,12
-Cat,Oriental,registry,12
+Cat,Oriental,registry,11
 Cat,Oriental Bicolor,named,12
 Cat,Oriental Longhair,registry,12
 Cat,Oriental Shorthair,registry,12
@@ -448,8 +448,8 @@ Cat,Ragamuffin,registry,12
 Cat,Ragdoll,registry,12
 Cat,Rex,named,12
 Cat,Ruffle,registry,12
-Cat,Russian,registry,12
-Cat,Russian Black,named,12
+Cat,Russian,registry,11
+Cat,Russian Black,named,11
 Cat,Russian Blue,registry,12
 Cat,Russian Tabby,named,12
 Cat,Russian White,named,12
@@ -462,7 +462,7 @@ Cat,Scottish Fold,registry,12
 Cat,Scottish Fold Longhair,registry,12
 Cat,Scottish Longhair,registry,12
 Cat,Scottish Shorthair,registry,12
-Cat,Scottish Straight,registry,12
+Cat,Scottish Straight,registry,11
 Cat,Scottish Straight Longhair,registry,12
 Cat,Selkirk Rex,registry,12
 Cat,Selkirk Rex Longhair,registry,11
@@ -488,16 +488,16 @@ Cat,Suphalak,named,12
 Cat,Tennessee Bobtail,registry,12
 Cat,Tennessee Rex,registry,12
 Cat,Thai,registry,12
-Cat,Thai Blue Point,named,12
+Cat,Thai Blue Point,named,11
 Cat,Thai Lilac,named,12
 Cat,Thai Lilac Point,named,12
-Cat,Tiffanie,registry,12
+Cat,Tiffanie,registry,11
 Cat,Tigrette,registry,11
 Cat,Tonkinese,registry,12
 Cat,Tonkinese Longhair,named,12
 Cat,Tonkinese Shorthair,named,12
 Cat,Topaz,named,12
-Cat,Toybob,registry,12
+Cat,Toybob,registry,11
 Cat,Toyger,registry,12
 Cat,Traditional Siamese,registry,12
 Cat,Transylvanian,registry,12
@@ -505,7 +505,7 @@ Cat,Tundra,registry,12
 Cat,Turkish Angora,registry,12
 Cat,Turkish Van,registry,12
 Cat,Turkish Vankedisi,registry,12
-Cat,Ukrainian Levkoy,named,12
+Cat,Ukrainian Levkoy,named,11
 Cat,Ural Rex,registry,11
 Cat,Ural Rex Longhair,registry,12
 Cat,Vienna Woods,registry,12
@@ -8335,11 +8335,11 @@ Rabbit,Alaska,UN list,10
 Rabbit,"Alexandria, Egypt",UN list,11
 Rabbit,"All Grey, United Kingdom of Great Britain and Northern Ireland",UN list,11
 Rabbit,Altex,named,11
-Rabbit,American,named,11
-Rabbit,American - Blue,named,11
+Rabbit,American,named,10
+Rabbit,American - Blue,named,10
 Rabbit,American - Fuzzy Lop,named,11
 Rabbit,American - Sable,named,11
-Rabbit,American - Standard,named,11
+Rabbit,American - Standard,named,10
 Rabbit,American - White,named,11
 Rabbit,"American Chinchilla, United States of America",UN list,11
 Rabbit,"American Cottontail, United Kingdom of Great Britain and Northern Ireland",UN list,11
@@ -8375,7 +8375,7 @@ Rabbit,"Baladi Egyptian Red, Egypt",UN list,11
 Rabbit,Bauscat,named,11
 Rabbit,Beige (English),named,10
 Rabbit,"Beige, Netherlands",UN list,11
-Rabbit,Belgian Giant,UN list,11
+Rabbit,Belgian Giant,UN list,10
 Rabbit,Belgian Giant Albino,UN list,11
 Rabbit,Belgian Hare,UN list,10
 Rabbit,"Belier, Nicaragua",UN list,11
@@ -8415,7 +8415,7 @@ Rabbit,Brown Chestnut of Lorraine,named,11
 Rabbit,"Brun marron de Lorraine, France",UN list,11
 Rabbit,Burgundy,UN list,11
 Rabbit,Butterfly,UN list,10
-Rabbit,Caldes,named,11
+Rabbit,Caldes,named,10
 Rabbit,California,UN list,11
 Rabbit,"California Giant, Republic of Korea",UN list,10
 Rabbit,"California Gold, Botswana",UN list,11
@@ -8435,7 +8435,7 @@ Rabbit,"Cesky cerveny, Czechia",UN list,10
 Rabbit,"Cesky lustic, Czechia",UN list,11
 Rabbit,"Cesky strakac, Czechia",UN list,11
 Rabbit,"Champagne Silber, Luxembourg",UN list,10
-Rabbit,"Champagne-Silberkaninchen, Germany",UN list,11
+Rabbit,"Champagne-Silberkaninchen, Germany",UN list,10
 Rabbit,Chaudry,named,11
 Rabbit,Checkered Giant,named,11
 Rabbit,"Chin-Rexe, Germany",UN list,11
@@ -8463,7 +8463,7 @@ Rabbit,Czech - Albin,named,10
 Rabbit,Czech - Red rabbit,named,11
 Rabbit,Czech - Spot,named,11
 Rabbit,"Dalmatiner-Rexe, Germany",UN list,10
-Rabbit,"Danubia Alba, Hungary",UN list,11
+Rabbit,"Danubia Alba, Hungary",UN list,10
 Rabbit,"Dark Brown, Russian Federation",UN list,10
 Rabbit,"Debreceni fehér, Hungary",UN list,10
 Rabbit,Deilenaar,UN list,11
@@ -8479,18 +8479,18 @@ Rabbit,"Deutsche Widder, Germany",UN list,11
 Rabbit,"Doré de Saxe, France",UN list,10
 Rabbit,"Dreifarben Schecken, Luxembourg",UN list,10
 Rabbit,"Dreifarben-Schecken-Rexe, Germany",UN list,11
-Rabbit,Dutch,UN list,11
+Rabbit,Dutch,UN list,10
 Rabbit,Dutch - Lop (Holland Lop),named,10
 Rabbit,Dutch - Standard,named,11
 Rabbit,Dutch - Tri-Coloured,named,11
 Rabbit,Dutch Belted,named,11
 Rabbit,Dwarf Hotot,named,11
 Rabbit,Dwarf Lop (Miniature Lop),named,11
-Rabbit,Elfin,named,11
+Rabbit,Elfin,named,10
 Rabbit,Enderby Island,named,10
 Rabbit,"Englische Schecken, Germany",UN list,11
 Rabbit,English,named,11
-Rabbit,English - Angora,named,11
+Rabbit,English - Angora,named,10
 Rabbit,English - Lop,named,11
 Rabbit,English - Spot,named,11
 Rabbit,English Spot,UN list,10
@@ -8532,7 +8532,7 @@ Rabbit,German,named,11
 Rabbit,German - Angora,named,11
 Rabbit,German - Lop,named,11
 Rabbit,"Ghanaian, Ghana",UN list,11
-Rabbit,Giant Angora,named,11
+Rabbit,Giant Angora,named,10
 Rabbit,Giant Papillon,named,10
 Rabbit,"Giarra Bianca, Italy",UN list,11
 Rabbit,"Gigante Bianco, Italy",UN list,11
@@ -8578,10 +8578,10 @@ Rabbit,"Hotot-Rexe, Germany",UN list,11
 Rabbit,Hulstlander,named,11
 Rabbit,"Hulstlander, Netherlands",UN list,11
 Rabbit,Hungarian Giant,named,10
-Rabbit,Hycole hybrid,named,11
+Rabbit,Hycole hybrid,named,10
 Rabbit,"Hycole medium, Hungary",UN list,11
 Rabbit,"Hycole xxl, Hungary",UN list,10
-Rabbit,"Jamora, Germany",UN list,11
+Rabbit,"Jamora, Germany",UN list,10
 Rabbit,"Japaner-Rexe, Germany",UN list,11
 Rabbit,Japanese,UN list,11
 Rabbit,"japonec, Slovenia",UN list,10
@@ -8591,10 +8591,10 @@ Rabbit,"Kastanienbraune Lothringer, Germany",UN list,11
 Rabbit,"Kastanienbraune Lothringer, Luxembourg",UN list,11
 Rabbit,"Kastorex, Slovakia",UN list,11
 Rabbit,Kenya White,UN list,11
-Rabbit,"Klein Lotharinger, Netherlands",UN list,11
+Rabbit,"Klein Lotharinger, Netherlands",UN list,10
 Rabbit,"Klein Widder, Luxembourg",UN list,11
 Rabbit,"Klein-Rexe, Germany",UN list,10
-Rabbit,"Kleinchinchilla, Luxembourg",UN list,11
+Rabbit,"Kleinchinchilla, Luxembourg",UN list,10
 Rabbit,"Kleinschecken, Germany",UN list,11
 Rabbit,"Kleinsilber Blau, Luxembourg",UN list,11
 Rabbit,"Kleinsilber Braun, Luxembourg",UN list,11
@@ -8618,12 +8618,12 @@ Rabbit,"Leprino di Viterbo, Italy",UN list,10
 Rabbit,Lilac,named,11
 Rabbit,"Lilac, United States of America",UN list,11
 Rabbit,Lionhead,named,10
-Rabbit,Lionhead Dwarf,named,11
-Rabbit,Liptov Baldspotted Rabbit,named,11
+Rabbit,Lionhead Dwarf,named,10
+Rabbit,Liptov Baldspotted Rabbit,named,10
 Rabbit,"Liptovský lysko, Slovakia",UN list,11
 Rabbit,"Local rabbit, Malawi",UN list,11
 Rabbit,"Loh-Rexe, Germany",UN list,11
-Rabbit,"Lohkaninchen Blau, Luxembourg",UN list,11
+Rabbit,"Lohkaninchen Blau, Luxembourg",UN list,10
 Rabbit,"Lohkaninchen Feh, Luxembourg",UN list,11
 Rabbit,"Lohkaninchen Havanna, Luxembourg",UN list,11
 Rabbit,"Lohkaninchen Schwarz, Luxembourg",UN list,11
@@ -8633,14 +8633,14 @@ Rabbit,"Lop Holandés, Uruguay",UN list,10
 Rabbit,"Lop of Meissen, Slovakia",UN list,10
 Rabbit,"Luchs, Netherlands",UN list,11
 Rabbit,"Lux-Rexe, Germany",UN list,10
-Rabbit,"Luxkaninchen, Germany",UN list,11
+Rabbit,"Luxkaninchen, Germany",UN list,10
 Rabbit,Lynx,UN list,10
 Rabbit,"Löwenköpfchen, Germany",UN list,10
 Rabbit,"Macchiata Italiana, Italy",UN list,10
 Rabbit,"Magyar óriás, Hungary",UN list,11
 Rabbit,"mali ovnač, Slovenia",UN list,11
 Rabbit,"Maličký, Slovakia",UN list,10
-Rabbit,Marburger Feh,UN list,11
+Rabbit,Marburger Feh,UN list,10
 Rabbit,"Marder-Rexe, Germany",UN list,10
 Rabbit,"Marderkaninchen, Germany",UN list,11
 Rabbit,Mariposa,UN list,10
@@ -8651,7 +8651,7 @@ Rabbit,Meissner Lop,named,10
 Rabbit,"Meißner Widder, Germany",UN list,10
 Rabbit,"Mellerudskanin, Sweden",UN list,11
 Rabbit,Mini Lion Lop,named,10
-Rabbit,Miniature Lop (Holland Lop),named,11
+Rabbit,Miniature Lop (Holland Lop),named,10
 Rabbit,"Moravsky bily hnedooky, Czechia",UN list,11
 Rabbit,"Moravsky modry, Czechia",UN list,10
 Rabbit,"Morawski olbrzym, Poland",UN list,10
@@ -8664,10 +8664,10 @@ Rabbit,"Nain bélier, France",UN list,10
 Rabbit,"Nain de couleur, France",UN list,10
 Rabbit,"Nain renard, France",UN list,11
 Rabbit,"Nain rex, France",UN list,11
-Rabbit,"Nain satin, France",UN list,11
+Rabbit,"Nain satin, France",UN list,10
 Rabbit,"Nani Colorati, Italy",UN list,10
-Rabbit,"Native rabbit, Republic of Korea",UN list,11
-Rabbit,Netherland dwarf,UN list,11
+Rabbit,"Native rabbit, Republic of Korea",UN list,10
+Rabbit,Netherland dwarf,UN list,10
 Rabbit,New Zealand,UN list,10
 Rabbit,New Zealand - Red,named,10
 Rabbit,New Zealand - Standard,named,10
@@ -8685,7 +8685,7 @@ Rabbit,"orjaški lisec, Slovenia",UN list,10
 Rabbit,"Oro di Sassonia, Italy",UN list,11
 Rabbit,"ovnač, Slovenia",UN list,10
 Rabbit,Palomino,named,11
-Rabbit,Pani,named,11
+Rabbit,Pani,named,10
 Rabbit,"Pannon fehér, Hungary",UN list,11
 Rabbit,"Pannon Ka, Hungary",UN list,10
 Rabbit,"Pannon nagytestű, Hungary",UN list,11
@@ -8694,7 +8694,7 @@ Rabbit,"Papillon rhénan, France",UN list,10
 Rabbit,"Pardo Cubano, Cuba",UN list,10
 Rabbit,Pearl,UN list,11
 Rabbit,"Perl Feh, France",UN list,11
-Rabbit,Perlfee,named,11
+Rabbit,Perlfee,named,10
 Rabbit,"Perlfeh, Luxembourg",UN list,10
 Rabbit,"Petit bélier, France",UN list,11
 Rabbit,"Petit papillon, France",UN list,11
@@ -8741,7 +8741,7 @@ Rabbit,"Sachsengold, Luxembourg",UN list,10
 Rabbit,Sallander,named,10
 Rabbit,"Sallander, Netherlands",UN list,10
 Rabbit,San Juan,named,10
-Rabbit,Satin,UN list,11
+Rabbit,Satin,UN list,10
 Rabbit,Satin - Angora,named,11
 Rabbit,Satin - Miniature,named,10
 Rabbit,Satin - Standard,named,11
@@ -8783,7 +8783,7 @@ Rabbit,"Steinkaninchen Hasenfarbig, Luxembourg",UN list,10
 Rabbit,"Steinkaninchen Wildfarbig, Luxembourg",UN list,10
 Rabbit,Sussex,named,10
 Rabbit,Swiss Fox,named,10
-Rabbit,"Séparator, France",UN list,11
+Rabbit,"Séparator, France",UN list,10
 Rabbit,Tadla,named,10
 Rabbit,Tan,UN list,10
 Rabbit,Tan - English,named,11
@@ -8791,7 +8791,7 @@ Rabbit,Teddywidder,named,10
 Rabbit,"Termondzki biały, Poland",UN list,11
 Rabbit,"Tho Noi, Viet Nam",UN list,11
 Rabbit,Three Colour Spotted,UN list,10
-Rabbit,Thrianta,named,11
+Rabbit,Thrianta,named,10
 Rabbit,"Thrianta, Netherlands",UN list,11
 Rabbit,Thuringer,named,11
 Rabbit,Thüringer,UN list,10
@@ -8799,16 +8799,16 @@ Rabbit,"Thüringer-Rexe, Germany",UN list,10
 Rabbit,"Trønderkanin, Norway",UN list,11
 Rabbit,Unknown,named,10
 Rabbit,"V-line, Egypt",UN list,10
-Rabbit,"veliki srebrec, Slovenia",UN list,11
+Rabbit,"veliki srebrec, Slovenia",UN list,10
 Rabbit,"veliki svetli srebrec, Slovenia",UN list,10
 Rabbit,"Veselina, Bulgaria",UN list,11
 Rabbit,"Veľký svetlý strieborný, Slovakia",UN list,11
-Rabbit,Vienna,named,11
+Rabbit,Vienna,named,10
 Rabbit,"Viennese Giant, Lithuania",UN list,10
 Rabbit,"Wanzai, China",UN list,11
 Rabbit,"Weisse Neuseeländer, Luxembourg",UN list,10
 Rabbit,Weisse Wiener,UN list,10
-Rabbit,"Weissgrannen Blau, Luxembourg",UN list,11
+Rabbit,"Weissgrannen Blau, Luxembourg",UN list,10
 Rabbit,"Weissgrannen Havanna, Luxembourg",UN list,10
 Rabbit,"Weissgrannen Schwarz, Luxembourg",UN list,10
 Rabbit,"Weiß-Rexe, Germany",UN list,11
@@ -8833,7 +8833,7 @@ Rabbit,"Zwergfuchskaninchen, weiß, Germany",UN list,10
 Rabbit,"Zwerghasen, Luxembourg",UN list,10
 Rabbit,"Zwergsatin, Germany",UN list,11
 Rabbit,"Zwergschecken, Germany",UN list,10
-Rabbit,"Zwergschecken, Luxembourg",UN list,11
+Rabbit,"Zwergschecken, Luxembourg",UN list,10
 Rabbit,"Zwergwidder (Alle Farben), Luxembourg",UN list,10
 Rabbit,"Zwergwidder, Germany",UN list,11
 Rabbit,"česki spot, Slovenia",UN list,11

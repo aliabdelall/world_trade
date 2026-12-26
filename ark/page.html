@@ -51,7 +51,7 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
 <p style="font-size:15px">Tap an animal to name it. Every mammal of 10 kg or more is drawn, two of each, <span id="nd"></span> across the fleet. Smaller animals, tanks, stores and cabins are shown as boxes. Waves move in real time while the clock runs faster.</p></div></div></div></section>
 
 <section class="band"><div class="in"><h2>Is every known animal aboard?</h2>
-<p>Every living land and freshwater species on the current checklists is aboard. So is every subspecies those lists name, and every farm and pet breed I could find. The gaps are listed below the tables.</p>
+<p><b><span id="ak"></span> kinds travel, each with a male and a female:</b> every living land and freshwater species on the current checklists, every subspecies those lists name, and every farm and pet breed I could find. A species with named subspecies travels as those subspecies, so the tables below add up to slightly more. The gaps are listed underneath.</p>
 <div class="two"><div><h3>Species</h3><table class="t"><thead><tr><th>Group</th><th class="n">Known</th><th class="n">Extinct</th><th class="n">Live in the sea</th><th class="n">Aboard</th></tr></thead><tbody id="cs"></tbody></table></div>
 <div><h3>Subspecies</h3><table class="t"><thead><tr><th>Group</th><th class="n">Living, on the lists</th><th class="n">Aboard</th></tr></thead><tbody id="css"></tbody></table><p class="note" style="margin-top:10px">Bird, mammal and reptile subspecies are each held by name. Invertebrate ones are counted, not listed here.</p></div></div>
 <h3>Breeds</h3><table class="t"><thead><tr><th>Animal</th><th class="n">Official total</th><th class="n">Places aboard</th><th class="n">With a name</th></tr></thead><tbody id="cb"></tbody></table>
@@ -61,7 +61,9 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
 <label for="q" style="margin-top:18px">Find a species, subspecies or breed</label><input id="q" type="search" placeholder="saluki, Arabian oryx, Panthera leo" autocomplete="off"><div id="hits" aria-live="polite"></div>
 <h3>Gaps</h3><ul>
 <li><b>242 breeds have a place but no name.</b> They are in the UN total, but not in the public breed register. Most are cattle, yaks and goats.</li>
-<li><b>Fish and amphibian subspecies:</b> the checklist names none, so none could be checked.</li>
+<li><b>Animals that live in the sea stay in it.</b> That includes 168,308 invertebrate species found only in the sea, and 2,410 recorded both in the sea and on land or in fresh water.</li>
+<li><b>14,033 parasites travel inside their hosts,</b> with no space of their own. Each needs a host that already carries it, which is bad for that host. I have not planned who carries what.</li>
+<li><b>Fish and amphibian subspecies:</b> the checklist names none for amphibians. It names one each for five freshwater fish species, which travel as the species only.</li>
 <li><b>Unknown species:</b> most insects have never been described. Nobody can load what nobody has found.</li>
 <li><b>Extinct reptiles and amphibians:</b> the list flags few of them, so some dozens of lost species may still have a berth.</li>
 <li><b>Disputed subspecies:</b> experts disagree on many. I followed one list for each group, so another list would give a different count.</li></ul></div></section>
@@ -126,7 +128,7 @@ $('imo').innerHTML=REP.imo.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td
 const row=(c,x)=>`<tr>${c.map((v,i)=>`<td class="${i?'n':'name'}">${typeof v=='number'?f(v):v}</td>`).join('')}</tr>`;
 $('vt').innerHTML=REP.vent.map(([n,c])=>row([n,`<span class="${c[0]>30?'bad':''}">${c[0].toFixed(1)} °C</span>`,`<span class="${c[1]>5000?'bad':''}">${f(c[1])}</span>`,c[2]?c[2]+' h':'never',c[3]?c[3]+' h':'never'])).join('');
 $('cs').innerHTML=REP.species.map(row0=>row(row0)).join('');$('css').innerHTML=REP.ssp.map(x=>row(x)).join('');$('cb').innerHTML=REP.breeds.map(x=>row(x)).join('');$('loss').innerHTML=REP.loss.map(x=>row(x)).join('');$('fl').innerHTML=REP.fleet.map(x=>row(x)).join('');
-$('kinds').textContent=f(REP.kinds);$('crewn').textContent=f(REP.crew);$('wyn').textContent=REP.wy;$('nd').textContent=f(REP.drawn*2);
+$('ak').textContent=f(REP.allk);$('kinds').textContent=f(REP.kinds);$('crewn').textContent=f(REP.crew);$('wyn').textContent=REP.wy;$('nd').textContent=f(REP.drawn*2);
 const draw=()=>{const s=$('gz'),w=s.clientWidth,h=230,X=a=>34+a/70*(w-50),top=Math.max(...DATA.gz)*1.06,Y=v=>h-28-v/top*(h-48);s.setAttribute('viewBox',`0 0 ${w} ${h}`);
  s.innerHTML=[0,2,4].map(v=>`<line x1="34" x2="${w-16}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="4" y="${Y(v)+5}">${v}</text>`).join('')+[0,20,40,60].map(a=>`<text x="${X(a)}" y="${h-6}" text-anchor="middle">${a}°</text>`).join('')+`<polyline fill="none" stroke="var(--wood)" stroke-width="3" points="${DATA.deg.map((a,i)=>X(a)+','+Y(DATA.gz[i])).join(' ')}"/><line x1="${X(30)}" x2="${X(30)}" y1="${Y(0)}" y2="${Y(.2)}" stroke="var(--ink)" stroke-width="4"/><text x="${X(30)+8}" y="${Y(.2)-6}">rule: 0.2</text>`};
 const gzWatch=new ResizeObserver(draw);gzWatch.observe($('gz'));
