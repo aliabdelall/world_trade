@@ -1,0 +1,12 @@
+# python3 -I credits.py : credits.json from the licence block embedded in each download, cross-checked with the dataset metadata
+import json,re,struct
+H='/home/user/world_trade/arkfilm/animals/';A='/root/bt/arkfilm/animals/'
+M={x['uid']:x for f in ('/root/bt/arkfilm/dl/animals.json',A+'wide.json') for x in json.load(open(f))}
+S=dict(re.findall(r"^ (\w+)=dict\(src='(\w+)'",open(H+'species.py').read(),re.M))
+C=dict(elephant='tail turned down, stance evened, colour graded',giraffe='scaled only',horse='hair strands rebuilt as solid clumps, eye spheres replaced by painted eyes',lion='head turned forward, stance evened',zebra='one modelled skin half mirrored to make a whole animal',rhino='rest pose frozen, animation removed',cow='scaled only',camel='rug, rope and tassels removed, girth strap overpainted',polarbear='levelled and turned, stance adjusted, surface remeshed',addax='base cut away, stance adjusted',gazelle='rest pose frozen, animation removed',deer='new procedural coat colours',hippo='colour graded',alligator='scaled only',tortoise='scaled, feet levelled',boarlet='base cut away, raised front leg replaced by mirrored standing leg, surface remeshed',wolf='new procedural coat colours',calf='stance adjusted, colour graded',flamingo='raised leg replaced by mirrored standing leg',tiger='surface remeshed, new procedural striped coat (the source has no colour), part of the tail removed',crane='re-posed from display to flight',gull='wings lowered and feet tucked for flight',eagle='scaled only')
+N={'giraffe':'The uploader states that the model is by Holden Williams (https://sketchfab.com/Rag02).','addax':'Specimen held by the National Museum of Nature and Science, Tokyo.'}
+out=[]
+for n,p in S.items():
+    f=open(f'{A}dl/{p}/m.glb','rb'); f.read(12); k=struct.unpack('<I4s',f.read(8))[0]; e=json.loads(f.read(k))['asset']['extras']; uid=e['source'][-32:]; assert uid.startswith(p) and e['license'].startswith('CC-BY-4.0') and M[uid]['lic']=='by',n
+    out.append({'name':n,'title':e['title'],'author':e['author'].split(' (http')[0],'author_url':re.search(r'\((http.*)\)',e['author'])[1],'licence':'CC-BY-4.0','licence_url':'https://creativecommons.org/licenses/by/4.0/','source':'https://sketchfab.com/3d-models/'+uid,'changes':C[n]+'; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added'}|({'note':N[n]} if n in N else {}))
+json.dump(out,open(H+'credits.json','w'),indent=1,ensure_ascii=False); print(len(out),'ok')

@@ -1,0 +1,194 @@
+[
+ {
+  "name": "elephant",
+  "title": "Elephant",
+  "author": "Felix.Barthel",
+  "author_url": "https://sketchfab.com/Felix.Barthel",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/6cad81c7b8354744b9c387e9b788c30d",
+  "changes": "tail turned down, stance evened, colour graded; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "giraffe",
+  "title": "Giraffe",
+  "author": "GentryHS EAST",
+  "author_url": "https://sketchfab.com/gentryhsEAST",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/e73c5c4354af4af4af46b711f5a8a972",
+  "changes": "scaled only; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added",
+  "note": "The uploader states that the model is by Holden Williams (https://sketchfab.com/Rag02)."
+ },
+ {
+  "name": "horse",
+  "title": "HORSE [DRAFT HORSE]",
+  "author": "BlueMesh",
+  "author_url": "https://sketchfab.com/VapTor",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/725065392aad4b04b7a172f8cd965497",
+  "changes": "hair strands rebuilt as solid clumps, eye spheres replaced by painted eyes; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "zebra",
+  "title": "Zebra Anatomy",
+  "author": "Shikaki_Naito",
+  "author_url": "https://sketchfab.com/Shikaki_Naito",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/c60aa3efb391448faa955426411d485a",
+  "changes": "one modelled skin half mirrored to make a whole animal; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "rhino",
+  "title": "Rhinoceros [Updated]",
+  "author": "BlueMesh",
+  "author_url": "https://sketchfab.com/VapTor",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/2be469b7a8b6430690d66f2e1b2ad515",
+  "changes": "rest pose frozen, animation removed; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "cow",
+  "title": "Cow Skin",
+  "author": "GSCreations",
+  "author_url": "https://sketchfab.com/gscreations2508",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/f79f2bc987f94c9ead02a36844e7c48b",
+  "changes": "scaled only; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "camel",
+  "title": "camel",
+  "author": "omarme37",
+  "author_url": "https://sketchfab.com/omarme37",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/44ef2ea4b50a49e395e5e3ebbdc99f98",
+  "changes": "rug, rope and tassels removed, girth strap overpainted; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "addax",
+  "title": "アダックス_剥製 Addax_Taxidermy ( NSMT-M32067 )",
+  "author": "Kent MORI @rojohaku",
+  "author_url": "https://sketchfab.com/Memento",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/9aaa96bf6e984d8fbf865625a60a411f",
+  "changes": "base cut away, stance adjusted; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added",
+  "note": "Specimen held by the National Museum of Nature and Science, Tokyo."
+ },
+ {
+  "name": "gazelle",
+  "title": "Paula the Antelope",
+  "author": "Diana Varro",
+  "author_url": "https://sketchfab.com/Eurypterus",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/a08d208d9ad74d41b35efe309c61aefd",
+  "changes": "rest pose frozen, animation removed; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "deer",
+  "title": "Deer",
+  "author": "Elroy",
+  "author_url": "https://sketchfab.com/DayWith",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/e1ea4cd3a1a444e6914a858cd09aad75",
+  "changes": "new procedural coat colours; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "hippo",
+  "title": "Hippos",
+  "author": "thunders14",
+  "author_url": "https://sketchfab.com/thunders14",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/c0e0422d554a437083a306654977d1a6",
+  "changes": "colour graded; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "alligator",
+  "title": "American Alligator - Blender File",
+  "author": "Jeremy E. Grayson",
+  "author_url": "https://sketchfab.com/JeremyGrayson",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/9da4203cf820465eb9499df27b84c027",
+  "changes": "scaled only; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "tortoise",
+  "title": "Tortoise - turtle",
+  "author": "Daniel Zuleta Art",
+  "author_url": "https://sketchfab.com/dalez92",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/031b140380654dedb3b18e7cdd8c190c",
+  "changes": "scaled, feet levelled; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "wolf",
+  "title": "Wolf / Lobo",
+  "author": "Huargenn",
+  "author_url": "https://sketchfab.com/Huargenn",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/06b7d22bc6fe418aa794928c343005d6",
+  "changes": "new procedural coat colours; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "calf",
+  "title": "elephanteau",
+  "author": "BuluLulu",
+  "author_url": "https://sketchfab.com/BuluLulu",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/3cbfe259506047fea9e3f6cd3f86d70f",
+  "changes": "stance adjusted, colour graded; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "flamingo",
+  "title": "Flamingo",
+  "author": "muppe5",
+  "author_url": "https://sketchfab.com/muppe5",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/b363f8f4f7394ddb9d5b3a337f2f7fc7",
+  "changes": "raised leg replaced by mirrored standing leg; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "crane",
+  "title": "Crane",
+  "author": "artparasite",
+  "author_url": "https://sketchfab.com/artparasite",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/1727215d830044a79ca76832a9e1539e",
+  "changes": "re-posed from display to flight; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "gull",
+  "title": "seagull v1",
+  "author": "Julian Johnson-Mortimer",
+  "author_url": "https://sketchfab.com/FreddyFoxFreddy",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/f3fa166ff6bd4ffe8133f6f6eed74d64",
+  "changes": "wings lowered and feet tucked for flight; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ },
+ {
+  "name": "eagle",
+  "title": "Free Eagle",
+  "author": "Filip",
+  "author_url": "https://sketchfab.com/filip.hans.nyberg",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/9f25e7c83840435396225970ba47b75e",
+  "changes": "scaled only; scaled to metres, reduced to two levels of detail, textures re-baked to one atlas, gait or wing weights added"
+ }
+]

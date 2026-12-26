@@ -1,0 +1,51 @@
+# size: metres along axis H (overall height), L (nose-tail length) or W (span)
+SP=dict(
+ elephant=dict(src='6cad8',rot=90,size=3.4,weld=1e-4),
+ giraffe=dict(src='e73c5',rot=90,size=5.0),
+ horse=dict(src='72506',rot=-90,size=2.15,drop='^Sphere'),
+ lion=dict(src='ba0de',rot=-90,size=1.2),
+ zebra=dict(src='c60aa',rot=90,size=1.75),
+ rhino=dict(src='2be46',rot=-90,size=4.0,by='L'),
+ cow=dict(src='f79f2',rot=90,size=1.62),
+ camel=dict(src='44ef2',rot=0,size=2.4,main=1),
+ polarbear=dict(src='6c8c5',rot=63,tilt=4,size=2.4,by='L'),
+ addax=dict(src='9aaa9',rot=180,size=1.9),
+ gazelle=dict(src='a08d2',rot=90,rest=1,biggest=.05,size=1.074),
+ deer=dict(src='e1ea4',rot=90,size=2.1),
+ hippo=dict(src='c0e04',rot=90,size=3.6,by='L'),
+ alligator=dict(src='9da42',rot=0,size=3.4,by='L'),
+ tortoise=dict(src='031b1',rot=45,size=1.25,by='L'),
+ boarlet=dict(src='93545',rot=155,weld0=4e-4,size=.75,by='L'),
+ wolf=dict(src='06b7d',rot=90,size=.98),
+ calf=dict(src='3cbfe',rot=84,size=1.75),
+ flamingo=dict(src='b363f',rot=90,size=1.35),
+ tiger=dict(src='0820f',rot=-122,tilt=5,size=1.05),
+ crane=dict(src='17272',rot=-90,size=2.2,by='W'),
+ gull=dict(src='f3fa1',rot=90,size=1.35,by='W'),
+ eagle=dict(src='9f25e',rot=90,size=2.1,by='W'),
+)
+# rig numbers, in stage-1 coordinates (x forward, z up, metres). F/B: front/back leg pair = (foot x, hip x, hip z, crotch z, half-length). N,H neck base -> head; T,E tail base -> tip
+def rig(n,**k): SP[n].update(k)
+rig('elephant',F=(.98,1.05,2.0,1.15,.5),B=(-1.43,-1.35,1.9,1.05,.5),N=(.85,2.4),H=(2.3,2.2),T=(-1.6,2.6),E=(-1.95,.75),tr=(.10,.17),tyw=.12,predec=300000,mode='dec',tris=(20000,4600),normal=1,grade=dict(gain=1.25,sat=.95,tint=(1.04,1,.94)),hinge=[dict(p=(-1.62,2.68),ang=78,d=(-1,0),r=.3,zmin=2.45,ymax=.2)],rough=.92)
+rig('giraffe',F=(-.05,.05,2.5,1.95,.35),B=(-1.12,-.95,2.4,1.95,.4),N=(.55,3.0),H=(1.2,4.5),T=(-1.4,2.45),E=(-1.49,1.05),mode='dec',tris=(15600,4600),grade=dict(gain=.86,sat=.88,tint=(1,.97,.9)),rough=.85)
+rig('horse',F=(.55,.5,1.2,.88,.24),B=(-1.02,-.85,1.25,.95,.28),N=(.5,1.3),H=(1.15,1.85),T=(-1.0,1.46),E=(-1.25,.45),mode='hair',vox=.0085,tris=(22000,4800),normal=1,rough=.78,grade=dict(gain=.95),eyes=[(1.14,1.88,.028,(.05,.03,.025))])
+rig('lion',F=(.52,.5,.62,.4,.2),B=(-.33,-.38,.68,.42,.18),N=(.42,.75),H=(.88,.88),T=(-.45,.74),E=(-1.0,.22),even=.75,mode='dec',tris=(18000,4600),normal=1,rough=.88,yaw=dict(p=(.45,.05),x=(.35,.8),ang=-32))
+rig('zebra',F=(.16,.12,1.05,.8,.24),B=(-.83,-.78,1.1,.86,.26),N=(.45,1.2),H=(1.0,1.1),T=(-1.12,1.4),E=(-1.2,.88),mirror=-1,mode='dec',tris=(20000,4600),rough=.85,grade=dict(sat=.7))
+rig('rhino',F=(.12,.2,1.2,.75,.34),B=(-1.7,-1.55,1.35,.95,.34),N=(.7,1.3),H=(1.4,.95),T=(-1.93,1.35),E=(-1.96,.9),mode='dec',tris=(20000,4600),normal=1,rough=.92)
+rig('cow',F=(.39,.35,.9,.58,.24),B=(-1.16,-1.08,.95,.66,.24),N=(.5,1.1),H=(1.05,1.12),T=(-1.15,1.45),E=(-1.36,.65),mode='dec',tris=(20000,4600),rough=.85,grade=dict(gain=1.0))
+rig('camel',F=(.13,.1,1.65,1.27,.26),B=(-1.2,-1.12,1.7,1.4,.28),N=(.4,1.5),H=(1.2,2.2),T=(-1.42,1.62),E=(-1.45,1.1),mode='dec',tris=(6000,3600),rough=.9,patch=[((-.3,-.13),(1.22,1.72),(.60,.41,.26))],grade=dict(gain=.95))
+rig('polarbear',F=(.26,.25,.85,.5,.3),B=(-.67,-.65,.85,.5,.3),N=(.45,1.0),H=(1.05,.95),even=.6,predec=250000,mode='vox',vox=.010,tris=(16000,4600),normal=1,rough=.93,grade=dict(gain=.95,sat=.9))
+rig('addax',zero=.158,F=(.2,.2,.72,.51,.17),B=(-.64,-.62,.8,.57,.2),N=(.35,.78),H=(.8,1.1),T=(-.74,.88),E=(-.76,.6),even=.5,cutz=.162,big=.09,mode='dec',tris=(11900,4400),normal=1,rough=.88)
+rig('gazelle',F=(.11,.1,.48,.36,.1),B=(-.32,-.25,.5,.42,.13),N=(.16,.55),H=(.35,.8),T=(-.38,.56),E=(-.46,.4),mode='dec',tris=(17000,4400),rough=.85,grade=dict(gain=.8,sat=.62))
+rig('deer',F=(.38,.3,.98,.75,.2),B=(-.9,-.74,1.02,.8,.24),N=(.4,1.1),H=(.82,1.55),T=(-.92,1.12),E=(-1.02,.7),mode='dec',tris=(18000,4600),paint='deer',rough=.88)
+rig('hippo',F=(.34,.34,.85,.5,.3),B=(-1.17,-1.1,.85,.5,.32),N=(.65,.95),H=(1.5,.9),T=(-1.47,1.35),E=(-1.78,.95),mode='dec',tris=(18000,4600),normal=1,rough=.75,smart=1,grade=dict(gain=.92,sat=.27,tint=(1.02,1,.98)))
+rig('alligator',F=(.9,.83,.3,.15,.15),B=(.1,.06,.3,.15,.17),yin=(.14,.22),N=(.95,.35),H=(1.6,.3),T=(-.1,.35),E=(-1.7,.05),mode='dec',tris=(16000,4600),rough=.8,grade=dict(gain=1.3))
+rig('tortoise',dz=-.014,F=(.46,.36,.28,.12,.18),B=(-.4,-.38,.26,.1,.14),yin=(.08,.2),N=(.3,.33),H=(.52,.5),mode='dec',tris=(18000,4600),normal=1,rough=.9,grade=dict(gain=2.1,sat=1.15,tint=(1.05,1,.88)))
+rig('boarlet',zero=.13,F=(.06,.05,.29,.18,.07),B=(-.23,-.2,.3,.19,.08),N=(.1,.33),H=(.3,.32),T=(-.29,.3),E=(-.33,.3),cutz=.134,predec=200000,mode='vox',vox=.0032,tris=(16000,4600),normal=1,rough=.92,mirleg=dict(x=(-.02,.3),z=.235))
+rig('wolf',F=(.28,.25,.6,.42,.14),B=(-.45,-.38,.62,.5,.17),N=(.32,.68),H=(.64,.76),T=(-.45,.7),E=(-.83,.45),predec=250000,mode='dec',tris=(16000,4600),paint='wolf',smart=1,normal=1,rough=.92)
+rig('calf',F=(.05,.1,.95,.58,.26),B=(-.72,-.7,1.0,.6,.28),N=(.25,1.05),H=(.85,1.25),T=(-1.07,.95),E=(-1.06,.5),even=.45,mode='dec',tris=(18000,4600),rough=.93,grade=dict(gain=1.1))
+rig('flamingo',F=None,B=(-.02,-.03,.75,.63,.07),N=(.16,.85),H=(.32,1.28),mirleg=dict(x=(-.42,.12),z=.66,side=-1),mode='dec',tris=(14000,4000),rough=.8,grade=dict(gain=.95,sat=.62))
+rig('tiger',F=(.37,.32,.7,.43,.2),B=(-.54,-.55,.72,.43,.24),N=(.42,.75),H=(.85,.85),T=(-.75,.88),E=(-.84,.45),even=.6,predec=350000,dele=[((-2,-.79),(-.17,.2),(-1,.45)),((-2,-.86),(-1,1),(-1,.45))],mode='vox',vox=.006,tris=(18000,4600),paint='tiger',normal=1,rough=.9)
+rig('crane',fly=1,mode='dec',tris=(6574,3200),normal=1,rough=.85,wing=dict(r=.12,z=.75))
+rig('gull',fly=1,mode='dec',alpha=1,tris=(20000,5000),rough=.85,wing=dict(r=.05,z=.42),feet=1500,grade=dict(gain=1.15,sat=.75))
+rig('eagle',fly=1,mode='dec',tris=(20000,5000),normal=1,rough=.88,wing=dict(r=.1,z=.24))
