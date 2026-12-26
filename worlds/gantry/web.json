@@ -1,0 +1,104 @@
+{
+ "model": {
+  "file": "gantry.glb",
+  "root": "GANTRY",
+  "sections": {
+   "torso": {
+    "collection": "10_torso",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "pelvis": {
+    "collection": "11_pelvis",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "head": {
+    "collection": "20_head",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "uarm": {
+    "collection": "30_uarm",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "farm": {
+    "collection": "31_farm",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "hand": {
+    "collection": "32_hand",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "thigh": {
+    "collection": "40_thigh",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "shin": {
+    "collection": "41_shin",
+    "triangles": 600000,
+    "atlas_px": 1024
+   },
+   "foot": {
+    "collection": "42_foot",
+    "triangles": 600000,
+    "atlas_px": 512
+   },
+   "limbu": {
+    "collection": "50_limbu",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "limbl": {
+    "collection": "51_limbl",
+    "triangles": 600000,
+    "atlas_px": 2048
+   },
+   "claw": {
+    "collection": "52_claw",
+    "triangles": 600000,
+    "atlas_px": 512
+   }
+  },
+  "emissive": {
+   "glow1": {
+    "materials": [
+     "glow1"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow2": {
+    "materials": [
+     "glow2"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   },
+   "glow3": {
+    "materials": [
+     "glow3"
+    ],
+    "color": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "loose_max": 0.0008,
+  "cull": "section",
+  "ao_distance": 0.1,
+  "normals": true
+ }
+}

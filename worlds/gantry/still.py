@@ -1,0 +1,10 @@
+"""blender -b out/gantry.blend -P still.py -- out.png samples W H lens px,py,pz tx,ty,tz pose.json : posed studio still on a dark floor"""
+import bpy, sys, os, json; from mathutils import Vector as V, Matrix
+A = sys.argv[sys.argv.index('--')+1:]; sc = bpy.context.scene; P, Q = (V(map(float, q.split(','))) for q in A[5:7])
+for col, m in json.load(open(A[7])): e = bpy.data.objects.new('i', None); e.instance_type = 'COLLECTION'; e.instance_collection = bpy.data.collections[col]; sc.collection.objects.link(e); e.matrix_world = Matrix(m)
+cam = bpy.data.objects.new('c', bpy.data.cameras.new('c')); sc.collection.objects.link(cam); cam.location = P; cam.rotation_euler = (Q-P).to_track_quat('-Z', 'Y').to_euler(); cam.data.lens = float(A[4]); sc.camera = cam
+def area(p, t, e, s, c): l = bpy.data.lights.new('a', 'AREA'); l.energy = e; l.size = s; l.color = c; b = bpy.data.objects.new('a', l); sc.collection.objects.link(b); b.location = p; b.rotation_euler = (V(t)-V(p)).to_track_quat('-Z', 'Y').to_euler()
+O = (0, 0, .9); area((-3.4, -3.2, 5.2), O, 620, 1.8, (1, .95, .88)); area((3.2, 3.6, 3.6), O, 900, 1.2, (.62, .80, 1)); area((3.4, -3.4, 2.4), O, 420, .9, (1, .80, .56)); area((-5, 2.5, 1.6), O, 130, 2.4, (.8, .9, 1))
+bpy.ops.mesh.primitive_plane_add(size=60); f = bpy.context.object; m = bpy.data.materials.new('floor'); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value = (.030, .032, .036, 1); b.inputs['Roughness'].default_value = .42; f.data.materials.append(m)
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND').inputs[0].default_value = (.018, .021, .026, 1)
+sc.render.engine = 'CYCLES'; sc.cycles.samples = int(A[1]); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5; sc.render.resolution_x, sc.render.resolution_y = int(A[2]), int(A[3]); sc.render.filepath = os.path.abspath(A[0]); sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; bpy.ops.render.render(write_still=True)
